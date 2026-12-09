@@ -134,10 +134,12 @@ func bridgeItemsRight(ctx context.Context, id string, typ api.BridgeRightType, d
 	return obj
 }
 
-// bridgeItemsRoutes maps the computed routes into a datasource set.
-func bridgeItemsRoutes(ctx context.Context, item *api.Bridge, diags *diag.Diagnostics) types.Set {
+// bridgeItemsRoutes maps the computed routes into a datasource list. The
+// datasource schema derives routes from the OAS array (list_nested); the
+// set conversion is resource-side only (inject-schema-overrides).
+func bridgeItemsRoutes(ctx context.Context, item *api.Bridge, diags *diag.Diagnostics) types.List {
 	if item == nil || item.Routes == nil {
-		return types.SetNull(datasource_bridge.RoutesValue{}.Type(ctx))
+		return types.ListNull(datasource_bridge.RoutesValue{}.Type(ctx))
 	}
 
 	values := make([]datasource_bridge.RoutesValue, 0, len(*item.Routes))
@@ -154,7 +156,7 @@ func bridgeItemsRoutes(ctx context.Context, item *api.Bridge, diags *diag.Diagno
 		values = append(values, value)
 	}
 
-	set, d := types.SetValueFrom(ctx, datasource_bridge.RoutesValue{}.Type(ctx), values)
+	list, d := types.ListValueFrom(ctx, datasource_bridge.RoutesValue{}.Type(ctx), values)
 	diags.Append(d...)
-	return set
+	return list
 }
