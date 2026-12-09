@@ -42,11 +42,19 @@ func CreateClientGateway(
 		return nil, utils.WrapError(err, "failed to get API client")
 	}
 
-	if retryCreate.JSON201 == nil {
+	// ADR-0005 : le create est un ensure idempotent — un re-POST d'un
+	// payload identique répond 200 avec la ressource existante (201 si
+	// création fraîche). Les deux codes portent le même schéma ClientGateway.
+	var created *api.ClientGateway
+	switch {
+	case retryCreate.JSON201 != nil:
+		created = retryCreate.JSON201
+	case retryCreate.JSON200 != nil:
+		created = retryCreate.JSON200
+	default:
 		return nil, fmt.Errorf("%w (HTTP %d)", errMissingCreateID, retryCreate.StatusCode())
 	}
-
-	createdId := retryCreate.JSON201.Id
+	createdId := created.Id
 
 	return RetryReadClientGateway(ctx, provider, createOp, createdId)
 }

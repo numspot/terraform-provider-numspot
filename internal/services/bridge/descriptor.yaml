@@ -1,0 +1,64 @@
+name: bridge
+go_name: Bridge
+singular: Bridge
+plural: Bridges
+scope: space
+has_tags: false
+is_async: true
+has_update: false
+create_direct: false
+has_resource: true
+has_datasource: true
+scaffold_check: false
+# Create answers 202 (JSON202) and readiness polls Bridge.state
+# (pending-acceptance -> active); not expressible by the standard core
+# template. The hand-written core is preserved by the generator
+# (shouldGenerateCore), same mechanism as image.
+reason: "create 202 (JSON202) + readiness polling on Bridge.state require a hand-written core; generator preserves it (core.regenerate unset)"
+computed_fields:
+  - Routes
+  - State
+spec_check: true
+# routes is order-insensitive (2 entries, one per direction) -> set_nested.
+sets:
+  - routes
+# The API has no update: any left/right change recreates the bridge.
+plan_modifiers:
+  - path: left
+    kind: requires_replace
+  - path: right
+    kind: requires_replace
+mapping_overrides:
+  serialize:
+    - tf_field: Left
+      expression: bridgeLeftToModel(ctx, http.Left.Id, http.Left.Type, diags)
+      reason: "the SDK inlines Bridge.left as an anonymous struct, so the mapper cannot resolve a nested SDK struct; mapped by hand in helpers.go"
+    - tf_field: Right
+      expression: bridgeRightToModel(ctx, http.Right.Id, http.Right.Type, diags)
+      reason: "the SDK inlines Bridge.right as an anonymous struct, the mapper cannot resolve a nested SDK struct; mapped by hand in helpers.go"
+    - tf_field: Routes
+      expression: bridgeRoutesToModel(ctx, http, diags)
+      reason: "SDK Routes is a pointer to a slice of anonymous elements; mapped by hand in helpers.go"
+    - tf_field: State
+      expression: bridgeStateToTf(http.State)
+      reason: "api.BridgeState is a named enum type, the mapper only pairs bare *string with types.String; mapped by hand in helpers.go"
+  deserialize:
+    - tf_field: Left
+      expression: bridgeLeftEndpoint(tf.Left)
+      reason: "the create body inlines left as an anonymous struct; helpers.go builds the exact generated shape (fields, order, tags)"
+    - tf_field: Right
+      expression: bridgeRightEndpoint(tf.Right)
+      reason: "the create body inlines right as an anonymous struct; helpers.go builds the exact generated shape"
+  datasource:
+    - tf_field: Left
+      expression: bridgeItemsLeft(ctx, item.Left.Id, item.Left.Type, &diags)
+      reason: "anonymous nested SDK struct, same as the resource serialize; mapped by hand in helpers.go"
+    - tf_field: Right
+      expression: bridgeItemsRight(ctx, item.Right.Id, item.Right.Type, &diags)
+      reason: "anonymous nested SDK struct, same as the resource serialize; mapped by hand in helpers.go"
+    - tf_field: Routes
+      expression: bridgeItemsRoutes(ctx, item, &diags)
+      reason: "anonymous element slice mapped by hand in helpers.go"
+    - tf_field: State
+      expression: bridgeStateToTf(item.State)
+      reason: "named enum type, same as the resource serialize"

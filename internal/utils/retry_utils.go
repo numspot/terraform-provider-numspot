@@ -79,6 +79,10 @@ var (
 	errExpectedField = errors.New("expected field in struct but found")
 	// errStateExpectedString is returned when a State field is not a string.
 	errStateExpectedString = errors.New("field 'State' was expected to be a string but found")
+	// errStateFieldMissing is returned when a 200 payload carries no State
+	// at all (nil pointer): the caller must fail fast instead of polling a
+	// field the environment never returns.
+	errStateFieldMissing = errors.New("field 'State' is missing from the response payload")
 	// errStateExpectedPointerOrString is returned when a State field has an
 	// unexpected kind.
 	errStateExpectedPointerOrString = errors.New("expected a pointer or a string but found")
@@ -370,6 +374,25 @@ func getFieldFromReflectStruct(structValue reflect.Value, fieldName string) (ref
 	return fieldValue, nil
 }
 
+// stringFromReflectValue reads a string-kind reflect value, accepting both
+// plain strings and pointers to named string types (OAS enums, e.g.
+// *api.BridgeState). A nil pointer yields an explicit error instead of a
+// reflect panic on the zero Value.
+func stringFromReflectValue(v reflect.Value) (string, error) {
+	if v.Kind() == reflect.Pointer {
+		v = v.Elem()
+		if !v.IsValid() {
+			return "", errStateFieldMissing
+		}
+	}
+
+	if v.Kind() != reflect.String {
+		return "", fmt.Errorf("%w %v", errStateExpectedString, v.Type())
+	}
+
+	return v.String(), nil
+}
+
 // ReadResourceUtils reads resource utils.
 func ReadResourceUtils[R TfRequestResp, id string | api.ResourceIdentifier](
 	ctx context.Context,
@@ -392,22 +415,12 @@ func ReadResourceUtils[R TfRequestResp, id string | api.ResourceIdentifier](
 		return nil, "", err
 	}
 
-	var stateValue reflect.Value
-	switch stateValuePtr.Kind() {
-	case reflect.Pointer:
-		stateValue = stateValuePtr.Elem()
-
-		if stateValue.Type().String() != "string" {
-			return nil, "", fmt.Errorf("%w %v", errStateExpectedString, stateValue.Type())
-		}
-
-	case reflect.String:
-		stateValue = reflect.ValueOf(stateValuePtr.Interface())
-	default:
-		return nil, "", fmt.Errorf("%w %v", errStateExpectedPointerOrString, stateValuePtr)
+	stateValue, err := stringFromReflectValue(stateValuePtr)
+	if err != nil {
+		return nil, "", err
 	}
 
-	return json200ValuePtr.Interface(), stateValue.String(), nil
+	return json200ValuePtr.Interface(), stateValue, nil
 }
 
 // RetryReadUntilStateValid retries read until state valid.
@@ -504,22 +517,12 @@ func ReadStatusResourceUtils[R TfRequestResp, id string | api.ResourceIdentifier
 		return nil, "", err
 	}
 
-	var stateValue reflect.Value
-	switch stateValuePtr.Kind() {
-	case reflect.Pointer:
-		stateValue = stateValuePtr.Elem()
-
-		if stateValue.Type().String() != "string" {
-			return nil, "", fmt.Errorf("%w %v", errStateExpectedString, stateValue.Type())
-		}
-
-	case reflect.String:
-		stateValue = reflect.ValueOf(stateValuePtr.Interface())
-	default:
-		return nil, "", fmt.Errorf("%w %v", errStateExpectedPointerOrString, stateValuePtr)
+	stateValue, err := stringFromReflectValue(stateValuePtr)
+	if err != nil {
+		return nil, "", err
 	}
 
-	return json200ValuePtr.Interface(), stateValue.String(), nil
+	return json200ValuePtr.Interface(), stateValue, nil
 }
 
 // isNilResponse reports whether the generic response value is a nil pointer

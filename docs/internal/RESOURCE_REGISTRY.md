@@ -43,6 +43,7 @@ Ce référentiel centralise, par catégorie de la console Numspot, les informati
 
 | Ressource | Scope | Owner | Async create | Async delete | États provider (pending → target) | Retry pattern | Timeout configurable | Backend statuses | Notes |
 |---|---|---|---|---|---|---|---|---|---|
+| `numspot_bridge` | space | numspot-iaas | Oui | Non | pending-acceptance → active | POST 202 (JSON202) + RetryReadUntilStateValid (core écrit main) | Non | _à compléter_ | Remplace numspot_compute_bridge et numspot_hybrid_bridge sur l'API unifiée /bridges (CLOS-2784). Le create répond 202 + Location; le polling lit Bridge.state (enum pending-acceptance|active|failed|rejected|expired|deleted). Compute↔compute supporté depuis CLOS-3255 (parité). |
 | `numspot_compute_bridge` | space | numspot-iaas | Non | Non | — | Appel direct + ParseHTTPError | Non | _à compléter_ | Pas de wrapper de retry. |
 | `numspot_dhcp_options` | space | numspot-iaas | Non | Non | — | RetryCreateUntilResourceAvailableWithBody | Non | _à compléter_ |  |
 | `numspot_hybrid_bridge` | space | numspot-iaas | Non | Non | — | Appel direct raw | Non | _à compléter_ | Pas de wrapper de retry. |

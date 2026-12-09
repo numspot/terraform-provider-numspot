@@ -1,0 +1,1592 @@
+---
+version: 2
+interactions:
+    - id: 0
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 117
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form:
+            grant_type:
+                - client_credentials
+        headers:
+            Content-Type:
+                - application/x-www-form-urlencoded
+            User-Agent:
+                - TERRAFORM-NUMSPOT
+        url: https://api.preprod.eu-west-2.numspot.com/iam/token
+        method: POST
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 1208
+        uncompressed: false
+        body: '{"access_token": "FAKE_TOKEN","expires_in": 3600}'
+        headers:
+            Content-Length:
+                - "1208"
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "99"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:23 UTC
+        status: 200 OK
+        code: 200
+        duration: 5ms
+    - id: 1
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 1159
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: '{"token":"FAKE_TOKEN"}'
+        form: {}
+        headers:
+            Content-Type:
+                - application/json
+        url: https://api.preprod.eu-west-2.numspot.com/iam/token/convert
+        method: PUT
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding:
+            - chunked
+        trailer: {}
+        content_length: -1
+        uncompressed: false
+        body: '{"ak":"FAKE_ACCESS_KEY","sk":"FAKE_SECRET_KEY"}'
+        headers:
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "99"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:23 UTC
+        status: 200 OK
+        code: 200
+        duration: 5ms
+    - id: 2
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 117
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form:
+            grant_type:
+                - client_credentials
+        headers:
+            Content-Type:
+                - application/x-www-form-urlencoded
+            User-Agent:
+                - TERRAFORM-NUMSPOT
+        url: https://api.preprod.eu-west-2.numspot.com/iam/token
+        method: POST
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 1208
+        uncompressed: false
+        body: '{"access_token": "FAKE_TOKEN","expires_in": 3600}'
+        headers:
+            Content-Length:
+                - "1208"
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "99"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:24 UTC
+        status: 200 OK
+        code: 200
+        duration: 5ms
+    - id: 3
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 1159
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: '{"token":"FAKE_TOKEN"}'
+        form: {}
+        headers:
+            Content-Type:
+                - application/json
+        url: https://api.preprod.eu-west-2.numspot.com/iam/token/convert
+        method: PUT
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding:
+            - chunked
+        trailer: {}
+        content_length: -1
+        uncompressed: false
+        body: '{"ak":"FAKE_ACCESS_KEY","sk":"FAKE_SECRET_KEY"}'
+        headers:
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "98"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:23 UTC
+        status: 200 OK
+        code: 200
+        duration: 5ms
+    - id: 4
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 40
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: '{"ipRange":"10.101.1.0/24","tenancy":""}'
+        form: {}
+        headers:
+            Content-Type:
+                - application/json
+        url: https://api.preprod.eu-west-2.numspot.com/compute/spaces/00000000-0000-0000-0000-000000000000/vpcs
+        method: POST
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 132
+        uncompressed: false
+        body: '{"dhcpOptionsSetId":"dopt-49f6697c","ipRange":"10.101.1.0/24","state":"available","tags":[],"tenancy":"default","id":"vpc-cb110b5f"}'
+        headers:
+            Access-Control-Allow-Origin:
+                - '*'
+            Content-Length:
+                - "132"
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Referrer-Policy:
+                - same-origin
+            Server:
+                - nginx
+            Strict-Transport-Security:
+                - max-age=31536000; includeSubdomains;
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "99"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:24 UTC
+            X-Xss-Protection:
+                - 1; mode=block
+        status: 201 Created
+        code: 201
+        duration: 5ms
+    - id: 5
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 40
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: '{"ipRange":"10.101.2.0/24","tenancy":""}'
+        form: {}
+        headers:
+            Content-Type:
+                - application/json
+        url: https://api.preprod.eu-west-2.numspot.com/compute/spaces/00000000-0000-0000-0000-000000000000/vpcs
+        method: POST
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 132
+        uncompressed: false
+        body: '{"dhcpOptionsSetId":"dopt-49f6697c","ipRange":"10.101.2.0/24","state":"available","tags":[],"tenancy":"default","id":"vpc-d07239a3"}'
+        headers:
+            Access-Control-Allow-Origin:
+                - '*'
+            Content-Length:
+                - "132"
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Referrer-Policy:
+                - same-origin
+            Server:
+                - nginx
+            Strict-Transport-Security:
+                - max-age=31536000; includeSubdomains;
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "98"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:24 UTC
+            X-Xss-Protection:
+                - 1; mode=block
+        status: 201 Created
+        code: 201
+        duration: 5ms
+    - id: 6
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 91
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: '{"resourceIds":["vpc-cb110b5f"],"tags":[{"key":"name","value":"terraform-bridge-acctest"}]}'
+        form: {}
+        headers:
+            Content-Type:
+                - application/json
+        url: https://api.preprod.eu-west-2.numspot.com/compute/spaces/00000000-0000-0000-0000-000000000000/bulk/tags
+        method: PATCH
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 0
+        uncompressed: false
+        body: ""
+        headers:
+            Content-Security-Policy:
+                - default-src 'none'
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "99"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:25 UTC
+        status: 204 No Content
+        code: 204
+        duration: 5ms
+    - id: 7
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 91
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: '{"resourceIds":["vpc-d07239a3"],"tags":[{"key":"name","value":"terraform-bridge-acctest"}]}'
+        form: {}
+        headers:
+            Content-Type:
+                - application/json
+        url: https://api.preprod.eu-west-2.numspot.com/compute/spaces/00000000-0000-0000-0000-000000000000/bulk/tags
+        method: PATCH
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 0
+        uncompressed: false
+        body: ""
+        headers:
+            Content-Security-Policy:
+                - default-src 'none'
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "98"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:25 UTC
+        status: 204 No Content
+        code: 204
+        duration: 5ms
+    - id: 8
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers: {}
+        url: https://api.preprod.eu-west-2.numspot.com/compute/spaces/00000000-0000-0000-0000-000000000000/vpcs/vpc-d07239a3
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 181
+        uncompressed: false
+        body: '{"dhcpOptionsSetId":"dopt-49f6697c","ipRange":"10.101.2.0/24","state":"available","tags":[{"key":"name","value":"terraform-bridge-acctest"}],"tenancy":"default","id":"vpc-d07239a3"}'
+        headers:
+            Access-Control-Allow-Origin:
+                - '*'
+            Content-Length:
+                - "181"
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Referrer-Policy:
+                - same-origin
+            Server:
+                - nginx
+            Strict-Transport-Security:
+                - max-age=31536000; includeSubdomains;
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "99"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:31 UTC
+            X-Xss-Protection:
+                - 1; mode=block
+        status: 200 OK
+        code: 200
+        duration: 5ms
+    - id: 9
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers: {}
+        url: https://api.preprod.eu-west-2.numspot.com/compute/spaces/00000000-0000-0000-0000-000000000000/vpcs/vpc-cb110b5f
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 181
+        uncompressed: false
+        body: '{"dhcpOptionsSetId":"dopt-49f6697c","ipRange":"10.101.1.0/24","state":"available","tags":[{"key":"name","value":"terraform-bridge-acctest"}],"tenancy":"default","id":"vpc-cb110b5f"}'
+        headers:
+            Access-Control-Allow-Origin:
+                - '*'
+            Content-Length:
+                - "181"
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Referrer-Policy:
+                - same-origin
+            Server:
+                - nginx
+            Strict-Transport-Security:
+                - max-age=31536000; includeSubdomains;
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "99"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:31 UTC
+            X-Xss-Protection:
+                - 1; mode=block
+        status: 200 OK
+        code: 200
+        duration: 5ms
+    - id: 10
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 94
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: '{"left":{"id":"vpc-cb110b5f","type":"compute"},"right":{"id":"vpc-d07239a3","type":"compute"}}'
+        form: {}
+        headers:
+            Content-Type:
+                - application/json
+        url: https://api.preprod.eu-west-2.numspot.com/connectivity/spaces/00000000-0000-0000-0000-000000000000/bridges
+        method: POST
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 180
+        uncompressed: false
+        body: |
+            {"id":"01a25c44-a29c-7ed6-906f-03538225293c","left":{"id":"vpc-cb110b5f","type":"compute"},"right":{"id":"vpc-d07239a3","type":"compute"},"routes":[],"state":"pending-acceptance"}
+        headers:
+            Content-Length:
+                - "180"
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Location:
+                - /connectivity/spaces/673bb25a-294d-4ded-b1dd-b63a7d701ea6/bridges/01a25c44-a29c-7ed6-906f-03538225293c
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "98"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:31 UTC
+        status: 202 Accepted
+        code: 202
+        duration: 5ms
+    - id: 11
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers: {}
+        url: https://api.preprod.eu-west-2.numspot.com/connectivity/spaces/00000000-0000-0000-0000-000000000000/bridges/01a25c44-a29c-7ed6-906f-03538225293c
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 277
+        uncompressed: false
+        body: |
+            {"id":"01a25c44-a29c-7ed6-906f-03538225293c","left":{"id":"vpc-cb110b5f","type":"compute"},"right":{"id":"vpc-d07239a3","type":"compute"},"routes":[{"gatewayId":"pcx-7b077866","ipRange":"10.101.2.0/24"},{"gatewayId":"pcx-7b077866","ipRange":"10.101.1.0/24"}],"state":"active"}
+        headers:
+            Content-Length:
+                - "277"
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "99"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:37 UTC
+        status: 200 OK
+        code: 200
+        duration: 5ms
+    - id: 12
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers: {}
+        url: https://api.preprod.eu-west-2.numspot.com/connectivity/spaces/00000000-0000-0000-0000-000000000000/bridges
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 289
+        uncompressed: false
+        body: |
+            {"items":[{"id":"01a25c44-a29c-7ed6-906f-03538225293c","left":{"id":"vpc-cb110b5f","type":"compute"},"right":{"id":"vpc-d07239a3","type":"compute"},"routes":[{"gatewayId":"pcx-7b077866","ipRange":"10.101.2.0/24"},{"gatewayId":"pcx-7b077866","ipRange":"10.101.1.0/24"}],"state":"active"}]}
+        headers:
+            Content-Length:
+                - "289"
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "99"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:37 UTC
+        status: 200 OK
+        code: 200
+        duration: 5ms
+    - id: 13
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 117
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form:
+            grant_type:
+                - client_credentials
+        headers:
+            Content-Type:
+                - application/x-www-form-urlencoded
+            User-Agent:
+                - TERRAFORM-NUMSPOT
+        url: https://api.preprod.eu-west-2.numspot.com/iam/token
+        method: POST
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 1208
+        uncompressed: false
+        body: '{"access_token": "FAKE_TOKEN","expires_in": 3600}'
+        headers:
+            Content-Length:
+                - "1208"
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "99"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:37 UTC
+        status: 200 OK
+        code: 200
+        duration: 5ms
+    - id: 14
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 1159
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: '{"token":"FAKE_TOKEN"}'
+        form: {}
+        headers:
+            Content-Type:
+                - application/json
+        url: https://api.preprod.eu-west-2.numspot.com/iam/token/convert
+        method: PUT
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding:
+            - chunked
+        trailer: {}
+        content_length: -1
+        uncompressed: false
+        body: '{"ak":"FAKE_ACCESS_KEY","sk":"FAKE_SECRET_KEY"}'
+        headers:
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "98"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:37 UTC
+        status: 200 OK
+        code: 200
+        duration: 5ms
+    - id: 15
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers: {}
+        url: https://api.preprod.eu-west-2.numspot.com/connectivity/spaces/00000000-0000-0000-0000-000000000000/bridges
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 289
+        uncompressed: false
+        body: |
+            {"items":[{"id":"01a25c44-a29c-7ed6-906f-03538225293c","left":{"id":"vpc-cb110b5f","type":"compute"},"right":{"id":"vpc-d07239a3","type":"compute"},"routes":[{"gatewayId":"pcx-7b077866","ipRange":"10.101.2.0/24"},{"gatewayId":"pcx-7b077866","ipRange":"10.101.1.0/24"}],"state":"active"}]}
+        headers:
+            Content-Length:
+                - "289"
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "99"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:38 UTC
+        status: 200 OK
+        code: 200
+        duration: 5ms
+    - id: 16
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 117
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form:
+            grant_type:
+                - client_credentials
+        headers:
+            Content-Type:
+                - application/x-www-form-urlencoded
+            User-Agent:
+                - TERRAFORM-NUMSPOT
+        url: https://api.preprod.eu-west-2.numspot.com/iam/token
+        method: POST
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 1208
+        uncompressed: false
+        body: '{"access_token": "FAKE_TOKEN","expires_in": 3600}'
+        headers:
+            Content-Length:
+                - "1208"
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "98"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:38 UTC
+        status: 200 OK
+        code: 200
+        duration: 5ms
+    - id: 17
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 1159
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: '{"token":"FAKE_TOKEN"}'
+        form: {}
+        headers:
+            Content-Type:
+                - application/json
+        url: https://api.preprod.eu-west-2.numspot.com/iam/token/convert
+        method: PUT
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding:
+            - chunked
+        trailer: {}
+        content_length: -1
+        uncompressed: false
+        body: '{"ak":"FAKE_ACCESS_KEY","sk":"FAKE_SECRET_KEY"}'
+        headers:
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "99"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:38 UTC
+        status: 200 OK
+        code: 200
+        duration: 5ms
+    - id: 18
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers: {}
+        url: https://api.preprod.eu-west-2.numspot.com/compute/spaces/00000000-0000-0000-0000-000000000000/vpcs/vpc-d07239a3
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 181
+        uncompressed: false
+        body: '{"dhcpOptionsSetId":"dopt-49f6697c","ipRange":"10.101.2.0/24","state":"available","tags":[{"key":"name","value":"terraform-bridge-acctest"}],"tenancy":"default","id":"vpc-d07239a3"}'
+        headers:
+            Access-Control-Allow-Origin:
+                - '*'
+            Content-Length:
+                - "181"
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Referrer-Policy:
+                - same-origin
+            Server:
+                - nginx
+            Strict-Transport-Security:
+                - max-age=31536000; includeSubdomains;
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "97"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:38 UTC
+            X-Xss-Protection:
+                - 1; mode=block
+        status: 200 OK
+        code: 200
+        duration: 5ms
+    - id: 19
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers: {}
+        url: https://api.preprod.eu-west-2.numspot.com/compute/spaces/00000000-0000-0000-0000-000000000000/vpcs/vpc-cb110b5f
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 181
+        uncompressed: false
+        body: '{"dhcpOptionsSetId":"dopt-49f6697c","ipRange":"10.101.1.0/24","state":"available","tags":[{"key":"name","value":"terraform-bridge-acctest"}],"tenancy":"default","id":"vpc-cb110b5f"}'
+        headers:
+            Access-Control-Allow-Origin:
+                - '*'
+            Content-Length:
+                - "181"
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Referrer-Policy:
+                - same-origin
+            Server:
+                - nginx
+            Strict-Transport-Security:
+                - max-age=31536000; includeSubdomains;
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "96"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:38 UTC
+            X-Xss-Protection:
+                - 1; mode=block
+        status: 200 OK
+        code: 200
+        duration: 5ms
+    - id: 20
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers: {}
+        url: https://api.preprod.eu-west-2.numspot.com/connectivity/spaces/00000000-0000-0000-0000-000000000000/bridges/01a25c44-a29c-7ed6-906f-03538225293c
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 277
+        uncompressed: false
+        body: |
+            {"id":"01a25c44-a29c-7ed6-906f-03538225293c","left":{"id":"vpc-cb110b5f","type":"compute"},"right":{"id":"vpc-d07239a3","type":"compute"},"routes":[{"gatewayId":"pcx-7b077866","ipRange":"10.101.2.0/24"},{"gatewayId":"pcx-7b077866","ipRange":"10.101.1.0/24"}],"state":"active"}
+        headers:
+            Content-Length:
+                - "277"
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "95"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:38 UTC
+        status: 200 OK
+        code: 200
+        duration: 5ms
+    - id: 21
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers: {}
+        url: https://api.preprod.eu-west-2.numspot.com/connectivity/spaces/00000000-0000-0000-0000-000000000000/bridges
+        method: GET
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 289
+        uncompressed: false
+        body: |
+            {"items":[{"id":"01a25c44-a29c-7ed6-906f-03538225293c","left":{"id":"vpc-cb110b5f","type":"compute"},"right":{"id":"vpc-d07239a3","type":"compute"},"routes":[{"gatewayId":"pcx-7b077866","ipRange":"10.101.2.0/24"},{"gatewayId":"pcx-7b077866","ipRange":"10.101.1.0/24"}],"state":"active"}]}
+        headers:
+            Content-Length:
+                - "289"
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "99"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:38 UTC
+        status: 200 OK
+        code: 200
+        duration: 5ms
+    - id: 22
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 117
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form:
+            grant_type:
+                - client_credentials
+        headers:
+            Content-Type:
+                - application/x-www-form-urlencoded
+            User-Agent:
+                - TERRAFORM-NUMSPOT
+        url: https://api.preprod.eu-west-2.numspot.com/iam/token
+        method: POST
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 1208
+        uncompressed: false
+        body: '{"access_token": "FAKE_TOKEN","expires_in": 3600}'
+        headers:
+            Content-Length:
+                - "1208"
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "94"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:38 UTC
+        status: 200 OK
+        code: 200
+        duration: 5ms
+    - id: 23
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 1159
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: '{"token":"FAKE_TOKEN"}'
+        form: {}
+        headers:
+            Content-Type:
+                - application/json
+        url: https://api.preprod.eu-west-2.numspot.com/iam/token/convert
+        method: PUT
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding:
+            - chunked
+        trailer: {}
+        content_length: -1
+        uncompressed: false
+        body: '{"ak":"FAKE_ACCESS_KEY","sk":"FAKE_SECRET_KEY"}'
+        headers:
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "98"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:38 UTC
+        status: 200 OK
+        code: 200
+        duration: 5ms
+    - id: 24
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 117
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form:
+            grant_type:
+                - client_credentials
+        headers:
+            Content-Type:
+                - application/x-www-form-urlencoded
+            User-Agent:
+                - TERRAFORM-NUMSPOT
+        url: https://api.preprod.eu-west-2.numspot.com/iam/token
+        method: POST
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 1208
+        uncompressed: false
+        body: '{"access_token": "FAKE_TOKEN","expires_in": 3600}'
+        headers:
+            Content-Length:
+                - "1208"
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "98"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:38 UTC
+        status: 200 OK
+        code: 200
+        duration: 5ms
+    - id: 25
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 1159
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: '{"token":"FAKE_TOKEN"}'
+        form: {}
+        headers:
+            Content-Type:
+                - application/json
+        url: https://api.preprod.eu-west-2.numspot.com/iam/token/convert
+        method: PUT
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding:
+            - chunked
+        trailer: {}
+        content_length: -1
+        uncompressed: false
+        body: '{"ak":"FAKE_ACCESS_KEY","sk":"FAKE_SECRET_KEY"}'
+        headers:
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "97"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:38 UTC
+        status: 200 OK
+        code: 200
+        duration: 5ms
+    - id: 26
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers: {}
+        url: https://api.preprod.eu-west-2.numspot.com/connectivity/spaces/00000000-0000-0000-0000-000000000000/bridges/01a25c44-a29c-7ed6-906f-03538225293c
+        method: DELETE
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 0
+        uncompressed: false
+        body: ""
+        headers:
+            Content-Security-Policy:
+                - default-src 'none'
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "96"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:38 UTC
+        status: 204 No Content
+        code: 204
+        duration: 5ms
+    - id: 27
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers: {}
+        url: https://api.preprod.eu-west-2.numspot.com/compute/spaces/00000000-0000-0000-0000-000000000000/vpcs/vpc-d07239a3
+        method: DELETE
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 285
+        uncompressed: false
+        body: '{"type":"urn:numspot:errors#duplicated_resource","title":"Conflict","detail":"VPC has attached resources: Cannot perform the action. The Vpc vpc-d07239a3 is in use. It has VpcPeering(s): pcx-7b077866","instance":"/compute/spaces/00000000-0000-0000-0000-000000000000/vpcs/vpc-d07239a3"}'
+        headers:
+            Access-Control-Allow-Origin:
+                - '*'
+            Content-Length:
+                - "285"
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/problem+json
+            Server:
+                - nginx
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "99"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:39 UTC
+        status: 409 Conflict
+        code: 409
+        duration: 5ms
+    - id: 28
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers: {}
+        url: https://api.preprod.eu-west-2.numspot.com/compute/spaces/00000000-0000-0000-0000-000000000000/vpcs/vpc-cb110b5f
+        method: DELETE
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 285
+        uncompressed: false
+        body: '{"type":"urn:numspot:errors#duplicated_resource","title":"Conflict","detail":"VPC has attached resources: Cannot perform the action. The Vpc vpc-cb110b5f is in use. It has VpcPeering(s): pcx-7b077866","instance":"/compute/spaces/00000000-0000-0000-0000-000000000000/vpcs/vpc-cb110b5f"}'
+        headers:
+            Access-Control-Allow-Origin:
+                - '*'
+            Content-Length:
+                - "285"
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/problem+json
+            Server:
+                - nginx
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "99"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:39 UTC
+        status: 409 Conflict
+        code: 409
+        duration: 5ms
+    - id: 29
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers: {}
+        url: https://api.preprod.eu-west-2.numspot.com/compute/spaces/00000000-0000-0000-0000-000000000000/vpcs/vpc-d07239a3
+        method: DELETE
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 0
+        uncompressed: false
+        body: ""
+        headers:
+            Access-Control-Allow-Origin:
+                - '*'
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Referrer-Policy:
+                - same-origin
+            Server:
+                - nginx
+            Strict-Transport-Security:
+                - max-age=31536000; includeSubdomains;
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "99"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:45 UTC
+            X-Xss-Protection:
+                - 1; mode=block
+        status: 204 No Content
+        code: 204
+        duration: 5ms
+    - id: 30
+      request:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        content_length: 0
+        transfer_encoding: []
+        trailer: {}
+        host: api.preprod.eu-west-2.numspot.com
+        remote_addr: ""
+        request_uri: ""
+        body: ""
+        form: {}
+        headers: {}
+        url: https://api.preprod.eu-west-2.numspot.com/compute/spaces/00000000-0000-0000-0000-000000000000/vpcs/vpc-cb110b5f
+        method: DELETE
+      response:
+        proto: HTTP/1.1
+        proto_major: 1
+        proto_minor: 1
+        transfer_encoding: []
+        trailer: {}
+        content_length: 0
+        uncompressed: false
+        body: ""
+        headers:
+            Access-Control-Allow-Origin:
+                - '*'
+            Content-Security-Policy:
+                - default-src 'none'
+            Content-Type:
+                - application/json
+            Referrer-Policy:
+                - same-origin
+            Server:
+                - nginx
+            Strict-Transport-Security:
+                - max-age=31536000; includeSubdomains;
+            Vary:
+                - Origin
+            X-Content-Type-Options:
+                - nosniff
+            X-Frame-Options:
+                - deny
+            X-Ratelimit-Limit:
+                - "100"
+            X-Ratelimit-Remaining:
+                - "99"
+            X-Ratelimit-Reset:
+                - Wed, 09 Dec 2026 19:25:46 UTC
+            X-Xss-Protection:
+                - 1; mode=block
+        status: 204 No Content
+        code: 204
+        duration: 5ms

@@ -69,6 +69,16 @@ const (
 	BridgeRightTypeManagedservice BridgeRightType = "managedservice"
 )
 
+// Defines values for BridgeState.
+const (
+	BridgeStateActive            BridgeState = "active"
+	BridgeStateDeleted           BridgeState = "deleted"
+	BridgeStateExpired           BridgeState = "expired"
+	BridgeStateFailed            BridgeState = "failed"
+	BridgeStatePendingAcceptance BridgeState = "pending-acceptance"
+	BridgeStateRejected          BridgeState = "rejected"
+)
+
 // Defines values for CatalogueInternalServerErrorType.
 const (
 	CatalogueInternalServerErrorTypeUrnNumspotErrorsInternalError CatalogueInternalServerErrorType = "urn:numspot:errors#internal_error"
@@ -452,11 +462,11 @@ const (
 
 // Defines values for ImageExportTaskState.
 const (
-	Cancelled     ImageExportTaskState = "cancelled"
-	Completed     ImageExportTaskState = "completed"
-	Failed        ImageExportTaskState = "failed"
-	Pending       ImageExportTaskState = "pending"
-	Pendingqueued ImageExportTaskState = "pending/queued"
+	ImageExportTaskStateCancelled     ImageExportTaskState = "cancelled"
+	ImageExportTaskStateCompleted     ImageExportTaskState = "completed"
+	ImageExportTaskStateFailed        ImageExportTaskState = "failed"
+	ImageExportTaskStatePending       ImageExportTaskState = "pending"
+	ImageExportTaskStatePendingqueued ImageExportTaskState = "pending/queued"
 )
 
 // Defines values for ImmutableSpaceStatus.
@@ -1402,6 +1412,9 @@ type Bridge struct {
 		GatewayId string `json:"gatewayId"`
 		IpRange   string `json:"ipRange"`
 	} `json:"routes,omitempty"`
+
+	// State The state of the bridge (`pending-acceptance` | `active` | `failed` | `rejected` | `expired` | `deleted`). `pending-acceptance` means the bridge is being provisioned: the platform creates and accepts the private connections automatically.
+	State *BridgeState `json:"state,omitempty"`
 }
 
 // BridgeLeftType defines model for Bridge.Left.Type.
@@ -1409,6 +1422,9 @@ type BridgeLeftType string
 
 // BridgeRightType defines model for Bridge.Right.Type.
 type BridgeRightType string
+
+// BridgeState The state of the bridge (`pending-acceptance` | `active` | `failed` | `rejected` | `expired` | `deleted`). `pending-acceptance` means the bridge is being provisioned: the platform creates and accepts the private connections automatically.
+type BridgeState string
 
 // Bridges List of bridges.
 type Bridges struct {
@@ -8234,6 +8250,9 @@ type ConvertToken200Response = AKSK
 
 // CreateAKSK201Response defines model for CreateAKSK201Response.
 type CreateAKSK201Response = CreatedAKSK
+
+// CreateClientGateway200Response Information about the client gateway.
+type CreateClientGateway200Response = ClientGateway
 
 // CreateClientGateway201Response Information about the client gateway.
 type CreateClientGateway201Response = ClientGateway
@@ -42505,6 +42524,7 @@ func (r ListClientGatewaysResponse) StatusCode() int {
 type CreateClientGatewayResponse struct {
 	Body                      []byte
 	HTTPResponse              *http.Response
+	JSON200                   *CreateClientGateway200Response
 	JSON201                   *CreateClientGateway201Response
 	ApplicationproblemJSON400 *Error400
 	ApplicationproblemJSON401 *Error401
@@ -59553,6 +59573,13 @@ func ParseCreateClientGatewayResponse(rsp *http.Response) (*CreateClientGatewayR
 	}
 
 	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CreateClientGateway200Response
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
 		var dest CreateClientGateway201Response
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
