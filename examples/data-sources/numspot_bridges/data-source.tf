@@ -15,11 +15,11 @@ resource "numspot_vpc" "vpc_dest" {
 }
 
 resource "numspot_bridge" "bridge" {
-  left {
+  left = {
     id   = numspot_vpc.vpc_source.id
     type = "compute"
   }
-  right {
+  right = {
     id   = numspot_vpc.vpc_dest.id
     type = "compute"
   }

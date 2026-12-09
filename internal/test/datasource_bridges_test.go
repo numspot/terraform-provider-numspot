@@ -42,11 +42,11 @@ resource "numspot_vpc" "vpc-destination-bridge-datasource-acctest" {
 }
 
 resource "numspot_bridge" "resource-bridge-datasource-acctest" {
-  left {
+  left = {
     id   = numspot_vpc.vpc-source-bridge-datasource-acctest.id
     type = "compute"
   }
-  right {
+  right = {
     id   = numspot_vpc.vpc-destination-bridge-datasource-acctest.id
     type = "compute"
   }

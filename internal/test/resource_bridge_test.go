@@ -33,11 +33,11 @@ resource "numspot_vpc" "vpc-dest" {
 }
 
 resource "numspot_bridge" "resource-bridge-resource-acctest" {
-  left {
+  left = {
     id   = numspot_vpc.vpc-source.id
     type = "compute"
   }
-  right {
+  right = {
     id   = numspot_vpc.vpc-dest.id
     type = "compute"
   }
