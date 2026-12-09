@@ -2,6 +2,7 @@
 # Do not edit by hand: run `make generate-resource-registry`.
 
 # Per-resource ownership (from owner_team)
+/internal/services/bridge/           @numspot/numspot-iaas
 /internal/services/bucket/           @numspot/numspot-iaas
 /internal/services/clientgateway/    @numspot/numspot-iaas
 /internal/services/computebridge/    @numspot/numspot-iaas

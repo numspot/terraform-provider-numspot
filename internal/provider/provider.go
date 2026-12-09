@@ -13,6 +13,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
 	"github.com/numspot/terraform-provider-numspot/internal/client"
+	"github.com/numspot/terraform-provider-numspot/internal/services/bridge"
 	"github.com/numspot/terraform-provider-numspot/internal/services/bucket"
 	"github.com/numspot/terraform-provider-numspot/internal/services/clientgateway"
 	"github.com/numspot/terraform-provider-numspot/internal/services/computebridge"
@@ -343,6 +344,7 @@ func (p *numspotProvider) DataSources(_ context.Context) []func() datasource.Dat
 		servercertificate.NewServerCertificatesDataSource,
 		postgrescluster.NewPostgresClustersDataSource,
 		kubernetescluster.NewKubernetesClustersDataSource,
+		bridge.NewBridgesDataSource,
 	}
 }
 
@@ -376,5 +378,6 @@ func (p *numspotProvider) Resources(_ context.Context) []func() resource.Resourc
 		kubernetescluster.NewKubernetesClusterResource,
 		kubernetesnodepool.NewKubernetesNodepoolResource,
 		postgrescluster.NewPostgresClusterResource,
+		bridge.NewBridgeResource,
 	}
 }

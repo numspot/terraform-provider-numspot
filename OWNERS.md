@@ -9,6 +9,7 @@ Each Terraform resource is owned by the team declared in its `owner_team` field 
 
 ### numspot-iaas
 
+- `numspot_bridge` — `internal/services/bridge/`
 - `numspot_bucket` — `internal/services/bucket/`
 - `numspot_client_gateway` — `internal/services/clientgateway/`
 - `numspot_compute_bridge` — `internal/services/computebridge/`

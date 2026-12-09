@@ -1,0 +1,26 @@
+provider:
+  name: numspot
+
+resources:
+  bridge:
+    create:
+      method: POST
+      path: /connectivity/spaces/{spaceId}/bridges
+    delete:
+      method: DELETE
+      path: /connectivity/spaces/{spaceId}/bridges/{id}
+    read:
+      method: GET
+      path: /connectivity/spaces/{spaceId}/bridges/{id}
+    schema:
+      ignores:
+        - spaceId
+
+data_sources:
+  bridge:
+    read:
+      method: GET
+      path: /connectivity/spaces/{spaceId}/bridges
+    schema:
+      ignores:
+        - spaceId

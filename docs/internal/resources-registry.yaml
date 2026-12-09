@@ -426,6 +426,32 @@ resources:
     backend_statuses: []
     notes: Pas de wrapper de retry.
 
+  - name: bridge
+    terraform_name: numspot_bridge
+    category: Réseau
+    owner_team: numspot-iaas
+    scope: space
+    operations:
+      create:
+        async: true
+        polling_states:
+          pending: [pending-acceptance]
+          target: [active]
+        retry_pattern: POST 202 (JSON202) + RetryReadUntilStateValid (core écrit main)
+        timeout_default: 5m
+        timeout_configurable: false
+      delete:
+        async: false
+        retry_pattern: RetryDeleteUntilResourceAvailable
+        timeout_default: 5m
+        timeout_configurable: false
+    backend_statuses: []
+    notes: >-
+      Remplace numspot_compute_bridge et numspot_hybrid_bridge sur l'API unifiée
+      /bridges (CLOS-2784). Le create répond 202 + Location; le polling lit
+      Bridge.state (enum pending-acceptance|active|failed|rejected|expired|deleted).
+      Compute↔compute supporté depuis CLOS-3255 (parité).
+
   - name: hybrid_bridge
     terraform_name: numspot_hybrid_bridge
     category: Réseau
