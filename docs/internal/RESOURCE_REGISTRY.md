@@ -26,6 +26,7 @@ Ce référentiel centralise, par catégorie de la console Numspot, les informati
 | `numspot_kubernetes_cluster` | space | numspot-paas | Oui | Non | PENDING, CREATING, DELETING → RUNNING, FAILED | RetryReadUntilStatusStateValidWithTimeout | Oui | _à compléter_ | Seule ressource avec un timeout configurable via `timeouts.create`. |
 | `numspot_kubernetes_nodepool` | space | numspot-paas | Non | Non | — | Appel direct + ParseHTTPError | Non | _à compléter_ | Aucun retry ni state polling actuellement. |
 | `numspot_postgres_cluster` | space | numspot-paas | Oui | Non | PENDING, CREATING, DELETING → RUNNING, FAILED | RetryReadUntilStatusStateValid | Non | _à compléter_ |  |
+| `numspot_registry` | space | numspot-paas | Oui | Non | PENDING, CREATING, DELETING, UPGRADING, REPAIRING → RUNNING, FAILED | RetryReadUntilStatusStateValid | Non | _à compléter_ | Harbor Container Registry. Read exposes a sensitive computed admin_password (dedicated /password endpoint, re-read on every refresh). Data source: numspot_registries (list). |
 
 ## Compute
 

@@ -183,6 +183,7 @@ type syntheticAttrSpec struct {
 	ElementType        string              `yaml:"element_type"`
 	Description        string              `yaml:"description"`
 	DeprecationMessage string              `yaml:"deprecation_message"`
+	Sensitive          bool                `yaml:"sensitive"`
 	Attributes         []syntheticAttrSpec `yaml:"attributes"`
 }
 
@@ -397,7 +398,8 @@ func normalizeTags(res *resource.Resource) {
 // `items.`-prefixed specs target the datasource (see injectDSSyntheticAttributes)
 // and are skipped here.
 func injectSyntheticAttributes(res *resource.Resource, resName string, specs []syntheticAttrSpec) {
-	for _, sp := range specs {
+	for i := range specs {
+		sp := &specs[i]
 		if sp.Path == "" {
 			fail("synthetic attribute with empty path in resource %q", resName)
 		}
@@ -406,7 +408,7 @@ func injectSyntheticAttributes(res *resource.Resource, resName string, specs []s
 		}
 		segs := strings.Split(sp.Path, ".")
 		leaf := segs[len(segs)-1]
-		attr, err := buildSyntheticAttribute(leaf, &sp)
+		attr, err := buildSyntheticAttribute(leaf, sp)
 		if err != nil {
 			fail("synthetic attribute %q in resource %q: %v", sp.Path, resName, err)
 		}
@@ -446,8 +448,8 @@ func injectDSSyntheticAttributes(s *spec.Specification, resName string, specs []
 			continue
 		}
 		matched = true
-		for _, sp := range dsSpecs {
-			injectDSSyntheticAttribute(ds, resName, &sp)
+		for i := range dsSpecs {
+			injectDSSyntheticAttribute(ds, resName, &dsSpecs[i])
 		}
 	}
 	if !matched {
@@ -457,7 +459,8 @@ func injectDSSyntheticAttributes(s *spec.Specification, resName string, specs []
 
 func collectDSSyntheticSpecs(resName string, specs []syntheticAttrSpec) []syntheticAttrSpec {
 	var dsSpecs []syntheticAttrSpec
-	for _, sp := range specs {
+	for i := range specs {
+		sp := specs[i]
 		if !strings.HasPrefix(sp.Path, "items.") {
 			continue
 		}
@@ -535,8 +538,8 @@ func buildSyntheticAttribute(name string, sp *syntheticAttrSpec) (resource.Attri
 	return a, nil
 }
 
-func buildSyntheticString(a *resource.Attribute, _ string, _ *syntheticAttrSpec, cor schema.ComputedOptionalRequired, desc, dep *string) error {
-	a.String = &resource.StringAttribute{ComputedOptionalRequired: cor, Description: desc, DeprecationMessage: dep}
+func buildSyntheticString(a *resource.Attribute, _ string, sp *syntheticAttrSpec, cor schema.ComputedOptionalRequired, desc, dep *string) error {
+	a.String = &resource.StringAttribute{ComputedOptionalRequired: cor, Description: desc, DeprecationMessage: dep, Sensitive: optBool(sp.Sensitive)}
 	return nil
 }
 
@@ -591,12 +594,13 @@ func buildSyntheticSingleNested(
 
 func buildSyntheticChildren(name string, specs []syntheticAttrSpec) (resource.Attributes, error) {
 	children := make(resource.Attributes, 0, len(specs))
-	for _, c := range specs {
+	for i := range specs {
+		c := &specs[i]
 		if c.Path == "" {
 			return nil, fmt.Errorf("%w under %q", errNestedAttributeEmptyPath, name)
 		}
 		seg := strings.Split(c.Path, ".")
-		child, err := buildSyntheticAttribute(seg[len(seg)-1], &c)
+		child, err := buildSyntheticAttribute(seg[len(seg)-1], c)
 		if err != nil {
 			return nil, err
 		}
@@ -739,6 +743,15 @@ func optStr(s string) *string {
 		return nil
 	}
 	return &s
+}
+
+// optBool returns nil for false (field unset) so the emitted schema keeps the
+// attribute non-sensitive by default, mirroring optStr's omission semantics.
+func optBool(b bool) *bool {
+	if !b {
+		return nil
+	}
+	return &b
 }
 
 // ── renames (collision-avoiding leaf renames) ───────────────────────
