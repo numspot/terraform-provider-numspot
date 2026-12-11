@@ -39,4 +39,5 @@ Each Terraform resource is owned by the team declared in its `owner_team` field 
 - `numspot_kubernetes_cluster` — `internal/services/kubernetescluster/`
 - `numspot_kubernetes_nodepool` — `internal/services/kubernetesnodepool/`
 - `numspot_postgres_cluster` — `internal/services/postgrescluster/`
+- `numspot_registry` — `internal/services/registry/`
 

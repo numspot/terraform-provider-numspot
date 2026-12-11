@@ -582,13 +582,34 @@ func (d *Descriptor) DatasourceConstructor() string {
 }
 
 // TFDatasourceName is the Terraform type name for the (list) datasource. It is
-// the resource name pluralized with an "s", but is left untouched when the name
-// is already plural (ends in "s"), e.g. dhcp_options -> numspot_dhcp_options.
+// the resource name pluralized ("snapshot" -> "snapshots"), honouring English
+// consonant+y morphology ("registry" -> "registries"), and is left untouched
+// when the name is already plural (ends in "s"), e.g.
+// dhcp_options -> numspot_dhcp_options.
 func (d *Descriptor) TFDatasourceName() string {
-	if strings.HasSuffix(d.Name, "s") {
-		return d.Name
+	return pluralizeName(d.Name)
+}
+
+// pluralizeName pluralizes an already snake_case resource name. Most names take
+// an "s" suffix (snapshot -> snapshots); a singular ending in consonant+y takes
+// "ies" (registry -> registries); a name already ending in "s" (dhcp_options,
+// treated as plural) is returned untouched.
+func pluralizeName(name string) string {
+	if strings.HasSuffix(name, "s") {
+		return name
 	}
-	return d.Name + "s"
+	if strings.HasSuffix(name, "y") && len(name) > 1 && !isVowel(name[len(name)-2]) {
+		return name[:len(name)-1] + "ies"
+	}
+	return name + "s"
+}
+
+func isVowel(c byte) bool {
+	switch c {
+	case 'a', 'e', 'i', 'o', 'u':
+		return true
+	}
+	return false
 }
 
 // CoreReadFuncName is the singular read function name in internal/core. It

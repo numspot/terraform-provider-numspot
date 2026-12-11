@@ -1,0 +1,40 @@
+provider:
+  name: numspot
+
+resources:
+  registry:
+    create:
+      method: POST
+      path: /registry/spaces/{spaceId}/registries
+    delete:
+      method: DELETE
+      path: /registry/spaces/{spaceId}/registries/{registryId}
+    read:
+      method: GET
+      path: /registry/spaces/{spaceId}/registries/{registryId}
+    update:
+      method: PUT
+      path: /registry/spaces/{spaceId}/registries/{registryId}
+    schema:
+      # OAS workaround: Registry.name / RegistryCreation.name ref
+      # StrictSlugMax63 (allOf composition) which tfplugingen-openapi v0.3.0
+      # cannot map — it then skips the WHOLE resource schema. The attribute is
+      # re-added flat via the descriptor's synthetic_attributes.
+      ignores:
+        - name
+        # The {registryId} path parameter maps to a redundant registry_id
+        # attribute; Terraform addresses the resource by its `id`.
+        # (Ignore key = the OAS parameter name, pre snake_case.)
+        - registryId
+
+data_sources:
+  registry:
+    read:
+      method: GET
+      path: /registry/spaces/{spaceId}/registries
+    schema:
+      ignores:
+        - items.name
+        # totalSize is a list-level field the generator cannot map (it only
+        # serializes items); exposing it would ship an always-null attribute.
+        - totalSize
