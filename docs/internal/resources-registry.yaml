@@ -73,6 +73,36 @@ resources:
     backend_statuses: []
     notes: ""
 
+  - name: registry
+    terraform_name: numspot_registry
+    category: Services Managés
+    owner_team: numspot-paas
+    scope: space
+    operations:
+      create:
+        async: true
+        polling_states:
+          pending: [PENDING, CREATING, DELETING, UPGRADING, REPAIRING]
+          target: [RUNNING, FAILED]
+        retry_pattern: RetryReadUntilStatusStateValid
+        timeout_default: 15m
+        timeout_configurable: false
+      update:
+        async: true
+        polling_states:
+          pending: [PENDING, CREATING, DELETING, UPGRADING, REPAIRING]
+          target: [RUNNING, FAILED]
+        retry_pattern: RetryReadUntilStatusStateValid
+        timeout_default: 15m
+        timeout_configurable: false
+      delete:
+        async: false
+        retry_pattern: RetryDeleteUntilResourceAvailable
+        timeout_default: 5m
+        timeout_configurable: false
+    backend_statuses: []
+    notes: "Harbor Container Registry. Read exposes a sensitive computed admin_password (dedicated /password endpoint, re-read on every refresh). Data source: numspot_registries (list)."
+
   # ============================================================
   # Compute
   # ============================================================

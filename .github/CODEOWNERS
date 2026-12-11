@@ -29,3 +29,4 @@
 /internal/services/kubernetescluster/ @numspot/numspot-paas
 /internal/services/kubernetesnodepool/ @numspot/numspot-paas
 /internal/services/postgrescluster/  @numspot/numspot-paas
+/internal/services/registry/         @numspot/numspot-paas
