@@ -223,7 +223,7 @@
 														"name": "server_certificate_id",
 														"string": {
 															"computed_optional_required": "computed",
-															"description": "The NumSpot Resource Name of the server certificate."
+															"description": "The Numspot Resource Name of the server certificate."
 														}
 													}
 												]
@@ -452,7 +452,7 @@
 						"name": "public_ip",
 						"string": {
 							"computed_optional_required": "computed_optional",
-							"description": "(internet-facing only) The public IP you want to associate with the load balancer. If not specified, a public IP owned by NumSpot is associated."
+							"description": "(internet-facing only) The public IP you want to associate with the load balancer. If not specified, a public IP owned by Numspot is associated."
 						}
 					},
 					{

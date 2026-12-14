@@ -38,6 +38,7 @@ resource "numspot_registry" "registry" {
 ### Read-Only
 
 - `admin_password` (String, Sensitive) Administrator password of the registry.
+- `created_on` (String) Registry creation date and time (RFC 3339).
 - `host` (String) URL type
 - `id` (String) A string representing uuid.
 - `status` (Attributes) The status of the instance. (see [below for nested schema](#nestedatt--status))

@@ -230,7 +230,7 @@ interactions:
           host: api.eu-west-2.numspot.com
           remote_addr: ""
           request_uri: ""
-          body: '{"airGap":false,"cidr":"10.10.0.0/16","dedicatedEtcd":false,"name":"terraform-kubernetes-cluster-test","profile":"xsmall","version":"1.33","visibility":"EXTERNAL"}'
+          body: '{"airGap":false,"cidr":"10.10.0.0/16","dedicatedEtcd":false,"name":"terraform-kubernetes-cluster-test","profile":"xsmall","version":"1.34","visibility":"EXTERNAL"}'
           form: {}
           headers:
               Content-Type:
@@ -246,7 +246,7 @@ interactions:
           content_length: 285
           uncompressed: false
           body: |
-              {"cidr":"10.10.0.0/16","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Cluster is being created","state":"CREATING"},"version":"1.33","visibility":"EXTERNAL"}
+              {"cidr":"10.10.0.0/16","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Cluster is being created","state":"CREATING"},"version":"1.34","visibility":"EXTERNAL"}
           headers:
               Connection:
                   - keep-alive
@@ -298,7 +298,7 @@ interactions:
           content_length: 340
           uncompressed: false
           body: |
-              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.33","visibility":"EXTERNAL"}
+              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.34","visibility":"EXTERNAL"}
           headers:
               Connection:
                   - keep-alive
@@ -350,7 +350,7 @@ interactions:
           content_length: 340
           uncompressed: false
           body: |
-              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.33","visibility":"EXTERNAL"}
+              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.34","visibility":"EXTERNAL"}
           headers:
               Connection:
                   - keep-alive
@@ -402,7 +402,7 @@ interactions:
           content_length: 340
           uncompressed: false
           body: |
-              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.33","visibility":"EXTERNAL"}
+              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.34","visibility":"EXTERNAL"}
           headers:
               Connection:
                   - keep-alive
@@ -454,7 +454,7 @@ interactions:
           content_length: 340
           uncompressed: false
           body: |
-              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.33","visibility":"EXTERNAL"}
+              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.34","visibility":"EXTERNAL"}
           headers:
               Connection:
                   - keep-alive
@@ -506,7 +506,7 @@ interactions:
           content_length: 340
           uncompressed: false
           body: |
-              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.33","visibility":"EXTERNAL"}
+              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.34","visibility":"EXTERNAL"}
           headers:
               Connection:
                   - keep-alive
@@ -558,7 +558,7 @@ interactions:
           content_length: 340
           uncompressed: false
           body: |
-              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.33","visibility":"EXTERNAL"}
+              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.34","visibility":"EXTERNAL"}
           headers:
               Connection:
                   - keep-alive
@@ -610,7 +610,7 @@ interactions:
           content_length: 340
           uncompressed: false
           body: |
-              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.33","visibility":"EXTERNAL"}
+              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.34","visibility":"EXTERNAL"}
           headers:
               Connection:
                   - keep-alive
@@ -662,7 +662,7 @@ interactions:
           content_length: 340
           uncompressed: false
           body: |
-              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.33","visibility":"EXTERNAL"}
+              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.34","visibility":"EXTERNAL"}
           headers:
               Connection:
                   - keep-alive
@@ -714,7 +714,7 @@ interactions:
           content_length: 340
           uncompressed: false
           body: |
-              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.33","visibility":"EXTERNAL"}
+              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.34","visibility":"EXTERNAL"}
           headers:
               Connection:
                   - keep-alive
@@ -766,7 +766,7 @@ interactions:
           content_length: 340
           uncompressed: false
           body: |
-              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.33","visibility":"EXTERNAL"}
+              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.34","visibility":"EXTERNAL"}
           headers:
               Connection:
                   - keep-alive
@@ -818,7 +818,7 @@ interactions:
           content_length: 340
           uncompressed: false
           body: |
-              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.33","visibility":"EXTERNAL"}
+              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.34","visibility":"EXTERNAL"}
           headers:
               Connection:
                   - keep-alive
@@ -870,7 +870,7 @@ interactions:
           content_length: 340
           uncompressed: false
           body: |
-              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.33","visibility":"EXTERNAL"}
+              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.34","visibility":"EXTERNAL"}
           headers:
               Connection:
                   - keep-alive
@@ -922,7 +922,7 @@ interactions:
           content_length: 340
           uncompressed: false
           body: |
-              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.33","visibility":"EXTERNAL"}
+              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.34","visibility":"EXTERNAL"}
           headers:
               Connection:
                   - keep-alive
@@ -974,7 +974,7 @@ interactions:
           content_length: 340
           uncompressed: false
           body: |
-              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.33","visibility":"EXTERNAL"}
+              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is being provisioned.","state":"PENDING"},"version":"1.34","visibility":"EXTERNAL"}
           headers:
               Connection:
                   - keep-alive
@@ -1026,7 +1026,7 @@ interactions:
           content_length: 330
           uncompressed: false
           body: |
-              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is running.","state":"RUNNING"},"version":"1.33","visibility":"EXTERNAL"}
+              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is running.","state":"RUNNING"},"version":"1.34","visibility":"EXTERNAL"}
           headers:
               Connection:
                   - keep-alive
@@ -1078,7 +1078,7 @@ interactions:
           content_length: 342
           uncompressed: false
           body: |
-              {"items":[{"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is running.","state":"RUNNING"},"version":"1.33","visibility":"EXTERNAL"}]}
+              {"items":[{"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is running.","state":"RUNNING"},"version":"1.34","visibility":"EXTERNAL"}]}
           headers:
               Connection:
                   - keep-alive
@@ -1239,7 +1239,7 @@ interactions:
           content_length: 342
           uncompressed: false
           body: |
-              {"items":[{"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is running.","state":"RUNNING"},"version":"1.33","visibility":"EXTERNAL"}]}
+              {"items":[{"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is running.","state":"RUNNING"},"version":"1.34","visibility":"EXTERNAL"}]}
           headers:
               Connection:
                   - keep-alive
@@ -1400,7 +1400,7 @@ interactions:
           content_length: 330
           uncompressed: false
           body: |
-              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is running.","state":"RUNNING"},"version":"1.33","visibility":"EXTERNAL"}
+              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is running.","state":"RUNNING"},"version":"1.34","visibility":"EXTERNAL"}
           headers:
               Connection:
                   - keep-alive
@@ -1452,7 +1452,7 @@ interactions:
           content_length: 342
           uncompressed: false
           body: |
-              {"items":[{"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is running.","state":"RUNNING"},"version":"1.33","visibility":"EXTERNAL"}]}
+              {"items":[{"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Your Kubernetes cluster is running.","state":"RUNNING"},"version":"1.34","visibility":"EXTERNAL"}]}
           headers:
               Connection:
                   - keep-alive
@@ -1722,7 +1722,7 @@ interactions:
           content_length: 320
           uncompressed: false
           body: |
-              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Cluster is being deleted","state":"DELETING"},"version":"1.33","visibility":"EXTERNAL"}
+              {"cidr":"10.10.0.0/16","createdOn":"2026-10-05T12:22:28Z","dedicatedEtcd":false,"fullVersion":"v1.33.13","id":"74fc7f0e-621d-42c9-9f32-fa73e2872fa2","name":"terraform-kubernetes-cluster-test","profile":"xsmall","status":{"message":"Cluster is being deleted","state":"DELETING"},"version":"1.34","visibility":"EXTERNAL"}
           headers:
               Connection:
                   - keep-alive

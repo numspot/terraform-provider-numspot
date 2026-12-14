@@ -53,6 +53,13 @@
 										}
 									},
 									{
+										"name": "ready",
+										"bool": {
+											"computed_optional_required": "computed",
+											"description": "Whether the pool's machines report all their status conditions as True. False when the machines cannot be observed (status import not yet materialized, legacy pool, or the pool's addon not yet reconciled)."
+										}
+									},
+									{
 										"name": "replicas",
 										"int64": {
 											"computed_optional_required": "computed",
@@ -120,6 +127,20 @@
 													}
 												}
 											]
+										}
+									},
+									{
+										"name": "vm_id",
+										"string": {
+											"computed_optional_required": "computed",
+											"description": "Observed virtual machine id of the pool's machines (e.g. i-422964f6). Omitted until the status import materializes, for legacy pools, or until the pool's addon is reconciled."
+										}
+									},
+									{
+										"name": "vm_state",
+										"string": {
+											"computed_optional_required": "computed",
+											"description": "Observed virtual machine state of the pool's machines (e.g. running). Omitted until the status import materializes, for legacy pools, or until the pool's addon is reconciled."
 										}
 									},
 									{
@@ -417,6 +438,13 @@
 						}
 					},
 					{
+						"name": "ready",
+						"bool": {
+							"computed_optional_required": "computed",
+							"description": "Whether the pool's machines report all their status conditions as True. False when the machines cannot be observed (status import not yet materialized, legacy pool, or the pool's addon not yet reconciled)."
+						}
+					},
+					{
 						"name": "replicas_available",
 						"int64": {
 							"computed_optional_required": "computed",
@@ -448,6 +476,20 @@
 									}
 								}
 							]
+						}
+					},
+					{
+						"name": "vm_id",
+						"string": {
+							"computed_optional_required": "computed",
+							"description": "Observed virtual machine id of the pool's machines (e.g. i-422964f6). Omitted until the status import materializes, for legacy pools, or until the pool's addon is reconciled."
+						}
+					},
+					{
+						"name": "vm_state",
+						"string": {
+							"computed_optional_required": "computed",
+							"description": "Observed virtual machine state of the pool's machines (e.g. running). Omitted until the status import materializes, for legacy pools, or until the pool's addon is reconciled."
 						}
 					},
 					{

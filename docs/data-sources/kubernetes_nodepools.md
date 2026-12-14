@@ -17,7 +17,7 @@ resource "numspot_kubernetes_cluster" "kubernetes-cluster" {
   cidr       = "10.20.0.0/16"
   name       = "test-tf-kube"
   profile    = "small"
-  version    = "1.33"
+  version    = "1.34"
   visibility = "EXTERNAL"
 }
 
@@ -72,10 +72,13 @@ Supported values: small, medium, large, xlarge, gpu-xsmall, gpu-small,
 gpu-medium, gpu-large, gpu-xlarge.
 This list is documentation only — the source of truth is the domain registry
 (internal/core/domain/node_pools.go, domain.NodeProfiles).
+- `ready` (Boolean) Whether the pool's machines report all their status conditions as True. False when the machines cannot be observed (status import not yet materialized, legacy pool, or the pool's addon not yet reconciled).
 - `replicas` (Number) Current number of replicas, sourced from the MachineDeployment status. Falls back to the creation parameter when the resource status is not yet available.
 - `replicas_available` (Number) Current number of replicas in Available status, sourced from the MachineDeployment status. Reports 0 when the resource status is not yet available.
 - `root_disk` (Attributes) (see [below for nested schema](#nestedatt--items--root_disk))
 - `status` (Attributes) (see [below for nested schema](#nestedatt--items--status))
+- `vm_id` (String) Observed virtual machine id of the pool's machines (e.g. i-422964f6). Omitted until the status import materializes, for legacy pools, or until the pool's addon is reconciled.
+- `vm_state` (String) Observed virtual machine state of the pool's machines (e.g. running). Omitted until the status import materializes, for legacy pools, or until the pool's addon is reconciled.
 
 <a id="nestedatt--items--root_disk"></a>
 ### Nested Schema for `items.root_disk`

@@ -36,6 +36,7 @@ data "numspot_registries" "registries" {
 
 Read-Only:
 
+- `created_on` (String) Registry creation date and time (RFC 3339).
 - `host` (String) URL type
 - `id` (String) A string representing uuid.
 - `name` (String) The Name of the Registry.

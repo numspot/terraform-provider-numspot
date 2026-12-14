@@ -126,7 +126,7 @@ Read-Only:
 
 - `creation_method` (String) The method used to create the route.
 - `destination_ip_range` (String) The IP range used for the destination match, in CIDR notation (for example, `10.0.0.0/24`).
-- `destination_service_id` (String) The ID of the NumSpot service.
+- `destination_service_id` (String) The ID of the Numspot service.
 - `gateway_id` (String) The ID of the Internet gateway or virtual gateway attached to the Vpc.
 - `nat_gateway_id` (String) The ID of a NAT gateway attached to the Vpc.
 - `nic_id` (String) The ID of the NIC.

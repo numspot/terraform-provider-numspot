@@ -21,6 +21,11 @@ func RegistryDataSourceSchema(ctx context.Context) schema.Schema {
 			"items": schema.ListNestedAttribute{
 				NestedObject: schema.NestedAttributeObject{
 					Attributes: map[string]schema.Attribute{
+						"created_on": schema.StringAttribute{
+							Computed:            true,
+							Description:         "Registry creation date and time (RFC 3339).",
+							MarkdownDescription: "Registry creation date and time (RFC 3339).",
+						},
 						"host": schema.StringAttribute{
 							Computed:            true,
 							Description:         "URL type",
@@ -110,6 +115,24 @@ func (t ItemsType) ValueFromObject(ctx context.Context, in basetypes.ObjectValue
 
 	attributes := in.Attributes()
 
+	createdOnAttribute, ok := attributes["created_on"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`created_on is missing from object`)
+
+		return nil, diags
+	}
+
+	createdOnVal, ok := createdOnAttribute.(basetypes.StringValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`created_on expected to be basetypes.StringValue, was: %T`, createdOnAttribute))
+	}
+
 	hostAttribute, ok := attributes["host"]
 
 	if !ok {
@@ -223,6 +246,7 @@ func (t ItemsType) ValueFromObject(ctx context.Context, in basetypes.ObjectValue
 	}
 
 	return ItemsValue{
+		CreatedOn:  createdOnVal,
 		Host:       hostVal,
 		Id:         idVal,
 		Name:       nameVal,
@@ -296,6 +320,24 @@ func NewItemsValue(attributeTypes map[string]attr.Type, attributes map[string]at
 		return NewItemsValueUnknown(), diags
 	}
 
+	createdOnAttribute, ok := attributes["created_on"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`created_on is missing from object`)
+
+		return NewItemsValueUnknown(), diags
+	}
+
+	createdOnVal, ok := createdOnAttribute.(basetypes.StringValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`created_on expected to be basetypes.StringValue, was: %T`, createdOnAttribute))
+	}
+
 	hostAttribute, ok := attributes["host"]
 
 	if !ok {
@@ -409,6 +451,7 @@ func NewItemsValue(attributeTypes map[string]attr.Type, attributes map[string]at
 	}
 
 	return ItemsValue{
+		CreatedOn:  createdOnVal,
 		Host:       hostVal,
 		Id:         idVal,
 		Name:       nameVal,
@@ -487,6 +530,7 @@ func (t ItemsType) ValueType(ctx context.Context) attr.Value {
 var _ basetypes.ObjectValuable = ItemsValue{}
 
 type ItemsValue struct {
+	CreatedOn  basetypes.StringValue `tfsdk:"created_on"`
 	Host       basetypes.StringValue `tfsdk:"host"`
 	Id         basetypes.StringValue `tfsdk:"id"`
 	Name       basetypes.StringValue `tfsdk:"name"`
@@ -497,11 +541,12 @@ type ItemsValue struct {
 }
 
 func (v ItemsValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error) {
-	attrTypes := make(map[string]tftypes.Type, 6)
+	attrTypes := make(map[string]tftypes.Type, 7)
 
 	var val tftypes.Value
 	var err error
 
+	attrTypes["created_on"] = basetypes.StringType{}.TerraformType(ctx)
 	attrTypes["host"] = basetypes.StringType{}.TerraformType(ctx)
 	attrTypes["id"] = basetypes.StringType{}.TerraformType(ctx)
 	attrTypes["name"] = basetypes.StringType{}.TerraformType(ctx)
@@ -515,7 +560,15 @@ func (v ItemsValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error)
 
 	switch v.state {
 	case attr.ValueStateKnown:
-		vals := make(map[string]tftypes.Value, 6)
+		vals := make(map[string]tftypes.Value, 7)
+
+		val, err = v.CreatedOn.ToTerraformValue(ctx)
+
+		if err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		vals["created_on"] = val
 
 		val, err = v.Host.ToTerraformValue(ctx)
 
@@ -616,9 +669,10 @@ func (v ItemsValue) ToObjectValue(ctx context.Context) (basetypes.ObjectValue, d
 	}
 
 	attributeTypes := map[string]attr.Type{
-		"host": basetypes.StringType{},
-		"id":   basetypes.StringType{},
-		"name": basetypes.StringType{},
+		"created_on": basetypes.StringType{},
+		"host":       basetypes.StringType{},
+		"id":         basetypes.StringType{},
+		"name":       basetypes.StringType{},
 		"status": basetypes.ObjectType{
 			AttrTypes: StatusValue{}.AttributeTypes(ctx),
 		},
@@ -637,6 +691,7 @@ func (v ItemsValue) ToObjectValue(ctx context.Context) (basetypes.ObjectValue, d
 	objVal, diags := types.ObjectValue(
 		attributeTypes,
 		map[string]attr.Value{
+			"created_on": v.CreatedOn,
 			"host":       v.Host,
 			"id":         v.Id,
 			"name":       v.Name,
@@ -661,6 +716,10 @@ func (v ItemsValue) Equal(o attr.Value) bool {
 
 	if v.state != attr.ValueStateKnown {
 		return true
+	}
+
+	if !v.CreatedOn.Equal(other.CreatedOn) {
+		return false
 	}
 
 	if !v.Host.Equal(other.Host) {
@@ -700,9 +759,10 @@ func (v ItemsValue) Type(ctx context.Context) attr.Type {
 
 func (v ItemsValue) AttributeTypes(ctx context.Context) map[string]attr.Type {
 	return map[string]attr.Type{
-		"host": basetypes.StringType{},
-		"id":   basetypes.StringType{},
-		"name": basetypes.StringType{},
+		"created_on": basetypes.StringType{},
+		"host":       basetypes.StringType{},
+		"id":         basetypes.StringType{},
+		"name":       basetypes.StringType{},
 		"status": basetypes.ObjectType{
 			AttrTypes: StatusValue{}.AttributeTypes(ctx),
 		},

@@ -171,6 +171,7 @@ func serializeRegistry(ctx context.Context, http *api.Registry, diags *diag.Diag
 	}
 
 	return resource_registry.RegistryModel{
+		CreatedOn:  utils.TimeToTfString(http.CreatedOn),
 		Host:       types.StringValue(http.Host),
 		Id:         types.StringValue(http.Id.String()),
 		Name:       types.StringValue(http.Name),

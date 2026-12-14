@@ -506,7 +506,7 @@
 							"element_type": {
 								"string": {}
 							},
-							"description": "The NumSpot VM types."
+							"description": "The Numspot VM types."
 						}
 					},
 					{
@@ -1596,7 +1596,7 @@
 												"path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 											}
 										],
-										"schema_definition": "stringvalidator.OneOf(\n\"ns-eco6-2c1r\",\n\"ns-eco6-2c2r\",\n\"ns-eco6-2c4r\",\n\"ns-eco6-2c8r\",\n\"ns-eco6-4c16r\",\n\"ns-eco6-8c32r\",\n\"ns-eco7-2c1r\",\n\"ns-eco7-2c2r\",\n\"ns-eco7-2c4r\",\n\"ns-eco7-2c8r\",\n\"ns-eco7-4c16r\",\n\"ns-eco7-8c32r\",\n\"ns-gus6-2c8r\",\n\"ns-gus6-4c16r\",\n\"ns-gus6-8c32r\",\n\"ns-gus6-16c64r\",\n\"ns-gus6-32c128r\",\n\"ns-gus6-48c192r\",\n\"ns-gus6-64c256r\",\n\"ns-gus6-78c384r\",\n\"ns-gus7-2c8r\",\n\"ns-gus7-4c16r\",\n\"ns-gus7-8c32r\",\n\"ns-gus7-16c64r\",\n\"ns-gus7-32c128r\",\n\"ns-gus7-48c192r\",\n\"ns-gus7-64c256r\",\n\"ns-gus7-78c384r\",\n\"ns-mem6-2c16r\",\n\"ns-mem6-4c32r\",\n\"ns-mem6-8c64r\",\n\"ns-mem6-16c128r\",\n\"ns-mem6-32c256r\",\n\"ns-mem6-48c384r\",\n\"ns-mem6-64c512r\",\n\"ns-mem6-78c1024r\",\n\"ns-mem7-2c16r\",\n\"ns-mem7-4c32r\",\n\"ns-mem7-8c64r\",\n\"ns-mem7-16c128r\",\n\"ns-mem7-32c256r\",\n\"ns-mem7-48c384r\",\n\"ns-mem7-64c512r\",\n\"ns-mem7-78c1024r\",\n\"ns-cus6-2c4r\",\n\"ns-cus6-4c8r\",\n\"ns-cus6-8c16r\",\n\"ns-cus6-16c32r\",\n\"ns-cus6-32c64r\",\n\"ns-cus6-48c96r\",\n\"ns-cus6-64c128r\",\n\"ns-cus6-78c192r\",\n\"ns-cus7-2c4r\",\n\"ns-cus7-4c8r\",\n\"ns-cus7-8c16r\",\n\"ns-cus7-16c32r\",\n\"ns-cus7-32c64r\",\n\"ns-cus7-48c96r\",\n\"ns-cus7-64c128r\",\n\"ns-cus7-78c192r\",\n\"ns-inf7-126c1024r-8h200g\",\n\"ns-inf7-32c256r-2h100g\",\n\"ns-inf7-64c450r-2h100g\",\n\"ns-inf7-32c256r-2l40g\",\n\"ns-inf7-16c128r-1l40g\",\n)"
+										"schema_definition": "stringvalidator.OneOf(\n\"ns-eco6-2c1r\",\n\"ns-eco6-2c2r\",\n\"ns-eco6-2c4r\",\n\"ns-eco6-2c8r\",\n\"ns-eco6-4c16r\",\n\"ns-eco6-8c32r\",\n\"ns-eco7-2c1r\",\n\"ns-eco7-2c2r\",\n\"ns-eco7-2c4r\",\n\"ns-eco7-2c8r\",\n\"ns-eco7-4c16r\",\n\"ns-eco7-8c32r\",\n\"ns-gus6-2c8r\",\n\"ns-gus6-4c16r\",\n\"ns-gus6-8c32r\",\n\"ns-gus6-16c64r\",\n\"ns-gus6-32c128r\",\n\"ns-gus6-48c192r\",\n\"ns-gus6-64c256r\",\n\"ns-gus6-78c384r\",\n\"ns-gus7-2c8r\",\n\"ns-gus7-4c16r\",\n\"ns-gus7-8c32r\",\n\"ns-gus7-16c64r\",\n\"ns-gus7-32c128r\",\n\"ns-gus7-48c192r\",\n\"ns-gus7-64c256r\",\n\"ns-gus7-78c384r\",\n\"ns-mem6-2c16r\",\n\"ns-mem6-4c32r\",\n\"ns-mem6-8c64r\",\n\"ns-mem6-16c128r\",\n\"ns-mem6-32c256r\",\n\"ns-mem6-48c384r\",\n\"ns-mem6-64c512r\",\n\"ns-mem6-78c1024r\",\n\"ns-mem7-2c16r\",\n\"ns-mem7-4c32r\",\n\"ns-mem7-8c64r\",\n\"ns-mem7-16c128r\",\n\"ns-mem7-32c256r\",\n\"ns-mem7-48c384r\",\n\"ns-mem7-64c512r\",\n\"ns-mem7-78c1024r\",\n\"ns-cus6-2c4r\",\n\"ns-cus6-4c8r\",\n\"ns-cus6-8c16r\",\n\"ns-cus6-16c32r\",\n\"ns-cus6-32c64r\",\n\"ns-cus6-48c96r\",\n\"ns-cus6-64c128r\",\n\"ns-cus6-78c192r\",\n\"ns-cus7-2c4r\",\n\"ns-cus7-4c8r\",\n\"ns-cus7-8c16r\",\n\"ns-cus7-16c32r\",\n\"ns-cus7-32c64r\",\n\"ns-cus7-48c96r\",\n\"ns-cus7-64c128r\",\n\"ns-cus7-78c192r\",\n\"ns-inf7-126c1024r-8h200g\",\n\"ns-inf7-32c256r-2h100g\",\n\"ns-inf7-64c450r-2h100g\",\n\"ns-inf7-32c256r-2l40g\",\n\"ns-inf7-16c128r-1h100g\",\n\"ns-inf7-16c128r-1l40g\",\n)"
 									}
 								}
 							]

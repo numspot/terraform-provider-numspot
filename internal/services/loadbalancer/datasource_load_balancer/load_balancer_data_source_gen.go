@@ -148,8 +148,8 @@ func LoadBalancerDataSourceSchema(ctx context.Context) schema.Schema {
 									},
 									"server_certificate_id": schema.StringAttribute{
 										Computed:            true,
-										Description:         "The NumSpot Resource Name of the server certificate.",
-										MarkdownDescription: "The NumSpot Resource Name of the server certificate.",
+										Description:         "The Numspot Resource Name of the server certificate.",
+										MarkdownDescription: "The Numspot Resource Name of the server certificate.",
 									},
 								},
 								CustomType: ListenersType{

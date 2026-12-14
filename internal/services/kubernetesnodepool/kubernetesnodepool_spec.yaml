@@ -19,6 +19,13 @@ resources:
       # via descriptor synthetic_attributes + validators, security_group-style.
       ignores:
         - name
+        # OAS-bump workaround: new read-only `ipAddresses` field (mirrored from
+        # the cluster's imported status). Its `address` property mixes
+        # `type: string` with an anyOf (ipv4/ipv6 formats), which
+        # tfplugingen-openapi v0.3.0 cannot map — it then skips the WHOLE data
+        # source schema. Ignored until the generator supports it; informational
+        # field only, not required for managing the pool.
+        - ipAddresses
 
 data_sources:
   kubernetes_nodepool:
@@ -28,3 +35,4 @@ data_sources:
     schema:
       ignores:
         - items.name
+        - items.ipAddresses

@@ -22,8 +22,11 @@ var ProviderVersion = "1"
 //go:generate terraform fmt -recursive examples/
 
 // Run the docs generation tool, check its repository for more information on how it works and how docs
-// can be customized.
-//go:generate go tool tfplugindocs --ignore-deprecated
+// can be customized. The provider name is pinned: without it, tfplugindocs
+// derives the name from the working directory basename, so any checkout or
+// worktree not named "terraform-provider-numspot" renders under the wrong
+// provider name (and drifts against the committed docs).
+//go:generate go tool tfplugindocs generate --provider-name terraform-provider-numspot --ignore-deprecated
 
 // goreleaser can pass other information to the main package, such as the specific commit
 // https://goreleaser.com/cookbooks/using-main.version/

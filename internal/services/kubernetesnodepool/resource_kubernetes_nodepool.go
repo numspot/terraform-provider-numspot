@@ -188,9 +188,12 @@ func serializeKubernetesNodePool(
 		Name:              types.StringValue(http.Name),
 		NodePoolId:        types.StringValue(http.Id.String()),
 		NodeProfile:       types.StringValue(string(http.NodeProfile)),
+		Ready:             types.BoolPointerValue(http.Ready),
 		ReplicasAvailable: utils.FromIntToTfInt64(http.ReplicasAvailable),
 		RootDisk:          serializeRootDisk(ctx, &http.RootDisk, diags),
 		Status:            serializeStatu(ctx, &http.Status, diags),
+		VmId:              types.StringPointerValue(http.VmId),
+		VmState:           types.StringPointerValue(http.VmState),
 	}
 }
 

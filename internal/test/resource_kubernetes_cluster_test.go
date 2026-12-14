@@ -29,14 +29,14 @@ resource "numspot_kubernetes_cluster" "test" {
   cidr       = "10.10.0.0/16"
   name       = "terraform-kubernetes-cluster-test"
   profile    = "xsmall"
-  version    = "1.33"
+  version    = "1.34"
   visibility = "EXTERNAL"
 }`,
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("numspot_kubernetes_cluster.test", "cidr", "10.10.0.0/16"),
 					resource.TestCheckResourceAttr("numspot_kubernetes_cluster.test", "name", "terraform-kubernetes-cluster-test"),
 					resource.TestCheckResourceAttr("numspot_kubernetes_cluster.test", "profile", "xsmall"),
-					resource.TestCheckResourceAttr("numspot_kubernetes_cluster.test", "version", "1.33"),
+					resource.TestCheckResourceAttr("numspot_kubernetes_cluster.test", "version", "1.34"),
 					resource.TestCheckResourceAttr("numspot_kubernetes_cluster.test", "visibility", "EXTERNAL"),
 				),
 			},

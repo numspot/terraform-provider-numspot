@@ -684,7 +684,7 @@ interactions:
           host: api.eu-west-2.numspot.com
           remote_addr: ""
           request_uri: ""
-          body: "{\"name\":\"terraform-registry-test\",\"version\":\"2.13\",\"visibility\":\"EXTERNAL\"}"
+          body: "{\"name\":\"terraform-registry-test\",\"version\":\"2.14\",\"visibility\":\"EXTERNAL\"}"
           form: {}
           headers: {}
           url: https://api.eu-west-2.numspot.com/registry/spaces/00000000-0000-0000-0000-000000000000/registries
@@ -698,7 +698,7 @@ interactions:
           content_length: 264
           uncompressed: false
           body: |
-              {"host":"registry-6f1c2a3b-external.registry.eu-west-2.numspot.com","id":"6f1c2a3b-1111-470a-82f7-222222222222","name":"terraform-registry-test","status":{"message":"Your registry is being provisioned.","state":"CREATING"},"version":"2.13","visibility":"EXTERNAL"}
+              {"host":"registry-6f1c2a3b-external.registry.eu-west-2.numspot.com","id":"6f1c2a3b-1111-470a-82f7-222222222222","name":"terraform-registry-test","status":{"message":"Your registry is being provisioned.","state":"CREATING"},"version":"2.14","visibility":"EXTERNAL"}
           headers:
               Connection:
                   - keep-alive
@@ -750,7 +750,7 @@ interactions:
           content_length: 264
           uncompressed: false
           body: |
-              {"host":"registry-6f1c2a3b-external.registry.eu-west-2.numspot.com","id":"6f1c2a3b-1111-470a-82f7-222222222222","name":"terraform-registry-test","status":{"message":"Your registry is being provisioned.","state":"CREATING"},"version":"2.13","visibility":"EXTERNAL"}
+              {"host":"registry-6f1c2a3b-external.registry.eu-west-2.numspot.com","id":"6f1c2a3b-1111-470a-82f7-222222222222","name":"terraform-registry-test","status":{"message":"Your registry is being provisioned.","state":"CREATING"},"version":"2.14","visibility":"EXTERNAL"}
           headers:
               Connection:
                   - keep-alive
@@ -802,7 +802,7 @@ interactions:
           content_length: 228
           uncompressed: false
           body: |
-              {"host":"registry-6f1c2a3b-external.registry.eu-west-2.numspot.com","id":"6f1c2a3b-1111-470a-82f7-222222222222","name":"terraform-registry-test","status":{"message":"","state":"RUNNING"},"version":"2.13","visibility":"EXTERNAL"}
+              {"host":"registry-6f1c2a3b-external.registry.eu-west-2.numspot.com","id":"6f1c2a3b-1111-470a-82f7-222222222222","name":"terraform-registry-test","status":{"message":"","state":"RUNNING"},"version":"2.14","visibility":"EXTERNAL"}
           headers:
               Connection:
                   - keep-alive
@@ -1018,7 +1018,7 @@ interactions:
           content_length: 228
           uncompressed: false
           body: |
-              {"host":"registry-6f1c2a3b-external.registry.eu-west-2.numspot.com","id":"6f1c2a3b-1111-470a-82f7-222222222222","name":"terraform-registry-test","status":{"message":"","state":"RUNNING"},"version":"2.13","visibility":"EXTERNAL"}
+              {"host":"registry-6f1c2a3b-external.registry.eu-west-2.numspot.com","id":"6f1c2a3b-1111-470a-82f7-222222222222","name":"terraform-registry-test","status":{"message":"","state":"RUNNING"},"version":"2.14","visibility":"EXTERNAL"}
           headers:
               Connection:
                   - keep-alive
@@ -1234,7 +1234,7 @@ interactions:
           content_length: 228
           uncompressed: false
           body: |
-              {"host":"registry-6f1c2a3b-external.registry.eu-west-2.numspot.com","id":"6f1c2a3b-1111-470a-82f7-222222222222","name":"terraform-registry-test","status":{"message":"","state":"RUNNING"},"version":"2.13","visibility":"EXTERNAL"}
+              {"host":"registry-6f1c2a3b-external.registry.eu-west-2.numspot.com","id":"6f1c2a3b-1111-470a-82f7-222222222222","name":"terraform-registry-test","status":{"message":"","state":"RUNNING"},"version":"2.14","visibility":"EXTERNAL"}
           headers:
               Connection:
                   - keep-alive
