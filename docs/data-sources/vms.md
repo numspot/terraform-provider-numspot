@@ -99,7 +99,7 @@ resource "null_resource" "print-datasource-id" {
 - `tag_values` (List of String) The values of the tags associated with the VMs.
 - `tags` (List of String) The key/value combination of the tags associated with the VMs, in the following format: &quot;Filters&quot;:{&quot;Tags&quot;:[&quot;TAGKEY=TAGVALUE&quot;]}.
 - `tenancies` (List of String) The tenancies of the VMs (`dedicated` \| `default` \| `host`).
-- `types` (List of String) The NumSpot VM types.
+- `types` (List of String) The Numspot VM types.
 - `vm_security_group_ids` (List of String) The IDs of the security groups for the VMs.
 - `vm_security_group_names` (List of String) The names of the security group for the VMs.
 - `vm_state_codes` (List of Number) The state codes of the VMs: `-1` (quarantine), `0` (pending), `16` (running), `32` (shutting-down), `48` (terminated), `64` (stopping), and `80` (stopped).

@@ -161,8 +161,8 @@ func RouteTableResourceSchema(ctx context.Context) schema.Schema {
 						},
 						"destination_service_id": schema.StringAttribute{
 							Computed:            true,
-							Description:         "The ID of the NumSpot service.",
-							MarkdownDescription: "The ID of the NumSpot service.",
+							Description:         "The ID of the Numspot service.",
+							MarkdownDescription: "The ID of the Numspot service.",
 						},
 						"gateway_id": schema.StringAttribute{
 							Optional:            true,

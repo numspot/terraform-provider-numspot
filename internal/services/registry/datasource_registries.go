@@ -72,6 +72,7 @@ func (d *registrysDataSource) Read(ctx context.Context, request datasource.ReadR
 func mappingItemsValue(ctx context.Context, item *api.Registry) (datasource_registry.ItemsValue, diag.Diagnostics) {
 	var diags diag.Diagnostics
 	value, valueDiags := datasource_registry.NewItemsValue(datasource_registry.ItemsValue{}.AttributeTypes(ctx), map[string]attr.Value{
+		"created_on": utils.TimeToTfString(item.CreatedOn),
 		"host":       types.StringValue(item.Host),
 		"id":         types.StringValue(item.Id.String()),
 		"name":       types.StringValue(item.Name),

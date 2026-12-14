@@ -29,6 +29,7 @@ preserve_from_state:
   - AdminPassword # Update only: no rotation without an explicit password reset
 exclude_from_request:
   - AdminPassword
+  - CreatedOn
 mapping_overrides:
   serialize:
     # api.Url is a string alias the type mapper does not match.
@@ -44,6 +45,9 @@ mapping_overrides:
     - tf_field: State
       expression: types.StringValue(string(item.State))
       reason: RegistryState named enum in nested status
+    - tf_field: CreatedOn
+      expression: utils.TimeToTfString(http.CreatedOn)
+      reason: new read-only field, time.Time unsupported by the type mapper (OAS bump)
   deserialize:
     - tf_field: Version
       expression: api.RegistryVersion(tf.Version.ValueString())
@@ -64,6 +68,9 @@ mapping_overrides:
     - tf_field: State
       expression: types.StringValue(string(item.State))
       reason: RegistryState named enum in nested status
+    - tf_field: CreatedOn
+      expression: utils.TimeToTfString(item.CreatedOn)
+      reason: new read-only field, time.Time unsupported by the type mapper (OAS bump)
 # The Harbor admin password lives behind its own endpoint
 # (GET .../registries/{registryId}/password). It is fetched after serialization at
 # Create and Read; Update preserves the state value (no rotation without an

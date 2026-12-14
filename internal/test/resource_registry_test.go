@@ -27,12 +27,12 @@ func TestAccRegistryResource(t *testing.T) {
 				Config: `
 resource "numspot_registry" "test" {
   name       = "terraform-registry-test"
-  version    = "2.13"
+  version    = "2.14"
   visibility = "EXTERNAL"
 }`,
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("numspot_registry.test", "name", "terraform-registry-test"),
-					resource.TestCheckResourceAttr("numspot_registry.test", "version", "2.13"),
+					resource.TestCheckResourceAttr("numspot_registry.test", "version", "2.14"),
 					resource.TestCheckResourceAttr("numspot_registry.test", "visibility", "EXTERNAL"),
 					resource.TestCheckResourceAttr("numspot_registry.test", "status.state", "RUNNING"),
 					resource.TestCheckResourceAttrSet("numspot_registry.test", "host"),

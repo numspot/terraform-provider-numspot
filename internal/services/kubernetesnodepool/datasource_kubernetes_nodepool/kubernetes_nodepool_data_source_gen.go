@@ -56,6 +56,11 @@ func KubernetesNodepoolDataSourceSchema(ctx context.Context) schema.Schema {
 							Description:         "Name of the worker node profile.\nOnly supported profiles are accepted; the value is validated at the API level.\nSupported values: small, medium, large, xlarge, gpu-xsmall, gpu-small,\ngpu-medium, gpu-large, gpu-xlarge.\nThis list is documentation only — the source of truth is the domain registry\n(internal/core/domain/node_pools.go, domain.NodeProfiles).\n",
 							MarkdownDescription: "Name of the worker node profile.\nOnly supported profiles are accepted; the value is validated at the API level.\nSupported values: small, medium, large, xlarge, gpu-xsmall, gpu-small,\ngpu-medium, gpu-large, gpu-xlarge.\nThis list is documentation only — the source of truth is the domain registry\n(internal/core/domain/node_pools.go, domain.NodeProfiles).\n",
 						},
+						"ready": schema.BoolAttribute{
+							Computed:            true,
+							Description:         "Whether the pool's machines report all their status conditions as True. False when the machines cannot be observed (status import not yet materialized, legacy pool, or the pool's addon not yet reconciled).",
+							MarkdownDescription: "Whether the pool's machines report all their status conditions as True. False when the machines cannot be observed (status import not yet materialized, legacy pool, or the pool's addon not yet reconciled).",
+						},
 						"replicas": schema.Int64Attribute{
 							Computed:            true,
 							Description:         "Current number of replicas, sourced from the MachineDeployment status. Falls back to the creation parameter when the resource status is not yet available.",
@@ -111,6 +116,16 @@ func KubernetesNodepoolDataSourceSchema(ctx context.Context) schema.Schema {
 								},
 							},
 							Computed: true,
+						},
+						"vm_id": schema.StringAttribute{
+							Computed:            true,
+							Description:         "Observed virtual machine id of the pool's machines (e.g. i-422964f6). Omitted until the status import materializes, for legacy pools, or until the pool's addon is reconciled.",
+							MarkdownDescription: "Observed virtual machine id of the pool's machines (e.g. i-422964f6). Omitted until the status import materializes, for legacy pools, or until the pool's addon is reconciled.",
+						},
+						"vm_state": schema.StringAttribute{
+							Computed:            true,
+							Description:         "Observed virtual machine state of the pool's machines (e.g. running). Omitted until the status import materializes, for legacy pools, or until the pool's addon is reconciled.",
+							MarkdownDescription: "Observed virtual machine state of the pool's machines (e.g. running). Omitted until the status import materializes, for legacy pools, or until the pool's addon is reconciled.",
 						},
 					},
 					CustomType: ItemsType{
@@ -263,6 +278,24 @@ func (t ItemsType) ValueFromObject(ctx context.Context, in basetypes.ObjectValue
 			fmt.Sprintf(`node_profile expected to be basetypes.StringValue, was: %T`, nodeProfileAttribute))
 	}
 
+	readyAttribute, ok := attributes["ready"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`ready is missing from object`)
+
+		return nil, diags
+	}
+
+	readyVal, ok := readyAttribute.(basetypes.BoolValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`ready expected to be basetypes.BoolValue, was: %T`, readyAttribute))
+	}
+
 	replicasAttribute, ok := attributes["replicas"]
 
 	if !ok {
@@ -335,6 +368,42 @@ func (t ItemsType) ValueFromObject(ctx context.Context, in basetypes.ObjectValue
 			fmt.Sprintf(`status expected to be basetypes.ObjectValue, was: %T`, statusAttribute))
 	}
 
+	vmIdAttribute, ok := attributes["vm_id"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`vm_id is missing from object`)
+
+		return nil, diags
+	}
+
+	vmIdVal, ok := vmIdAttribute.(basetypes.StringValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`vm_id expected to be basetypes.StringValue, was: %T`, vmIdAttribute))
+	}
+
+	vmStateAttribute, ok := attributes["vm_state"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`vm_state is missing from object`)
+
+		return nil, diags
+	}
+
+	vmStateVal, ok := vmStateAttribute.(basetypes.StringValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`vm_state expected to be basetypes.StringValue, was: %T`, vmStateAttribute))
+	}
+
 	if diags.HasError() {
 		return nil, diags
 	}
@@ -346,10 +415,13 @@ func (t ItemsType) ValueFromObject(ctx context.Context, in basetypes.ObjectValue
 		Id:                idVal,
 		Name:              nameVal,
 		NodeProfile:       nodeProfileVal,
+		Ready:             readyVal,
 		Replicas:          replicasVal,
 		ReplicasAvailable: replicasAvailableVal,
 		RootDisk:          rootDiskVal,
 		Status:            statusVal,
+		VmId:              vmIdVal,
+		VmState:           vmStateVal,
 		state:             attr.ValueStateKnown,
 	}, diags
 }
@@ -525,6 +597,24 @@ func NewItemsValue(attributeTypes map[string]attr.Type, attributes map[string]at
 			fmt.Sprintf(`node_profile expected to be basetypes.StringValue, was: %T`, nodeProfileAttribute))
 	}
 
+	readyAttribute, ok := attributes["ready"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`ready is missing from object`)
+
+		return NewItemsValueUnknown(), diags
+	}
+
+	readyVal, ok := readyAttribute.(basetypes.BoolValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`ready expected to be basetypes.BoolValue, was: %T`, readyAttribute))
+	}
+
 	replicasAttribute, ok := attributes["replicas"]
 
 	if !ok {
@@ -597,6 +687,42 @@ func NewItemsValue(attributeTypes map[string]attr.Type, attributes map[string]at
 			fmt.Sprintf(`status expected to be basetypes.ObjectValue, was: %T`, statusAttribute))
 	}
 
+	vmIdAttribute, ok := attributes["vm_id"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`vm_id is missing from object`)
+
+		return NewItemsValueUnknown(), diags
+	}
+
+	vmIdVal, ok := vmIdAttribute.(basetypes.StringValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`vm_id expected to be basetypes.StringValue, was: %T`, vmIdAttribute))
+	}
+
+	vmStateAttribute, ok := attributes["vm_state"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`vm_state is missing from object`)
+
+		return NewItemsValueUnknown(), diags
+	}
+
+	vmStateVal, ok := vmStateAttribute.(basetypes.StringValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`vm_state expected to be basetypes.StringValue, was: %T`, vmStateAttribute))
+	}
+
 	if diags.HasError() {
 		return NewItemsValueUnknown(), diags
 	}
@@ -608,10 +734,13 @@ func NewItemsValue(attributeTypes map[string]attr.Type, attributes map[string]at
 		Id:                idVal,
 		Name:              nameVal,
 		NodeProfile:       nodeProfileVal,
+		Ready:             readyVal,
 		Replicas:          replicasVal,
 		ReplicasAvailable: replicasAvailableVal,
 		RootDisk:          rootDiskVal,
 		Status:            statusVal,
+		VmId:              vmIdVal,
+		VmState:           vmStateVal,
 		state:             attr.ValueStateKnown,
 	}, diags
 }
@@ -690,15 +819,18 @@ type ItemsValue struct {
 	Id                basetypes.StringValue `tfsdk:"id"`
 	Name              basetypes.StringValue `tfsdk:"name"`
 	NodeProfile       basetypes.StringValue `tfsdk:"node_profile"`
+	Ready             basetypes.BoolValue   `tfsdk:"ready"`
 	Replicas          basetypes.Int64Value  `tfsdk:"replicas"`
 	ReplicasAvailable basetypes.Int64Value  `tfsdk:"replicas_available"`
 	RootDisk          basetypes.ObjectValue `tfsdk:"root_disk"`
 	Status            basetypes.ObjectValue `tfsdk:"status"`
+	VmId              basetypes.StringValue `tfsdk:"vm_id"`
+	VmState           basetypes.StringValue `tfsdk:"vm_state"`
 	state             attr.ValueState
 }
 
 func (v ItemsValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error) {
-	attrTypes := make(map[string]tftypes.Type, 10)
+	attrTypes := make(map[string]tftypes.Type, 13)
 
 	var val tftypes.Value
 	var err error
@@ -709,6 +841,7 @@ func (v ItemsValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error)
 	attrTypes["id"] = basetypes.StringType{}.TerraformType(ctx)
 	attrTypes["name"] = basetypes.StringType{}.TerraformType(ctx)
 	attrTypes["node_profile"] = basetypes.StringType{}.TerraformType(ctx)
+	attrTypes["ready"] = basetypes.BoolType{}.TerraformType(ctx)
 	attrTypes["replicas"] = basetypes.Int64Type{}.TerraformType(ctx)
 	attrTypes["replicas_available"] = basetypes.Int64Type{}.TerraformType(ctx)
 	attrTypes["root_disk"] = basetypes.ObjectType{
@@ -717,12 +850,14 @@ func (v ItemsValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error)
 	attrTypes["status"] = basetypes.ObjectType{
 		AttrTypes: StatusValue{}.AttributeTypes(ctx),
 	}.TerraformType(ctx)
+	attrTypes["vm_id"] = basetypes.StringType{}.TerraformType(ctx)
+	attrTypes["vm_state"] = basetypes.StringType{}.TerraformType(ctx)
 
 	objectType := tftypes.Object{AttributeTypes: attrTypes}
 
 	switch v.state {
 	case attr.ValueStateKnown:
-		vals := make(map[string]tftypes.Value, 10)
+		vals := make(map[string]tftypes.Value, 13)
 
 		val, err = v.AutoscalingMax.ToTerraformValue(ctx)
 
@@ -772,6 +907,14 @@ func (v ItemsValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error)
 
 		vals["node_profile"] = val
 
+		val, err = v.Ready.ToTerraformValue(ctx)
+
+		if err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		vals["ready"] = val
+
 		val, err = v.Replicas.ToTerraformValue(ctx)
 
 		if err != nil {
@@ -803,6 +946,22 @@ func (v ItemsValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error)
 		}
 
 		vals["status"] = val
+
+		val, err = v.VmId.ToTerraformValue(ctx)
+
+		if err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		vals["vm_id"] = val
+
+		val, err = v.VmState.ToTerraformValue(ctx)
+
+		if err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		vals["vm_state"] = val
 
 		if err := tftypes.ValidateValue(objectType, vals); err != nil {
 			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
@@ -882,6 +1041,7 @@ func (v ItemsValue) ToObjectValue(ctx context.Context) (basetypes.ObjectValue, d
 		"id":                 basetypes.StringType{},
 		"name":               basetypes.StringType{},
 		"node_profile":       basetypes.StringType{},
+		"ready":              basetypes.BoolType{},
 		"replicas":           basetypes.Int64Type{},
 		"replicas_available": basetypes.Int64Type{},
 		"root_disk": basetypes.ObjectType{
@@ -890,6 +1050,8 @@ func (v ItemsValue) ToObjectValue(ctx context.Context) (basetypes.ObjectValue, d
 		"status": basetypes.ObjectType{
 			AttrTypes: StatusValue{}.AttributeTypes(ctx),
 		},
+		"vm_id":    basetypes.StringType{},
+		"vm_state": basetypes.StringType{},
 	}
 
 	if v.IsNull() {
@@ -909,10 +1071,13 @@ func (v ItemsValue) ToObjectValue(ctx context.Context) (basetypes.ObjectValue, d
 			"id":                 v.Id,
 			"name":               v.Name,
 			"node_profile":       v.NodeProfile,
+			"ready":              v.Ready,
 			"replicas":           v.Replicas,
 			"replicas_available": v.ReplicasAvailable,
 			"root_disk":          rootDisk,
 			"status":             status,
+			"vm_id":              v.VmId,
+			"vm_state":           v.VmState,
 		})
 
 	return objVal, diags
@@ -957,6 +1122,10 @@ func (v ItemsValue) Equal(o attr.Value) bool {
 		return false
 	}
 
+	if !v.Ready.Equal(other.Ready) {
+		return false
+	}
+
 	if !v.Replicas.Equal(other.Replicas) {
 		return false
 	}
@@ -970,6 +1139,14 @@ func (v ItemsValue) Equal(o attr.Value) bool {
 	}
 
 	if !v.Status.Equal(other.Status) {
+		return false
+	}
+
+	if !v.VmId.Equal(other.VmId) {
+		return false
+	}
+
+	if !v.VmState.Equal(other.VmState) {
 		return false
 	}
 
@@ -992,6 +1169,7 @@ func (v ItemsValue) AttributeTypes(ctx context.Context) map[string]attr.Type {
 		"id":                 basetypes.StringType{},
 		"name":               basetypes.StringType{},
 		"node_profile":       basetypes.StringType{},
+		"ready":              basetypes.BoolType{},
 		"replicas":           basetypes.Int64Type{},
 		"replicas_available": basetypes.Int64Type{},
 		"root_disk": basetypes.ObjectType{
@@ -1000,6 +1178,8 @@ func (v ItemsValue) AttributeTypes(ctx context.Context) map[string]attr.Type {
 		"status": basetypes.ObjectType{
 			AttrTypes: StatusValue{}.AttributeTypes(ctx),
 		},
+		"vm_id":    basetypes.StringType{},
+		"vm_state": basetypes.StringType{},
 	}
 }
 

@@ -29,6 +29,11 @@ func RegistryResourceSchema(ctx context.Context) schema.Schema {
 				Description:         "Administrator password of the registry.",
 				MarkdownDescription: "Administrator password of the registry.",
 			},
+			"created_on": schema.StringAttribute{
+				Computed:            true,
+				Description:         "Registry creation date and time (RFC 3339).",
+				MarkdownDescription: "Registry creation date and time (RFC 3339).",
+			},
 			"host": schema.StringAttribute{
 				Computed:            true,
 				Description:         "URL type",
@@ -79,7 +84,6 @@ func RegistryResourceSchema(ctx context.Context) schema.Schema {
 				MarkdownDescription: "Registry version",
 				Validators: []validator.String{
 					stringvalidator.OneOf(
-						"2.13",
 						"2.14",
 					),
 				},
@@ -104,6 +108,7 @@ func RegistryResourceSchema(ctx context.Context) schema.Schema {
 
 type RegistryModel struct {
 	AdminPassword types.String `tfsdk:"admin_password"`
+	CreatedOn     types.String `tfsdk:"created_on"`
 	Host          types.String `tfsdk:"host"`
 	Id            types.String `tfsdk:"id"`
 	Name          types.String `tfsdk:"name"`

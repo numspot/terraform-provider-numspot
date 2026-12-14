@@ -307,7 +307,7 @@
 														"name": "destination_service_id",
 														"string": {
 															"computed_optional_required": "computed",
-															"description": "The ID of the NumSpot service."
+															"description": "The ID of the Numspot service."
 														}
 													},
 													{
@@ -515,7 +515,7 @@
 										"name": "destination_service_id",
 										"string": {
 											"computed_optional_required": "computed",
-											"description": "The ID of the NumSpot service."
+											"description": "The ID of the Numspot service."
 										}
 									},
 									{

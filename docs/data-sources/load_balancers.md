@@ -127,7 +127,7 @@ Read-Only:
 - `load_balancer_port` (Number) The port on which the load balancer is listening (between `1` and `65535`, both included).
 - `load_balancer_protocol` (String) The routing protocol (`HTTP` \| `HTTPS` \| `TCP` \| `SSL`).
 - `policy_names` (List of String) The names of the policies. If there are no policies enabled, the list is empty.
-- `server_certificate_id` (String) The NumSpot Resource Name of the server certificate.
+- `server_certificate_id` (String) The Numspot Resource Name of the server certificate.
 
 
 <a id="nestedatt--items--sticky_cookie_policies"></a>

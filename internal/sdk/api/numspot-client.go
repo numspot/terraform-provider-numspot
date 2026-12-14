@@ -104,6 +104,24 @@ const (
 	MiB CatalogueK8sControlPlaneResourceRamMaxUnit = "MiB"
 )
 
+// Defines values for CatalogueK8sNodeResourceInterconnectTechnology.
+const (
+	CatalogueK8sNodeResourceInterconnectTechnologyNVLink CatalogueK8sNodeResourceInterconnectTechnology = "NVLink"
+)
+
+// Defines values for CatalogueK8sNodeResourcePerformance.
+const (
+	CatalogueK8sNodeResourcePerformanceP1 CatalogueK8sNodeResourcePerformance = "p1"
+	CatalogueK8sNodeResourcePerformanceP2 CatalogueK8sNodeResourcePerformance = "p2"
+	CatalogueK8sNodeResourcePerformanceP3 CatalogueK8sNodeResourcePerformance = "p3"
+)
+
+// Defines values for CatalogueK8sNodeResourcePriority.
+const (
+	CatalogueK8sNodeResourcePriorityP1 CatalogueK8sNodeResourcePriority = "p1"
+	CatalogueK8sNodeResourcePriorityP2 CatalogueK8sNodeResourcePriority = "p2"
+)
+
 // Defines values for CatalogueNotFoundErrorType.
 const (
 	UrnNumspotErrorsNotFound CatalogueNotFoundErrorType = "urn:numspot:errors#not_found"
@@ -113,6 +131,22 @@ const (
 const (
 	CatalogueRegionCodeCloudgouvEuWest1 CatalogueRegionCode = "cloudgouv-eu-west-1"
 	CatalogueRegionCodeEuWest2          CatalogueRegionCode = "eu-west-2"
+	CatalogueRegionCodeEuWestGra        CatalogueRegionCode = "eu-west-gra"
+	CatalogueRegionCodeEuWestPar        CatalogueRegionCode = "eu-west-par"
+	CatalogueRegionCodeSncPerimeter     CatalogueRegionCode = "snc-perimeter"
+	CatalogueRegionCodeStdPerimeter     CatalogueRegionCode = "std-perimeter"
+)
+
+// Defines values for CatalogueVMInterconnectTechnology.
+const (
+	CatalogueVMInterconnectTechnologyNVLink CatalogueVMInterconnectTechnology = "NVLink"
+)
+
+// Defines values for CatalogueVMPerformance.
+const (
+	P1 CatalogueVMPerformance = "p1"
+	P2 CatalogueVMPerformance = "p2"
+	P3 CatalogueVMPerformance = "p3"
 )
 
 // Defines values for CloudServiceName.
@@ -174,6 +208,19 @@ const (
 	NvidiaL40    CreateFlexibleGpuModelName = "nvidia-l40"
 )
 
+// Defines values for CreateSpaceGeneration.
+const (
+	CreateSpaceGenerationV1 CreateSpaceGeneration = "v1"
+	CreateSpaceGenerationV2 CreateSpaceGeneration = "v2"
+)
+
+// Defines values for CreateSpaceRegionBadRequestType.
+const (
+	UrnNumspotErrorsInvalidSpaceRegion  CreateSpaceRegionBadRequestType = "urn:numspot:errors#invalid_space_region"
+	UrnNumspotErrorsRegionNotAssignable CreateSpaceRegionBadRequestType = "urn:numspot:errors#region_not_assignable"
+	UrnNumspotErrorsRegionNotFound      CreateSpaceRegionBadRequestType = "urn:numspot:errors#region_not_found"
+)
+
 // Defines values for CreateVmsType.
 const (
 	CreateVmsTypeNsCus616c32r          CreateVmsType = "ns-cus6-16c32r"
@@ -221,6 +268,7 @@ const (
 	CreateVmsTypeNsGus778c384r         CreateVmsType = "ns-gus7-78c384r"
 	CreateVmsTypeNsGus78c32r           CreateVmsType = "ns-gus7-8c32r"
 	CreateVmsTypeNsInf7126c1024r8h200g CreateVmsType = "ns-inf7-126c1024r-8h200g"
+	CreateVmsTypeNsInf716c128r1h100g   CreateVmsType = "ns-inf7-16c128r-1h100g"
 	CreateVmsTypeNsInf716c128r1l40g    CreateVmsType = "ns-inf7-16c128r-1l40g"
 	CreateVmsTypeNsInf732c256r2h100g   CreateVmsType = "ns-inf7-32c256r-2h100g"
 	CreateVmsTypeNsInf732c256r2l40g    CreateVmsType = "ns-inf7-32c256r-2l40g"
@@ -421,6 +469,14 @@ const (
 	ZWL CurrencyCode = "ZWL"
 )
 
+// Defines values for DeleteSpaceConflictType.
+const (
+	UrnNumspotErrorsSpaceGenerationNotSupported DeleteSpaceConflictType = "urn:numspot:errors#space_generation_not_supported"
+	UrnNumspotErrorsSpaceNotEmpty               DeleteSpaceConflictType = "urn:numspot:errors#space_not_empty"
+	UrnNumspotErrorsSpaceRegionActivating       DeleteSpaceConflictType = "urn:numspot:errors#space_region_activating"
+	UrnNumspotErrorsSpaceStillProvisioning      DeleteSpaceConflictType = "urn:numspot:errors#space_still_provisioning"
+)
+
 // Defines values for GpuType.
 const (
 	A10080 GpuType = "A100-80"
@@ -450,6 +506,12 @@ const (
 	IdentityCredentialsTypeWebauthn     IdentityCredentialsType = "webauthn"
 )
 
+// Defines values for IdentityIAMPolicySubjectType.
+const (
+	IdentityIAMPolicySubjectTypeServiceAccount IdentityIAMPolicySubjectType = "serviceAccount"
+	IdentityIAMPolicySubjectTypeUser           IdentityIAMPolicySubjectType = "user"
+)
+
 // Defines values for ImageExportTaskState.
 const (
 	Cancelled     ImageExportTaskState = "cancelled"
@@ -459,12 +521,20 @@ const (
 	Pendingqueued ImageExportTaskState = "pending/queued"
 )
 
+// Defines values for ImmutableSpaceGeneration.
+const (
+	ImmutableSpaceGenerationV1 ImmutableSpaceGeneration = "v1"
+	ImmutableSpaceGenerationV2 ImmutableSpaceGeneration = "v2"
+)
+
 // Defines values for ImmutableSpaceStatus.
 const (
-	ImmutableSpaceStatusFAILED  ImmutableSpaceStatus = "FAILED"
-	ImmutableSpaceStatusQUEUED  ImmutableSpaceStatus = "QUEUED"
-	ImmutableSpaceStatusREADY   ImmutableSpaceStatus = "READY"
-	ImmutableSpaceStatusRUNNING ImmutableSpaceStatus = "RUNNING"
+	ImmutableSpaceStatusARCHIVED ImmutableSpaceStatus = "ARCHIVED"
+	ImmutableSpaceStatusFAILED   ImmutableSpaceStatus = "FAILED"
+	ImmutableSpaceStatusPURGED   ImmutableSpaceStatus = "PURGED"
+	ImmutableSpaceStatusQUEUED   ImmutableSpaceStatus = "QUEUED"
+	ImmutableSpaceStatusREADY    ImmutableSpaceStatus = "READY"
+	ImmutableSpaceStatusRUNNING  ImmutableSpaceStatus = "RUNNING"
 )
 
 // Defines values for InternalServerErrorType.
@@ -477,6 +547,11 @@ const (
 	UrnNumspotErrorsInvalidParameter InventoryBadRequestErrorType = "urn:numspot:errors#invalid_parameter"
 )
 
+// Defines values for InventoryNotFoundErrorType.
+const (
+	InventoryNotFoundErrorTypeUrnNumspotErrorsResourceNotFound InventoryNotFoundErrorType = "urn:numspot:errors#resource_not_found"
+)
+
 // Defines values for InventoryResourceAvailabilityZone.
 const (
 	InventoryResourceAvailabilityZoneCloudgouvEuWest1a InventoryResourceAvailabilityZone = "cloudgouv-eu-west-1a"
@@ -487,10 +562,19 @@ const (
 	InventoryResourceAvailabilityZoneEuWest2c          InventoryResourceAvailabilityZone = "eu-west-2c"
 )
 
+// Defines values for InventoryResourceProviderName.
+const (
+	Outscale InventoryResourceProviderName = "outscale"
+	Ovh      InventoryResourceProviderName = "ovh"
+)
+
 // Defines values for InventoryResourceRegion.
 const (
 	InventoryResourceRegionCloudgouvEuWest1 InventoryResourceRegion = "cloudgouv-eu-west-1"
 	InventoryResourceRegionEuWest2          InventoryResourceRegion = "eu-west-2"
+	InventoryResourceRegionEuWestGra        InventoryResourceRegion = "eu-west-gra"
+	InventoryResourceRegionSncPerimeter     InventoryResourceRegion = "snc-perimeter"
+	InventoryResourceRegionStdPerimeter     InventoryResourceRegion = "std-perimeter"
 )
 
 // Defines values for InventoryResourceSource.
@@ -499,7 +583,9 @@ const (
 	InventoryResourceSourceCompute       InventoryResourceSource = "compute"
 	InventoryResourceSourceConnectivity  InventoryResourceSource = "connectivity"
 	InventoryResourceSourceKubernetes    InventoryResourceSource = "kubernetes"
+	InventoryResourceSourceNetwork       InventoryResourceSource = "network"
 	InventoryResourceSourceObjectstorage InventoryResourceSource = "objectstorage"
+	InventoryResourceSourceObservability InventoryResourceSource = "observability"
 	InventoryResourceSourceOpenshift     InventoryResourceSource = "openshift"
 	InventoryResourceSourcePostgresql    InventoryResourceSource = "postgresql"
 	InventoryResourceSourceRegistry      InventoryResourceSource = "registry"
@@ -526,54 +612,55 @@ const (
 
 // Defines values for InventoryResourceType.
 const (
-	BRIDGE                     InventoryResourceType = "BRIDGE"
-	BUCKET                     InventoryResourceType = "BUCKET"
-	CLIENTGATEWAY              InventoryResourceType = "CLIENT_GATEWAY"
-	DHCPOPTION                 InventoryResourceType = "DHCP_OPTION"
-	DIRECTLINK                 InventoryResourceType = "DIRECT_LINK"
-	DIRECTLINKINTERFACES       InventoryResourceType = "DIRECT_LINK_INTERFACES"
-	GPU                        InventoryResourceType = "GPU"
-	HYBRIDBRIDGE               InventoryResourceType = "HYBRID_BRIDGE"
-	IMAGE                      InventoryResourceType = "IMAGE"
-	INTERNETGATEWAY            InventoryResourceType = "INTERNET_GATEWAY"
-	KEYPAIR                    InventoryResourceType = "KEYPAIR"
-	KUBERNETESCLUSTER          InventoryResourceType = "KUBERNETES_CLUSTER"
-	KUBERNETESLOADBALANCER     InventoryResourceType = "KUBERNETES_LOAD_BALANCER"
-	KUBERNETESNODE             InventoryResourceType = "KUBERNETES_NODE"
-	KUBERNETESNODEPOOL         InventoryResourceType = "KUBERNETES_NODEPOOL"
-	KUBERNETESPERSISTENTVOLUME InventoryResourceType = "KUBERNETES_PERSISTENT_VOLUME"
-	KUBERNETESPUBLICIP         InventoryResourceType = "KUBERNETES_PUBLIC_IP"
-	KUBERNETESROOTDISK         InventoryResourceType = "KUBERNETES_ROOT_DISK"
-	LOADBALANCER               InventoryResourceType = "LOAD_BALANCER"
-	MANAGEDSERVICESBRIDGE      InventoryResourceType = "MANAGED_SERVICES_BRIDGE"
-	MISTRALLICENCE             InventoryResourceType = "MISTRAL_LICENCE"
-	MISTRALMODEL               InventoryResourceType = "MISTRAL_MODEL"
-	MISTRALPLATFORM            InventoryResourceType = "MISTRAL_PLATFORM"
-	MISTRALSTORAGE             InventoryResourceType = "MISTRAL_STORAGE"
-	NATGATEWAY                 InventoryResourceType = "NAT_GATEWAY"
-	NETWORKINTERFACECARD       InventoryResourceType = "NETWORK_INTERFACE_CARD"
-	OPENSHIFTCLUSTER           InventoryResourceType = "OPENSHIFT_CLUSTER"
-	POSTGRESBACKUP             InventoryResourceType = "POSTGRES_BACKUP"
-	POSTGRESCLUSTER            InventoryResourceType = "POSTGRES_CLUSTER"
-	POSTGRESNODE               InventoryResourceType = "POSTGRES_NODE"
-	POSTGRESPERSISTENTVOLUME   InventoryResourceType = "POSTGRES_PERSISTENT_VOLUME"
-	POSTGRESPUBLICIP           InventoryResourceType = "POSTGRES_PUBLIC_IP"
-	PUBLICIP                   InventoryResourceType = "PUBLIC_IP"
-	REGISTRYINSTANCE           InventoryResourceType = "REGISTRY_INSTANCE"
-	REGISTRYPUBLICIP           InventoryResourceType = "REGISTRY_PUBLIC_IP"
-	REGISTRYSTORAGE            InventoryResourceType = "REGISTRY_STORAGE"
-	ROUTETABLE                 InventoryResourceType = "ROUTE_TABLE"
-	SECRETSINSTANCE            InventoryResourceType = "SECRETS_INSTANCE"
-	SECRETSPUBLICIP            InventoryResourceType = "SECRETS_PUBLIC_IP"
-	SECURITYGROUP              InventoryResourceType = "SECURITY_GROUP"
-	SERVERCERTIFICATE          InventoryResourceType = "SERVER_CERTIFICATE"
-	SNAPSHOT                   InventoryResourceType = "SNAPSHOT"
-	SUBNET                     InventoryResourceType = "SUBNET"
-	VIRTUALGATEWAY             InventoryResourceType = "VIRTUAL_GATEWAY"
-	VIRTUALMACHINE             InventoryResourceType = "VIRTUAL_MACHINE"
-	VIRTUALPRIVATECLOUD        InventoryResourceType = "VIRTUAL_PRIVATE_CLOUD"
-	VIRTUALPRIVATENETWORK      InventoryResourceType = "VIRTUAL_PRIVATE_NETWORK"
-	VOLUME                     InventoryResourceType = "VOLUME"
+	BUCKET                           InventoryResourceType = "BUCKET"
+	CONNECTIVITYBRIDGE               InventoryResourceType = "CONNECTIVITY_BRIDGE"
+	CONNECTIVITYCLIENTGATEWAY        InventoryResourceType = "CONNECTIVITY_CLIENT_GATEWAY"
+	CONNECTIVITYDIRECTLINK           InventoryResourceType = "CONNECTIVITY_DIRECT_LINK"
+	CONNECTIVITYDIRECTLINKINTERFACES InventoryResourceType = "CONNECTIVITY_DIRECT_LINK_INTERFACES"
+	CONNECTIVITYVIRTUALGATEWAY       InventoryResourceType = "CONNECTIVITY_VIRTUAL_GATEWAY"
+	CONNECTIVITYVPNCONNECTION        InventoryResourceType = "CONNECTIVITY_VPN_CONNECTION"
+	DHCPOPTION                       InventoryResourceType = "DHCP_OPTION"
+	GPU                              InventoryResourceType = "GPU"
+	IMAGE                            InventoryResourceType = "IMAGE"
+	INTERNETGATEWAY                  InventoryResourceType = "INTERNET_GATEWAY"
+	KEYPAIR                          InventoryResourceType = "KEYPAIR"
+	KUBERNETESCLUSTER                InventoryResourceType = "KUBERNETES_CLUSTER"
+	KUBERNETESLOADBALANCER           InventoryResourceType = "KUBERNETES_LOAD_BALANCER"
+	KUBERNETESNODE                   InventoryResourceType = "KUBERNETES_NODE"
+	KUBERNETESNODEPOOL               InventoryResourceType = "KUBERNETES_NODEPOOL"
+	KUBERNETESPERSISTENTVOLUME       InventoryResourceType = "KUBERNETES_PERSISTENT_VOLUME"
+	KUBERNETESROOTDISK               InventoryResourceType = "KUBERNETES_ROOT_DISK"
+	LOADBALANCER                     InventoryResourceType = "LOAD_BALANCER"
+	MISTRALLICENCE                   InventoryResourceType = "MISTRAL_LICENCE"
+	MISTRALMODEL                     InventoryResourceType = "MISTRAL_MODEL"
+	MISTRALPLATFORM                  InventoryResourceType = "MISTRAL_PLATFORM"
+	MISTRALSTORAGE                   InventoryResourceType = "MISTRAL_STORAGE"
+	NATGATEWAY                       InventoryResourceType = "NAT_GATEWAY"
+	NETWORKINTERFACECARD             InventoryResourceType = "NETWORK_INTERFACE_CARD"
+	NETWORKNATGATEWAY                InventoryResourceType = "NETWORK_NAT_GATEWAY"
+	NETWORKROUTETABLE                InventoryResourceType = "NETWORK_ROUTE_TABLE"
+	NETWORKSUBNET                    InventoryResourceType = "NETWORK_SUBNET"
+	NETWORKVPC                       InventoryResourceType = "NETWORK_VPC"
+	NETWORKVPCPEERING                InventoryResourceType = "NETWORK_VPC_PEERING"
+	OBSERVABILITYBUCKET              InventoryResourceType = "OBSERVABILITY_BUCKET"
+	OBSERVABILITYSTACK               InventoryResourceType = "OBSERVABILITY_STACK"
+	OPENSHIFTCLUSTER                 InventoryResourceType = "OPENSHIFT_CLUSTER"
+	POSTGRESBACKUP                   InventoryResourceType = "POSTGRES_BACKUP"
+	POSTGRESCLUSTER                  InventoryResourceType = "POSTGRES_CLUSTER"
+	POSTGRESNODE                     InventoryResourceType = "POSTGRES_NODE"
+	POSTGRESPERSISTENTVOLUME         InventoryResourceType = "POSTGRES_PERSISTENT_VOLUME"
+	PUBLICIP                         InventoryResourceType = "PUBLIC_IP"
+	REGISTRYINSTANCE                 InventoryResourceType = "REGISTRY_INSTANCE"
+	REGISTRYSTORAGE                  InventoryResourceType = "REGISTRY_STORAGE"
+	ROUTETABLE                       InventoryResourceType = "ROUTE_TABLE"
+	SECRETSINSTANCE                  InventoryResourceType = "SECRETS_INSTANCE"
+	SECURITYGROUP                    InventoryResourceType = "SECURITY_GROUP"
+	SERVERCERTIFICATE                InventoryResourceType = "SERVER_CERTIFICATE"
+	SNAPSHOT                         InventoryResourceType = "SNAPSHOT"
+	SUBNET                           InventoryResourceType = "SUBNET"
+	VIRTUALMACHINE                   InventoryResourceType = "VIRTUAL_MACHINE"
+	VIRTUALPRIVATECLOUD              InventoryResourceType = "VIRTUAL_PRIVATE_CLOUD"
+	VOLUME                           InventoryResourceType = "VOLUME"
 )
 
 // Defines values for KubernetesClusterCreateProfile.
@@ -586,8 +673,9 @@ const (
 
 // Defines values for KubernetesClusterCreateVersion.
 const (
-	N133 KubernetesClusterCreateVersion = "1.33"
 	N134 KubernetesClusterCreateVersion = "1.34"
+	N135 KubernetesClusterCreateVersion = "1.35"
+	N136 KubernetesClusterCreateVersion = "1.36"
 )
 
 // Defines values for KubernetesNodePoolDiskType.
@@ -821,7 +909,7 @@ const (
 
 // Defines values for RegistryNotFoundErrorType.
 const (
-	RegistryNotFoundErrorTypeUrnNumspotErrorsResourceNotFound RegistryNotFoundErrorType = "urn:numspot:errors#resource_not_found"
+	UrnNumspotErrorsResourceNotFound RegistryNotFoundErrorType = "urn:numspot:errors#resource_not_found"
 )
 
 // Defines values for RegistryState.
@@ -843,7 +931,6 @@ const (
 
 // Defines values for RegistryVersion.
 const (
-	N213 RegistryVersion = "2.13"
 	N214 RegistryVersion = "2.14"
 )
 
@@ -884,12 +971,26 @@ const (
 	SnapshotExportTaskStatePending   SnapshotExportTaskState = "pending"
 )
 
+// Defines values for SovereigntyPerimeter.
+const (
+	SncPerimeter SovereigntyPerimeter = "snc-perimeter"
+	StdPerimeter SovereigntyPerimeter = "std-perimeter"
+)
+
+// Defines values for SpaceGeneration.
+const (
+	V1 SpaceGeneration = "v1"
+	V2 SpaceGeneration = "v2"
+)
+
 // Defines values for SpaceStatus.
 const (
-	SpaceStatusFAILED  SpaceStatus = "FAILED"
-	SpaceStatusQUEUED  SpaceStatus = "QUEUED"
-	SpaceStatusREADY   SpaceStatus = "READY"
-	SpaceStatusRUNNING SpaceStatus = "RUNNING"
+	SpaceStatusARCHIVED SpaceStatus = "ARCHIVED"
+	SpaceStatusFAILED   SpaceStatus = "FAILED"
+	SpaceStatusPURGED   SpaceStatus = "PURGED"
+	SpaceStatusQUEUED   SpaceStatus = "QUEUED"
+	SpaceStatusREADY    SpaceStatus = "READY"
+	SpaceStatusRUNNING  SpaceStatus = "RUNNING"
 )
 
 // Defines values for SubjectType.
@@ -1023,6 +1124,7 @@ const (
 	UpdateVmTypeNsGus778c384r         UpdateVmType = "ns-gus7-78c384r"
 	UpdateVmTypeNsGus78c32r           UpdateVmType = "ns-gus7-8c32r"
 	UpdateVmTypeNsInf7126c1024r8h200g UpdateVmType = "ns-inf7-126c1024r-8h200g"
+	UpdateVmTypeNsInf716c128r1h100g   UpdateVmType = "ns-inf7-16c128r-1h100g"
 	UpdateVmTypeNsInf716c128r1l40g    UpdateVmType = "ns-inf7-16c128r-1l40g"
 	UpdateVmTypeNsInf732c256r2h100g   UpdateVmType = "ns-inf7-32c256r-2h100g"
 	UpdateVmTypeNsInf732c256r2l40g    UpdateVmType = "ns-inf7-32c256r-2l40g"
@@ -1064,6 +1166,15 @@ const (
 const (
 	VerifiableIdentityAddressViaEmail VerifiableIdentityAddressVia = "email"
 	VerifiableIdentityAddressViaSms   VerifiableIdentityAddressVia = "sms"
+)
+
+// Defines values for ViolationLocation.
+const (
+	Body   ViolationLocation = "body"
+	Cookie ViolationLocation = "cookie"
+	Header ViolationLocation = "header"
+	Path   ViolationLocation = "path"
+	Query  ViolationLocation = "query"
 )
 
 // Defines values for Visibility.
@@ -1119,6 +1230,7 @@ const (
 	NsGus778c384r         ReadVmsParamsTypes = "ns-gus7-78c384r"
 	NsGus78c32r           ReadVmsParamsTypes = "ns-gus7-8c32r"
 	NsInf7126c1024r8h200g ReadVmsParamsTypes = "ns-inf7-126c1024r-8h200g"
+	NsInf716c128r1h100g   ReadVmsParamsTypes = "ns-inf7-16c128r-1h100g"
 	NsInf716c128r1l40g    ReadVmsParamsTypes = "ns-inf7-16c128r-1l40g"
 	NsInf732c256r2h100g   ReadVmsParamsTypes = "ns-inf7-32c256r-2h100g"
 	NsInf732c256r2l40g    ReadVmsParamsTypes = "ns-inf7-32c256r-2l40g"
@@ -1290,6 +1402,17 @@ type ApplicationStickyCookiePolicy struct {
 
 	// PolicyName The mnemonic name for the policy being created. The name must be unique within a set of policies for this load balancer.
 	PolicyName *string `json:"policyName,omitempty"`
+}
+
+// AssignableRegion A cloud region of the assignable region referential
+type AssignableRegion struct {
+	// Region Cloud region name of the referential, e.g. "eu-west-2"
+	Region string `json:"region"`
+}
+
+// AssignableRegionList The regions of the assignable region referential
+type AssignableRegionList struct {
+	Items []AssignableRegion `json:"items"`
 }
 
 // AuthenticatorAssuranceLevel The authenticator assurance level can be one of "aal1", "aal2", or "aal3". A higher number means that it is harder
@@ -1497,8 +1620,11 @@ type CatalogueError struct {
 
 // CatalogueGPU GPU type and VRAM capacity
 type CatalogueGPU struct {
-	// Model All GPU types
-	Model GpuType `json:"model"`
+	// GpuType All GPU types
+	GpuType *GpuType `json:"gpuType,omitempty"`
+
+	// Model Vendor GPU model identifier (e.g. nvidia-a100-80)
+	Model string `json:"model"`
 
 	// Profile Performance/storage profile for the product
 	Profile *string `json:"profile,omitempty"`
@@ -1636,6 +1762,54 @@ type CatalogueK8sControlPlaneResourceKubeSchedulerLimitsMemoryUnit string
 // CatalogueK8sControlPlaneResourceRamMaxUnit Memory unit
 type CatalogueK8sControlPlaneResourceRamMaxUnit string
 
+// CatalogueK8sNodeResource Kubernetes worker node specifications (VM-shaped capacity, optional GPU, performance tier and scheduling priority)
+type CatalogueK8sNodeResource struct {
+	// Family VM family enum
+	Family *VMFamily `json:"family,omitempty"`
+
+	// Generation VM generation enum
+	Generation *VMGeneration `json:"generation,omitempty"`
+
+	// GpuMemoryGB Amount of GPU memory in gigabytes
+	GpuMemoryGB *int `json:"gpuMemoryGB,omitempty"`
+
+	// GpuMemoryTotalGB Total amount of GPU memory
+	GpuMemoryTotalGB *int `json:"gpuMemoryTotalGB,omitempty"`
+
+	// GpuQuantity Number of attached GPUs
+	GpuQuantity *int `json:"gpuQuantity,omitempty"`
+
+	// GpuType All GPU types
+	GpuType *GpuType `json:"gpuType,omitempty"`
+
+	// InterconnectTechnology GPU interconnect technology used between attached GPUs
+	InterconnectTechnology *CatalogueK8sNodeResourceInterconnectTechnology `json:"interconnectTechnology,omitempty"`
+
+	// MemoryGiB Amount of node memory in GiB
+	MemoryGiB *int `json:"memoryGiB,omitempty"`
+
+	// Performance Performance tier of the node
+	Performance *CatalogueK8sNodeResourcePerformance `json:"performance,omitempty"`
+
+	// Priority Scheduling priority class of the node
+	Priority *CatalogueK8sNodeResourcePriority `json:"priority,omitempty"`
+
+	// Profile Node profile for the product
+	Profile string `json:"profile"`
+
+	// VCPU Number of virtual CPUs
+	VCPU *int `json:"vCPU,omitempty"`
+}
+
+// CatalogueK8sNodeResourceInterconnectTechnology GPU interconnect technology used between attached GPUs
+type CatalogueK8sNodeResourceInterconnectTechnology string
+
+// CatalogueK8sNodeResourcePerformance Performance tier of the node
+type CatalogueK8sNodeResourcePerformance string
+
+// CatalogueK8sNodeResourcePriority Scheduling priority class of the node
+type CatalogueK8sNodeResourcePriority string
+
 // CatalogueNotFoundError defines model for CatalogueNotFoundError.
 type CatalogueNotFoundError struct {
 	// Detail Human-readable explanation specific to this occurrence of the problem.
@@ -1662,6 +1836,9 @@ type CatalogueProduct struct {
 	// RegionCode List of NumSpot cloud region codes.
 	RegionCode CatalogueRegionCode        `json:"regionCode"`
 	Resource   *CatalogueProduct_Resource `json:"resource,omitempty"`
+
+	// SovereigntyPerimeter NumSpot sovereignty perimeters. A product's perimeter is induced by its region; every product carries one.
+	SovereigntyPerimeter SovereigntyPerimeter `json:"sovereigntyPerimeter"`
 
 	// Terms Pricing terms and conditions for the product
 	Terms []PricingTerm `json:"terms"`
@@ -1703,10 +1880,6 @@ type CatalogueProductAttributes struct {
 
 	// Focus Focus attributes of a cloud product
 	Focus *CatalogueProductAttributesFocus `json:"focus,omitempty"`
-
-	// Kind Deprecated, use resourceType instead. Specific kind of the product within its domain
-	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	Kind string `json:"kind"`
 
 	// Label Human-readable label for the product
 	Label string `json:"label"`
@@ -1805,8 +1978,14 @@ type CatalogueVM struct {
 	// GpuType All GPU types
 	GpuType *GpuType `json:"gpuType,omitempty"`
 
+	// InterconnectTechnology GPU interconnect technology used between attached GPUs
+	InterconnectTechnology *CatalogueVMInterconnectTechnology `json:"interconnectTechnology,omitempty"`
+
 	// MemoryGiB Amount of VM memory in GiB
 	MemoryGiB int `json:"memoryGiB"`
+
+	// Performance Performance tier of the VM
+	Performance *CatalogueVMPerformance `json:"performance,omitempty"`
 
 	// Profile Performance/storage profile for the product
 	Profile *string `json:"profile,omitempty"`
@@ -1814,6 +1993,12 @@ type CatalogueVM struct {
 	// VCPU Number of virtual CPUs
 	VCPU int `json:"vCPU"`
 }
+
+// CatalogueVMInterconnectTechnology GPU interconnect technology used between attached GPUs
+type CatalogueVMInterconnectTechnology string
+
+// CatalogueVMPerformance Performance tier of the VM
+type CatalogueVMPerformance string
 
 // CatalogueViolation The violation definition.
 type CatalogueViolation struct {
@@ -1878,9 +2063,6 @@ type ComputeBridges struct {
 type ConflictDependency struct {
 	// Detail Explanation of why this resource causes a conflict
 	Detail *string `json:"detail,omitempty"`
-
-	// Origin List of all Cloud Service names
-	Origin CloudServiceName `json:"origin"`
 
 	// ResourceId Identifier of the conflicting resource
 	ResourceId openapi_types.UUID `json:"resourceId"`
@@ -2226,7 +2408,7 @@ type CreateLoadBalancer struct {
 	// Name The unique name of the load balancer (32 alphanumeric or hyphen characters maximum, but cannot start or end with a hyphen).
 	Name string `json:"name"`
 
-	// PublicIp (internet-facing only) The public IP you want to associate with the load balancer. If not specified, a public IP owned by NumSpot is associated.
+	// PublicIp (internet-facing only) The public IP you want to associate with the load balancer. If not specified, a public IP owned by Numspot is associated.
 	PublicIp *string `json:"publicIp,omitempty"`
 
 	// SecurityGroups (Vpc only) One or more IDs of security groups you want to assign to the load balancer. If not specified, the default security group of the Vpc is assigned to the load balancer.
@@ -2412,9 +2594,50 @@ type CreateSpace struct {
 	// Description Space description
 	Description string `json:"description"`
 
+	// Generation Space generation. Absent or "v1" keeps the legacy behaviour
+	// unchanged. "v2" creates a Rome space: organisation-manager
+	// additionally applies the headless Space ManagedServiceInstance
+	// (space-{spaceId}) that MSCv2 reconciles into the empty
+	// composite, and region activations bind to that per-space
+	// instance.
+	Generation *CreateSpaceGeneration `json:"generation,omitempty"`
+
 	// Name Space name
 	Name string `json:"name"`
 }
+
+// CreateSpaceGeneration Space generation. Absent or "v1" keeps the legacy behaviour
+// unchanged. "v2" creates a Rome space: organisation-manager
+// additionally applies the headless Space ManagedServiceInstance
+// (space-{spaceId}) that MSCv2 reconciles into the empty
+// composite, and region activations bind to that per-space
+// instance.
+type CreateSpaceGeneration string
+
+// CreateSpaceRegion Request body for activating a region within a space — the native cloud region name; the service resolves the (provider, region) couple from the assignable region referential
+type CreateSpaceRegion struct {
+	// Region Native cloud region name to activate, e.g. "eu-west-2" — the (provider, region) couple behind it is resolved from the assignable region referential (the region name is unique across the referential, the resolution is unambiguous by construction)
+	Region string `json:"region"`
+}
+
+// CreateSpaceRegionBadRequest defines model for CreateSpaceRegionBadRequest.
+type CreateSpaceRegionBadRequest struct {
+	// Detail Human-readable explanation specific to this occurrence of the problem.
+	Detail *string `json:"detail,omitempty"`
+
+	// Instance URL type
+	Instance *Url `json:"instance,omitempty"`
+
+	// Title Human-readable summary of the problem type.
+	Title string                          `json:"title"`
+	Type  CreateSpaceRegionBadRequestType `json:"type"`
+
+	// Violations Array of violations to provide a per-field detail.
+	Violations *[]Violation `json:"violations,omitempty"`
+}
+
+// CreateSpaceRegionBadRequestType defines model for CreateSpaceRegionBadRequest.Type.
+type CreateSpaceRegionBadRequestType string
 
 // CreateSubnet defines model for CreateSubnet.
 type CreateSubnet struct {
@@ -2679,6 +2902,25 @@ type DeleteSecurityGroupRule struct {
 	// ToPortRange The end of the port range for the TCP and UDP protocols, or an ICMP code number.
 	ToPortRange *int `json:"toPortRange,omitempty"`
 }
+
+// DeleteSpaceConflict defines model for DeleteSpaceConflict.
+type DeleteSpaceConflict struct {
+	// Dependencies Array of conflicting dependencies that prevent the operation
+	Dependencies *[]ConflictDependency `json:"dependencies,omitempty"`
+
+	// Detail Human-readable explanation specific to this occurrence of the problem.
+	Detail *string `json:"detail,omitempty"`
+
+	// Instance URL type
+	Instance *Url `json:"instance,omitempty"`
+
+	// Title Human-readable summary of the problem type.
+	Title string                  `json:"title"`
+	Type  DeleteSpaceConflictType `json:"type"`
+}
+
+// DeleteSpaceConflictType defines model for DeleteSpaceConflict.Type.
+type DeleteSpaceConflictType string
 
 // DeleteTags Information about the tags to delete.
 type DeleteTags struct {
@@ -2958,6 +3200,24 @@ type HybridBridges struct {
 
 // IAMPolicy defines model for IAMPolicy.
 type IAMPolicy struct {
+	// Acls List of ACLs assigned to the subject, each as a pair of permission UUID and resource ID (UUID or native id)
+	Acls *[]struct {
+		// PermissionId UUID of the permission granted by the ACL
+		PermissionId openapi_types.UUID `json:"permissionId"`
+
+		// ResourceId ID of the resource the permission applies to (UUID or native id, e.g. vpc-*)
+		ResourceId string `json:"resourceId"`
+	} `json:"acls,omitempty"`
+
+	// Permissions List of permission UUIDs
+	Permissions *[]openapi_types.UUID `json:"permissions,omitempty"`
+
+	// Roles List of role UUIDs
+	Roles *[]openapi_types.UUID `json:"roles,omitempty"`
+}
+
+// IAMPolicyWrite Policy elements writable through PATCH operations (roles and permissions only)
+type IAMPolicyWrite struct {
 	// Permissions List of permission UUIDs
 	Permissions *[]openapi_types.UUID `json:"permissions,omitempty"`
 
@@ -3058,6 +3318,33 @@ type IdentityCredentials struct {
 // code_recovery CredentialsTypeRecoveryCode
 type IdentityCredentialsType string
 
+// IdentityIAMPolicy defines model for IdentityIAMPolicy.
+type IdentityIAMPolicy struct {
+	// Acls List of ACLs assigned to the subject, each as a pair of permission UUID and resource ID (UUID or native id)
+	Acls *[]struct {
+		// PermissionId UUID of the permission granted by the ACL
+		PermissionId openapi_types.UUID `json:"permissionId"`
+
+		// ResourceId ID of the resource the permission applies to (UUID or native id, e.g. vpc-*)
+		ResourceId string `json:"resourceId"`
+	} `json:"acls,omitempty"`
+
+	// Permissions List of permission UUIDs assigned to the subject
+	Permissions *[]openapi_types.UUID `json:"permissions,omitempty"`
+
+	// Roles List of role UUIDs assigned to the subject
+	Roles *[]openapi_types.UUID `json:"roles,omitempty"`
+
+	// SubjectId UUID of the subject
+	SubjectId openapi_types.UUID `json:"subjectId"`
+
+	// SubjectType Type of the subject
+	SubjectType IdentityIAMPolicySubjectType `json:"subjectType"`
+}
+
+// IdentityIAMPolicySubjectType Type of the subject
+type IdentityIAMPolicySubjectType string
+
 // IdentityTraits Traits represent an identity's traits. The identity is able to create, modify, and delete traits in a self-service manner. The input will always be validated against the JSON Schema defined in `schema_url`.
 type IdentityTraits = interface{}
 
@@ -3141,20 +3428,29 @@ type ImmutableSpace struct {
 	// CreatedOn Space creation date
 	CreatedOn time.Time `json:"createdOn"`
 
+	// DeletedAt Space deletion date (set when the space is soft-deleted, null otherwise)
+	DeletedAt *time.Time `json:"deletedAt,omitempty"`
+
+	// Generation Space contract generation (v1 legacy console, v2 headless Rome)
+	Generation *ImmutableSpaceGeneration `json:"generation,omitempty"`
+
 	// Id Internal ID
 	Id openapi_types.UUID `json:"id"`
 
 	// OrganisationId Organisation_id
 	OrganisationId openapi_types.UUID `json:"organisationId"`
 
-	// Status status of the space, the space can only be used when the status is ready.
+	// Status status of the space, the space can only be used when the status is ready. ARCHIVED means the space was soft-deleted and awaits definitive purge.
 	Status ImmutableSpaceStatus `json:"status"`
 
 	// UpdatedOn Space last update
 	UpdatedOn time.Time `json:"updatedOn"`
 }
 
-// ImmutableSpaceStatus status of the space, the space can only be used when the status is ready.
+// ImmutableSpaceGeneration Space contract generation (v1 legacy console, v2 headless Rome)
+type ImmutableSpaceGeneration string
+
+// ImmutableSpaceStatus status of the space, the space can only be used when the status is ready. ARCHIVED means the space was soft-deleted and awaits definitive purge.
 type ImmutableSpaceStatus string
 
 // InternalServerError defines model for InternalServerError.
@@ -3251,6 +3547,77 @@ type InventoryBadRequestErrorType string
 // resource type.
 type InventoryCatalogName = string
 
+// InventoryManagedService managedService is a boolean which is true if a resource was created by a managed service (kubernetes, postgresql, openshift)
+type InventoryManagedService = bool
+
+// InventoryNotFoundError defines model for InventoryNotFoundError.
+type InventoryNotFoundError struct {
+	// Detail Human-readable explanation specific to this occurrence of the problem.
+	Detail *string `json:"detail,omitempty"`
+
+	// Instance URL type
+	Instance *Url `json:"instance,omitempty"`
+
+	// Title Human-readable summary of the problem type.
+	Title string                     `json:"title"`
+	Type  InventoryNotFoundErrorType `json:"type"`
+}
+
+// InventoryNotFoundErrorType defines model for InventoryNotFoundError.Type.
+type InventoryNotFoundErrorType string
+
+// InventoryRecord The reference to the last recorded transaction in the history
+type InventoryRecord struct {
+	Id        openapi_types.UUID `json:"id"`
+	UpdatedAt time.Time          `json:"updatedAt"`
+}
+
+// InventoryResource defines model for InventoryResource.
+type InventoryResource struct {
+	// AvailabilityZone Availability zone where the resource is deployed
+	AvailabilityZone *InventoryResourceAvailabilityZone `json:"availabilityZone,omitempty"`
+
+	// CatalogName Catalog/finops class name for the resource. The value is derived from the
+	// resource type enum through an authoritative mapping. When no explicit value is
+	// stored, public API responses fall back to the mapped catalog name for the
+	// resource type.
+	CatalogName *InventoryCatalogName  `json:"catalogName,omitempty"`
+	CreatedAt   *time.Time             `json:"createdAt,omitempty"`
+	Details     map[string]interface{} `json:"details"`
+	Id          openapi_types.UUID     `json:"id"`
+
+	// ManagedService managedService is a boolean which is true if a resource was created by a managed service (kubernetes, postgresql, openshift)
+	ManagedService InventoryManagedService `json:"managedService"`
+
+	// Name Name of the resource
+	Name   *InventoryResourceName   `json:"name,omitempty"`
+	Parent *InventoryResourceParent `json:"parent,omitempty"`
+
+	// Provider Provider information for the resource
+	Provider *InventoryResourceProvider `json:"provider,omitempty"`
+
+	// ProviderId Id of the external provider
+	ProviderId *InventoryResourceProviderId `json:"providerId,omitempty"`
+
+	// Record The reference to the last recorded transaction in the history
+	Record *InventoryRecord `json:"record,omitempty"`
+
+	// Region Region where the resource is deployed
+	Region *InventoryResourceRegion `json:"region,omitempty"`
+
+	// Source Name of the cloud service that provided the resource to the inventory
+	Source InventoryResourceSource `json:"source"`
+
+	// State The following is a list of states in common use. APIs should consider prior art when determining state names, and should value local consistency above global consistency in the case of conflicting precedent. It encompasses the two possible kinds of States; Resting and Active.
+	State InventoryResourceState `json:"state"`
+
+	// Tags Tags associated with the resource
+	Tags *InventoryResourceTags `json:"tags,omitempty"`
+
+	// Type Inventory resource type
+	Type InventoryResourceType `json:"type"`
+}
+
 // InventoryResourceAvailabilityZone Availability zone where the resource is deployed
 type InventoryResourceAvailabilityZone string
 
@@ -3304,6 +3671,21 @@ type InventoryResourceParent struct {
 	ParentType *InventoryResourceType `json:"parentType,omitempty"`
 }
 
+// InventoryResourceProvider Provider information for the resource
+type InventoryResourceProvider struct {
+	// Id Id of the resource from the provider system
+	Id string `json:"id"`
+
+	// Name Name of the provider
+	Name InventoryResourceProviderName `json:"name"`
+}
+
+// InventoryResourceProviderName Name of the provider
+type InventoryResourceProviderName string
+
+// InventoryResourceProviderId Id of the external provider
+type InventoryResourceProviderId = string
+
 // InventoryResourceRegion Region where the resource is deployed
 type InventoryResourceRegion string
 
@@ -3332,6 +3714,9 @@ type InventoryResourcesLight struct {
 
 // JSONRawMessage JSONRawMessage represents a json.RawMessage that works well with JSON, SQL, and Swagger.
 type JSONRawMessage = map[string]interface{}
+
+// JsonPointer A JSON Pointer as defined in RFC 6901, used to identify a specific value within a JSON document.
+type JsonPointer = string
 
 // JsonWebKey defines model for JsonWebKey.
 type JsonWebKey struct {
@@ -3461,6 +3846,15 @@ type KubernetesKubeconfig struct {
 	KubeConfig string `json:"kubeConfig"`
 }
 
+// KubernetesNodeIPAddress defines model for KubernetesNodeIPAddress.
+type KubernetesNodeIPAddress struct {
+	// Address The IP address of a node pool machine (IPv4 or IPv6).
+	Address string `json:"address"`
+
+	// Type The address type, as reported by the machine (e.g. InternalIP, ExternalIP).
+	Type string `json:"type"`
+}
+
 // KubernetesNodePool defines model for KubernetesNodePool.
 type KubernetesNodePool struct {
 	// AutoscalingMax Maximum number of nodes for autoscaling. Present only when autoscaling is enabled.
@@ -3475,6 +3869,9 @@ type KubernetesNodePool struct {
 	// Id A string representing uuid.
 	Id Uuid `json:"id"`
 
+	// IpAddresses IP addresses observed on the pool's machines, mirrored from the cluster's imported status. Omitted until the status import materializes, for legacy pools, or until the pool's addon is reconciled.
+	IpAddresses *[]KubernetesNodeIPAddress `json:"ipAddresses,omitempty"`
+
 	// Name A string that inherits rules from StrictSlug: lowercase letters, digits, hyphens, and underscores, and must start and end with a letter or digit.
 	Name StrictSlugMax63 `json:"name"`
 
@@ -3486,6 +3883,9 @@ type KubernetesNodePool struct {
 	// (internal/core/domain/node_pools.go, domain.NodeProfiles).
 	NodeProfile NodeProfiles `json:"nodeProfile"`
 
+	// Ready Whether the pool's machines report all their status conditions as True. False when the machines cannot be observed (status import not yet materialized, legacy pool, or the pool's addon not yet reconciled).
+	Ready *bool `json:"ready,omitempty"`
+
 	// Replicas Current number of replicas, sourced from the MachineDeployment status. Falls back to the creation parameter when the resource status is not yet available.
 	Replicas int `json:"replicas"`
 
@@ -3493,6 +3893,12 @@ type KubernetesNodePool struct {
 	ReplicasAvailable int                    `json:"replicasAvailable"`
 	RootDisk          KubernetesNodePoolDisk `json:"rootDisk"`
 	Status            KubernetesStatus       `json:"status"`
+
+	// VmId Observed virtual machine id of the pool's machines (e.g. i-422964f6). Omitted until the status import materializes, for legacy pools, or until the pool's addon is reconciled.
+	VmId *string `json:"vmId,omitempty"`
+
+	// VmState Observed virtual machine state of the pool's machines (e.g. running). Omitted until the status import materializes, for legacy pools, or until the pool's addon is reconciled.
+	VmState *string `json:"vmState,omitempty"`
 }
 
 // KubernetesNodePoolCreate defines model for KubernetesNodePoolCreate.
@@ -3783,7 +4189,7 @@ type Listener struct {
 	// PolicyNames The names of the policies. If there are no policies enabled, the list is empty.
 	PolicyNames *[]string `json:"policyNames,omitempty"`
 
-	// ServerCertificateId The NumSpot Resource Name of the server certificate.
+	// ServerCertificateId The Numspot Resource Name of the server certificate.
 	ServerCertificateId *string `json:"serverCertificateId,omitempty"`
 }
 
@@ -4500,6 +4906,9 @@ type Organisation struct {
 	// CreatedOn Organisation creation date
 	CreatedOn time.Time `json:"createdOn"`
 
+	// DeletedAt Organisation deletion date (set when the organisation is soft-deleted, null otherwise)
+	DeletedAt *time.Time `json:"deletedAt,omitempty"`
+
 	// Description Organisation description
 	Description string `json:"description"`
 
@@ -4795,6 +5204,9 @@ type PostgreSQLBackup struct {
 	// Name The name of backup.
 	Name *PostgreSQLBackupName `json:"name,omitempty"`
 
+	// SizeBytes Measured size of the backup in bytes. Null if unknown (backup in progress or size not measured).
+	SizeBytes *int64 `json:"sizeBytes,omitempty"`
+
 	// StartedAt When the backup started.
 	StartedAt *time.Time `json:"startedAt,omitempty"`
 
@@ -4886,7 +5298,7 @@ type PostgreSQLBackupId = Uuid
 // PostgreSQLBackupName A string that inherits rules from StrictSlug: lowercase letters, digits, hyphens, and underscores, and must start and end with a letter or digit.
 type PostgreSQLBackupName = StrictSlugMax63
 
-// PostgreSQLBackupRestoreConfiguration Restore from a specific backup.
+// PostgreSQLBackupRestoreConfiguration Restore from a specific backup. The source cluster and backup must live in the same space as the destination, and the destination must run the same PostgreSQL major version as the source. The backup must be in SUCCEEDED state. The source may be a legacy (MSCv1) or MSCv2 cluster; the destination is always created as an MSCv2 cluster when MSCv2 creation is enabled. Recovery stops at the selected backup's completion (the earliest consistent recovery point), without replaying subsequent writes from archived WAL.
 type PostgreSQLBackupRestoreConfiguration struct {
 	// BackupId A backup unique identifier.
 	BackupId PostgreSQLBackupId `json:"backupId"`
@@ -5071,6 +5483,11 @@ type PostgreSQLClusterCreationRequest struct {
 	// RestoreConfiguration Configuration for restoring a cluster from a backup or another cluster.
 	//
 	// When restoring, databaseName, user, and extensions are overridden with values from the source cluster.
+	//
+	// The source cluster and its backup must live in the same space as the destination and run the same
+	// PostgreSQL major version. A missing source cluster or backup returns 404; an incomplete backup, a
+	// source without WAL archiving or succeeded backups, or an incompatible PostgreSQL major version or
+	// extension set returns 400 Bad Request. The source cluster is never modified or deleted by a restore.
 	RestoreConfiguration *PostgreSQLRestoreConfiguration `json:"restoreConfiguration,omitempty"`
 
 	// User The name of the user on the cluster.
@@ -5107,7 +5524,7 @@ type PostgreSQLClusterModificationRequest struct {
 // PostgreSQLClusterName A string that inherits rules from StrictSlug: lowercase letters, digits, hyphens, and underscores, and must start and end with a letter or digit.
 type PostgreSQLClusterName = StrictSlugMax63
 
-// PostgreSQLClusterRestoreConfiguration Restore from a cluster's WAL archive with optional point-in-time recovery.
+// PostgreSQLClusterRestoreConfiguration Restore from a cluster's WAL archive with optional point-in-time recovery. The source cluster must live in the same space as the destination, run the same PostgreSQL major version, have WAL archiving enabled and hold at least one succeeded backup. The source may be a legacy (MSCv1) or MSCv2 cluster; the destination is always created as an MSCv2 cluster when MSCv2 creation is enabled.
 type PostgreSQLClusterRestoreConfiguration struct {
 	// ClusterId A cluster unique identifier.
 	ClusterId PostgreSQLClusterId `json:"clusterId"`
@@ -5332,6 +5749,11 @@ type PostgreSQLResourceNotFoundErrorType string
 // PostgreSQLRestoreConfiguration Configuration for restoring a cluster from a backup or another cluster.
 //
 // When restoring, databaseName, user, and extensions are overridden with values from the source cluster.
+//
+// The source cluster and its backup must live in the same space as the destination and run the same
+// PostgreSQL major version. A missing source cluster or backup returns 404; an incomplete backup, a
+// source without WAL archiving or succeeded backups, or an incompatible PostgreSQL major version or
+// extension set returns 400 Bad Request. The source cluster is never modified or deleted by a restore.
 type PostgreSQLRestoreConfiguration struct {
 	union json.RawMessage
 }
@@ -5978,6 +6400,9 @@ type RegistriesList struct {
 
 // Registry Information about the Registry.
 type Registry struct {
+	// CreatedOn Registry creation date and time (RFC 3339).
+	CreatedOn time.Time `json:"createdOn"`
+
 	// Host URL type
 	Host Url `json:"host"`
 
@@ -6157,7 +6582,7 @@ type Route struct {
 	// DestinationIpRange The IP range used for the destination match, in CIDR notation (for example, `10.0.0.0/24`).
 	DestinationIpRange *string `json:"destinationIpRange,omitempty"`
 
-	// DestinationServiceId The ID of the NumSpot service.
+	// DestinationServiceId The ID of the Numspot service.
 	DestinationServiceId *string `json:"destinationServiceId,omitempty"`
 
 	// GatewayId The ID of the Internet gateway or virtual gateway attached to the Vpc.
@@ -6240,8 +6665,10 @@ type SecretInstance struct {
 	Id Uuid `json:"id"`
 
 	// Name A string that inherits rules from StrictSlug: lowercase letters, digits, hyphens, and underscores, and must start and end with a letter or digit.
-	Name   StrictSlugMax63 `json:"name"`
-	Status SecretStatus    `json:"status"`
+	Name StrictSlugMax63 `json:"name"`
+
+	// Status Status of a Secret instance.
+	Status SecretStatus `json:"status"`
 
 	// Version Instance Secret version (MAJOR.MINOR).
 	Version string `json:"version"`
@@ -6259,18 +6686,18 @@ type SecretInstanceCreate struct {
 	Visibility Visibility `json:"visibility"`
 }
 
-// SecretInstancePassword Administrator token of the Secret instance.
-type SecretInstancePassword struct {
+// SecretInstanceToken Administrator token of the Secret instance.
+type SecretInstanceToken struct {
 	// Token The admin token of the Secret instance.
 	Token string `json:"token"`
 }
 
-// SecretInstancesList List Secret instances.
+// SecretInstancesList Collection of Secret instances.
 type SecretInstancesList struct {
 	Items []SecretInstance `json:"items"`
 }
 
-// SecretStatus defines model for SecretStatus.
+// SecretStatus Status of a Secret instance.
 type SecretStatus struct {
 	Message string            `json:"message"`
 	State   SecretStatusState `json:"state"`
@@ -6326,7 +6753,7 @@ type SecurityGroupRule struct {
 	// SecurityGroupsMembers Information about one or more source or destination security groups.
 	SecurityGroupsMembers *[]SecurityGroupsMember `json:"securityGroupsMembers,omitempty"`
 
-	// ServiceIds One or more service IDs to allow traffic from a Vpc to access the corresponding NumSpot services.
+	// ServiceIds One or more service IDs to allow traffic from a Vpc to access the corresponding Numspot services.
 	ServiceIds *[]string `json:"serviceIds,omitempty"`
 
 	// ToPortRange The end of the port range for the TCP and UDP protocols, or an ICMP code number.
@@ -6602,13 +7029,22 @@ type SnapshotExportTask struct {
 // SnapshotExportTaskState The state of the snapshot export task (pending | active | completed | cancelled | failed).
 type SnapshotExportTaskState string
 
+// SovereigntyPerimeter NumSpot sovereignty perimeters. A product's perimeter is induced by its region; every product carries one.
+type SovereigntyPerimeter string
+
 // Space defines model for Space.
 type Space struct {
 	// CreatedOn Space creation date
 	CreatedOn time.Time `json:"createdOn"`
 
+	// DeletedAt Space deletion date (set when the space is soft-deleted, null otherwise)
+	DeletedAt *time.Time `json:"deletedAt,omitempty"`
+
 	// Description Space description
 	Description string `json:"description"`
+
+	// Generation Space contract generation (v1 legacy console, v2 headless Rome)
+	Generation *SpaceGeneration `json:"generation,omitempty"`
 
 	// Id Internal ID
 	Id openapi_types.UUID `json:"id"`
@@ -6619,14 +7055,17 @@ type Space struct {
 	// OrganisationId Organisation_id
 	OrganisationId openapi_types.UUID `json:"organisationId"`
 
-	// Status status of the space, the space can only be used when the status is ready.
+	// Status status of the space, the space can only be used when the status is ready. ARCHIVED means the space was soft-deleted and awaits definitive purge.
 	Status SpaceStatus `json:"status"`
 
 	// UpdatedOn Space last update
 	UpdatedOn time.Time `json:"updatedOn"`
 }
 
-// SpaceStatus status of the space, the space can only be used when the status is ready.
+// SpaceGeneration Space contract generation (v1 legacy console, v2 headless Rome)
+type SpaceGeneration string
+
+// SpaceStatus status of the space, the space can only be used when the status is ready. ARCHIVED means the space was soft-deleted and awaits definitive purge.
 type SpaceStatus string
 
 // SpacePaginatedList defines model for SpacePaginatedList.
@@ -6638,6 +7077,26 @@ type SpacePaginatedList struct {
 
 	// TotalSize Total number of items across all pages, if known.
 	TotalSize *int `json:"totalSize,omitempty"`
+}
+
+// SpaceRegion Activation state of one region assigned to a space
+type SpaceRegion struct {
+	// Region Cloud region name assigned to the space, e.g. "eu-west-2"
+	Region string `json:"region"`
+
+	// State Activation state of the region in the space; ACTIVATING while the activation is being processed, READY once the region is active, FAILED when the activation terminated in failure (a re-assignment or an activation request retries it).
+	State string `json:"state"`
+}
+
+// SpaceRegionActivation Activation state of a region within a space
+type SpaceRegionActivation struct {
+	// State Activation state of the region in the space; ACTIVATING while the activation is being processed, READY once the region is active.
+	State string `json:"state"`
+}
+
+// SpaceRegionList The regions assigned to a space with their activation state
+type SpaceRegionList struct {
+	Items []SpaceRegion `json:"items"`
 }
 
 // SpaceSimple defines model for SpaceSimple.
@@ -7143,7 +7602,7 @@ type UpdateLoadBalancer struct {
 	// PolicyNames The name of the policy you want to enable for the listener.
 	PolicyNames *[]string `json:"policyNames,omitempty"`
 
-	// PublicIp (internet-facing only) The public IP you want to associate with the load balancer. The former public IP of the load balancer is then disassociated. If you specify an empty string and the former public IP belonged to you, it is disassociated and replaced by a public IP owned by NumSpot.
+	// PublicIp (internet-facing only) The public IP you want to associate with the load balancer. The former public IP of the load balancer is then disassociated. If you specify an empty string and the former public IP belonged to you, it is disassociated and replaced by a public IP owned by Numspot.
 	PublicIp *string `json:"publicIp,omitempty"`
 
 	// SecuredCookies If true, secure cookies are enabled for the load balancer.
@@ -7476,17 +7935,14 @@ type UpdateVmType string
 
 // UpdateVolume defines model for UpdateVolume.
 type UpdateVolume struct {
-	// Iops **Cold volume**: the new number of I/O operations per second (IOPS). This parameter can be specified only if you update an `io1` volume or if you change the type of the volume for an `io1`. This modification is instantaneous. <br />
-	// **Hot volume**: the new number of I/O operations per second (IOPS). This parameter can be specified only if you update an `io1` volume. This modification is not instantaneous. <br /><br />
-	//  The maximum number of IOPS allowed for `io1` volumes is `13000` with a maximum performance ratio of 300 IOPS per GB.
+	// Iops The new number of I/O operations per second (IOPS). This parameter can be specified only if you update an `io1` volume or if you change the type of the volume for an `io1`. This modification is supported on hot volumes (attached to running VMs) as well as on cold volumes; on a hot volume, it is not instantaneous: the response returns the previous value and a `taskId`. <br />
+	// The maximum number of IOPS allowed for `io1` volumes is `13000` with a maximum performance ratio of 300 IOPS per GB.
 	Iops *int `json:"iops,omitempty"`
 
-	// Size **Cold volume**: the new size of the volume, in GB. This value must be equal to or greater than the current size of the volume. This modification is not instantaneous. <br />
-	// **Hot volume**: you cannot change the size of a hot volume.
+	// Size The new size of the volume, in GB. This value must be equal to or greater than the current size of the volume. This modification is supported on hot volumes (attached to running VMs) as well as on cold volumes; it is not instantaneous: the response returns the previous value and a `taskId`.
 	Size *int `json:"size,omitempty"`
 
-	// VolumeType **Cold volume**: the new type of the volume (`standard` \ | `io1` \| `gp2`). This modification is instantaneous. If you update to an `io1` volume, you must also specify the `Iops` parameter.<br />
-	//  **Hot volume**: you cannot change the type of a hot volume.
+	// VolumeType The new type of the volume (`standard` | `io1` | `gp2`). This modification is supported on hot volumes (attached to running VMs) as well as on cold volumes; on a hot volume, it is asynchronous: the response returns the previous value and a `taskId`. If you update to an `io1` volume, you must also specify the `Iops` parameter.
 	VolumeType *string `json:"volumeType,omitempty"`
 }
 
@@ -7733,13 +8189,31 @@ type VgwTelemetry struct {
 	StateDescription string `json:"stateDescription"`
 }
 
-// Violation The violation definition.
+// Violation The violation definition. The location member says which part of the request failed. Exactly one address member is set: source.pointer for body, source.parameter for query, field for header, cookie and path.
 type Violation struct {
 	// Description A description of why the field is violated.
 	Description string `json:"description"`
 
-	// Field The field impacted by the violation.
-	Field string `json:"field"`
+	// Field The name of the violated header, cookie or path parameter. Required when location is header, cookie or path. Absent for body and query violations, which use source instead.
+	Field *string `json:"field,omitempty"`
+
+	// Location The part of the request the violation points at. The values follow the OpenAPI parameter locations, plus body for the request body.
+	Location ViolationLocation `json:"location"`
+
+	// Source The address of one violated input. The pointer member is a JSON Pointer (RFC 6901) into the request body; the empty string addresses the whole body. The parameter member is the name of the offending URI query parameter.
+	Source *ViolationSource `json:"source,omitempty"`
+}
+
+// ViolationLocation The part of the request the violation points at. The values follow the OpenAPI parameter locations, plus body for the request body.
+type ViolationLocation string
+
+// ViolationSource The address of one violated input. The pointer member is a JSON Pointer (RFC 6901) into the request body; the empty string addresses the whole body. The parameter member is the name of the offending URI query parameter.
+type ViolationSource struct {
+	// Parameter The name of the offending URI query parameter.
+	Parameter *string `json:"parameter,omitempty"`
+
+	// Pointer A JSON Pointer as defined in RFC 6901, used to identify a specific value within a JSON document.
+	Pointer *JsonPointer `json:"pointer,omitempty"`
 }
 
 // VirtualGateway Information about the client gateway.
@@ -8019,9 +8493,6 @@ type InventoryPaginatedRequest struct {
 	Size *int32 `json:"size,omitempty"`
 }
 
-// KindParam defines model for KindParam.
-type KindParam = string
-
 // KubernetesPage defines model for KubernetesPage.
 type KubernetesPage = Page
 
@@ -8124,6 +8595,9 @@ type ListUser struct {
 	Size *int32 `json:"size,omitempty"`
 }
 
+// ListUserEmail defines model for ListUserEmail.
+type ListUserEmail = openapi_types.Email
+
 // NodePoolId defines model for NodePoolId.
 type NodePoolId = openapi_types.UUID
 
@@ -8196,6 +8670,9 @@ type ServiceAccountId = openapi_types.UUID
 // ServiceAccountName defines model for ServiceAccountName.
 type ServiceAccountName = string
 
+// SovereigntyPerimeterParam NumSpot sovereignty perimeters. A product's perimeter is induced by its region; every product carries one.
+type SovereigntyPerimeterParam = SovereigntyPerimeter
+
 // SpaceId defines model for SpaceId.
 type SpaceId = openapi_types.UUID
 
@@ -8213,6 +8690,15 @@ type UserEmail = openapi_types.Email
 
 // UserId defines model for UserId.
 type UserId = openapi_types.UUID
+
+// ActivateSpaceRegion200Response Activation state of a region within a space
+type ActivateSpaceRegion200Response = SpaceRegionActivation
+
+// ActivateSpaceRegion202Response Activation state of a region within a space
+type ActivateSpaceRegion202Response = SpaceRegionActivation
+
+// ActivateSpaceRegion409Response For HTTP 409 Conflict errors, listing resources that cause the conflict. Implements https://datatracker.ietf.org/doc/html/rfc9457
+type ActivateSpaceRegion409Response = ConflictError
 
 // CatalogueBadRequestError400Response For HTTP 400 bad request errors, we implement the https://datatracker.ietf.org/doc/html/rfc9457
 type CatalogueBadRequestError400Response = CatalogueBadRequestError
@@ -8331,6 +8817,9 @@ type CreateSnapshotExportTask202Response = SnapshotExportTask
 // CreateSpace200Response Represents a space within an organisation
 type CreateSpace200Response = Space
 
+// CreateSpaceRegion400Response Bad request error for the client-facing region activation — the requested region is refused or the body is empty
+type CreateSpaceRegion400Response = CreateSpaceRegionBadRequest
+
 // CreateSubnet201Response Information about the Subnet.
 type CreateSubnet201Response = Subnet
 
@@ -8354,6 +8843,12 @@ type CreateVpc201Response = Vpc
 
 // DeleteKubernetesCluster202Response defines model for DeleteKubernetesCluster202Response.
 type DeleteKubernetesCluster202Response = KubernetesCluster
+
+// DeleteSecretInstance202Response Represents a Secret instance with its configuration and metadata.
+type DeleteSecretInstance202Response = SecretInstance
+
+// DeleteSpace409Response Delete conflict for the public delete operation — only v2 (Rome) spaces can be deleted from the public API
+type DeleteSpace409Response = DeleteSpaceConflict
 
 // Error400 For HTTP 400 bad request errors, we implement the https://datatracker.ietf.org/doc/html/rfc9457
 type Error400 = BadRequestError
@@ -8427,8 +8922,8 @@ type GetRolePermissions200Response = PermissionsPaginatedList
 // GetSecretInstance200Response Represents a Secret instance with its configuration and metadata.
 type GetSecretInstance200Response = SecretInstance
 
-// GetSecretInstancePassword200Response Administrator token of the Secret instance.
-type GetSecretInstancePassword200Response = SecretInstancePassword
+// GetSecretInstanceToken200Response Administrator token of the Secret instance.
+type GetSecretInstanceToken200Response = SecretInstanceToken
 
 // GetServiceAccount200Response defines model for GetServiceAccount200Response.
 type GetServiceAccount200Response = ServiceAccountEdited
@@ -8456,6 +8951,18 @@ type InventoryListResourcesBySpaceId400Response = InventoryBadRequestError
 
 // InventoryListResourcesBySpaceId500Response For HTTP 500 Internal Server errors. Implements https://datatracker.ietf.org/doc/html/rfc9457
 type InventoryListResourcesBySpaceId500Response = InternalServerError
+
+// InventoryReadResource200Response defines model for InventoryReadResource200Response.
+type InventoryReadResource200Response = InventoryResource
+
+// InventoryReadResource400Response defines model for InventoryReadResource400Response.
+type InventoryReadResource400Response = InventoryBadRequestError
+
+// InventoryReadResource404Response defines model for InventoryReadResource404Response.
+type InventoryReadResource404Response = InventoryNotFoundError
+
+// InventoryReadResource500Response For HTTP 500 Internal Server errors. Implements https://datatracker.ietf.org/doc/html/rfc9457
+type InventoryReadResource500Response = InternalServerError
 
 // JsonWebKeys200Response JSON Web Key Set
 type JsonWebKeys200Response = JsonWebKeySet
@@ -8499,6 +9006,14 @@ type ListDirectLinks200Response = DirectLinks
 // ListHybridBridges200Response List of hybrid bridges.
 type ListHybridBridges200Response = HybridBridges
 
+// ListIAMPolicy200Response defines model for ListIAMPolicy200Response.
+type ListIAMPolicy200Response struct {
+	Items []IdentityIAMPolicy `json:"items"`
+
+	// NextPageToken A page token to provide in a subsequent call to retrieve the next page. Absent when the listing is exhausted.
+	NextPageToken *string `json:"nextPageToken,omitempty"`
+}
+
 // ListIdentityAccessByResource200Response defines model for ListIdentityAccessByResource200Response.
 type ListIdentityAccessByResource200Response = AccessRightsPaginatedList
 
@@ -8513,6 +9028,9 @@ type ListKubernetesNodeProfiles200Response = KubernetesNodeProfiles
 
 // ListKubernetesVersions200Response defines model for ListKubernetesVersions200Response.
 type ListKubernetesVersions200Response = KubernetesVersions
+
+// ListOrganisationRegions200Response The regions of the assignable region referential
+type ListOrganisationRegions200Response = AssignableRegionList
 
 // ListPermissions200Response defines model for ListPermissions200Response.
 type ListPermissions200Response = PermissionsPaginatedList
@@ -8541,11 +9059,14 @@ type ListResourceAccessByIdentity200Response = AccessRightsPaginatedList
 // ListRoles200Response defines model for ListRoles200Response.
 type ListRoles200Response = RolesPaginatedList
 
-// ListSecretInstances200Response List Secret instances.
+// ListSecretInstances200Response Collection of Secret instances.
 type ListSecretInstances200Response = SecretInstancesList
 
 // ListServiceAccount200Response defines model for ListServiceAccount200Response.
 type ListServiceAccount200Response = ServiceAccountPaginatedList
+
+// ListSpaceRegions200Response The regions assigned to a space with their activation state
+type ListSpaceRegions200Response = SpaceRegionList
 
 // ListSpaces200Response Paginated list of spaces
 type ListSpaces200Response = SpacePaginatedList
@@ -8606,6 +9127,9 @@ type PostgreSQLModifyCluster200Response = PostgreSQLCluster
 
 // PostgreSQLResourceNotFoundProblem404Response The requested resource was not found.
 type PostgreSQLResourceNotFoundProblem404Response = PostgreSQLResourceNotFoundError
+
+// PostgreSQLRestoreSourceNotFoundProblem404Response The requested resource was not found.
+type PostgreSQLRestoreSourceNotFoundProblem404Response = PostgreSQLResourceNotFoundError
 
 // PostgreSQLUnauthorizedProblem401Response The user is not authorized to perform this action.
 type PostgreSQLUnauthorizedProblem401Response = PostgreSQLUnauthorizedError
@@ -8940,6 +9464,9 @@ type CreateSnapshotExportTaskRequest = CreateSnapshotExportTask
 // CreateSnapshotRequest defines model for CreateSnapshotRequest.
 type CreateSnapshotRequest = CreateSnapshot
 
+// CreateSpaceRegionRequest Request body for activating a region within a space — the native cloud region name; the service resolves the (provider, region) couple from the assignable region referential
+type CreateSpaceRegionRequest = CreateSpaceRegion
+
 // CreateSpaceRequest Request body for creating a new space
 type CreateSpaceRequest = CreateSpace
 
@@ -9070,8 +9597,11 @@ type SetACLRequest = ACLList
 
 // SetIAMPolicyRequest Defines the structure for modification instructions for roles and permissions
 type SetIAMPolicyRequest struct {
-	Add    *IAMPolicy `json:"add,omitempty"`
-	Delete *IAMPolicy `json:"delete,omitempty"`
+	// Add Policy elements writable through PATCH operations (roles and permissions only)
+	Add *IAMPolicyWrite `json:"add,omitempty"`
+
+	// Delete Policy elements writable through PATCH operations (roles and permissions only)
+	Delete *IAMPolicyWrite `json:"delete,omitempty"`
 }
 
 // StopVmRequest defines model for StopVmRequest.
@@ -9151,14 +9681,14 @@ type CatalogueListPublicProductsParams struct {
 	// Domain Filter products by cloud service domain (e.g., kubernetes, postgresql, openshift, ai)
 	Domain *CloudServiceNameParam `form:"domain,omitempty" json:"domain,omitempty"`
 
-	// Kind Deprecated, use resourceType instead. Filter products by their specific kind (e.g., virtual-machine, database)
-	Kind *KindParam `form:"kind,omitempty" json:"kind,omitempty"`
-
 	// ResourceType Filter products by their resource type (e.g., virtual-machine, database)
 	ResourceType *ResourceTypeParam `form:"resourceType,omitempty" json:"resourceType,omitempty"`
 
 	// RegionCode Filter products by region code
 	RegionCode *RegionCodeParam `form:"regionCode,omitempty" json:"regionCode,omitempty"`
+
+	// SovereigntyPerimeter Filter products by sovereignty perimeter
+	SovereigntyPerimeter *SovereigntyPerimeterParam `form:"sovereigntyPerimeter,omitempty" json:"sovereigntyPerimeter,omitempty"`
 
 	// Page List articles in paginated request
 	Page *CatalogueListPage `json:"page,omitempty"`
@@ -9168,9 +9698,6 @@ type CatalogueListPublicProductsParams struct {
 type CatalogueExportCSVParams struct {
 	// Domain Filter products by cloud service domain (e.g., kubernetes, postgresql, openshift, ai)
 	Domain *CloudServiceNameParam `form:"domain,omitempty" json:"domain,omitempty"`
-
-	// Kind Deprecated, use resourceType instead. Filter products by their specific kind (e.g., virtual-machine, database)
-	Kind *KindParam `form:"kind,omitempty" json:"kind,omitempty"`
 
 	// ResourceType Filter products by their resource type (e.g., virtual-machine, database)
 	ResourceType *ResourceTypeParam `form:"resourceType,omitempty" json:"resourceType,omitempty"`
@@ -9187,10 +9714,7 @@ type CatalogueGetProductByTupleParams struct {
 	// Domain Cloud service domain
 	Domain CatalogueCloudServiceName `form:"domain" json:"domain"`
 
-	// Kind Deprecated, use resourceType instead. Filter products by their specific kind (e.g., virtual-machine, database)
-	Kind *KindParam `form:"kind,omitempty" json:"kind,omitempty"`
-
-	// ResourceType Type of resource (e.g., virtual-machine, database, storage). Mutually exclusive with kind; provide exactly one.
+	// ResourceType Type of resource (e.g., virtual-machine, database, storage).
 	ResourceType RequiredResourceTypeParam `form:"resourceType" json:"resourceType"`
 
 	// Profile Product profile
@@ -9204,9 +9728,6 @@ type CatalogueListPublicProfilesParams struct {
 
 	// Domain Filter products by cloud service domain (e.g., kubernetes, postgresql, openshift, ai)
 	Domain *CloudServiceNameParam `form:"domain,omitempty" json:"domain,omitempty"`
-
-	// Kind Deprecated, use resourceType instead. Filter products by their specific kind (e.g., virtual-machine, database)
-	Kind *KindParam `form:"kind,omitempty" json:"kind,omitempty"`
 
 	// ResourceType Filter products by their resource type (e.g., virtual-machine, database)
 	ResourceType *ResourceTypeParam `form:"resourceType,omitempty" json:"resourceType,omitempty"`
@@ -9954,7 +10475,7 @@ type ReadVmsParams struct {
 	// VmStateNames The state names of the VMs (`pending` \| `running` \| `stopping` \| `stopped` \| `shutting-down` \| `terminated` \| `quarantine`).
 	VmStateNames *[]string `form:"vmStateNames,omitempty" json:"vmStateNames,omitempty"`
 
-	// Types The NumSpot VM types.
+	// Types The Numspot VM types.
 	Types *[]ReadVmsParamsTypes `form:"types,omitempty" json:"types,omitempty"`
 
 	// VpcIds The IDs of the Vpcs in which the VMs are running.
@@ -10360,10 +10881,19 @@ type ListRequesterOrganisationsParams struct {
 	Page *ListRequesterOrganisations `json:"page,omitempty"`
 }
 
+// ListIAMPolicyOrganisationParams defines parameters for ListIAMPolicyOrganisation.
+type ListIAMPolicyOrganisationParams struct {
+	// Page Paginated request
+	Page *ListPolicyPage `json:"page,omitempty"`
+}
+
 // SetIAMPolicyOrganisationJSONBody defines parameters for SetIAMPolicyOrganisation.
 type SetIAMPolicyOrganisationJSONBody struct {
-	Add    *IAMPolicy `json:"add,omitempty"`
-	Delete *IAMPolicy `json:"delete,omitempty"`
+	// Add Policy elements writable through PATCH operations (roles and permissions only)
+	Add *IAMPolicyWrite `json:"add,omitempty"`
+
+	// Delete Policy elements writable through PATCH operations (roles and permissions only)
+	Delete *IAMPolicyWrite `json:"delete,omitempty"`
 }
 
 // MatchServiceAccountOrganisationParams defines parameters for MatchServiceAccountOrganisation.
@@ -10446,14 +10976,26 @@ type ListRequesterSpacesParams struct {
 
 // SetIAMPolicyOrgSpaceServiceAccountsJSONBody defines parameters for SetIAMPolicyOrgSpaceServiceAccounts.
 type SetIAMPolicyOrgSpaceServiceAccountsJSONBody struct {
-	Add    *IAMPolicy `json:"add,omitempty"`
-	Delete *IAMPolicy `json:"delete,omitempty"`
+	// Add Policy elements writable through PATCH operations (roles and permissions only)
+	Add *IAMPolicyWrite `json:"add,omitempty"`
+
+	// Delete Policy elements writable through PATCH operations (roles and permissions only)
+	Delete *IAMPolicyWrite `json:"delete,omitempty"`
 }
 
 // SetIAMPolicyOrgSpaceUsersJSONBody defines parameters for SetIAMPolicyOrgSpaceUsers.
 type SetIAMPolicyOrgSpaceUsersJSONBody struct {
-	Add    *IAMPolicy `json:"add,omitempty"`
-	Delete *IAMPolicy `json:"delete,omitempty"`
+	// Add Policy elements writable through PATCH operations (roles and permissions only)
+	Add *IAMPolicyWrite `json:"add,omitempty"`
+
+	// Delete Policy elements writable through PATCH operations (roles and permissions only)
+	Delete *IAMPolicyWrite `json:"delete,omitempty"`
+}
+
+// ListIAMPolicyOrganisationSpaceParams defines parameters for ListIAMPolicyOrganisationSpace.
+type ListIAMPolicyOrganisationSpaceParams struct {
+	// Page Paginated request
+	Page *ListPolicyPage `json:"page,omitempty"`
 }
 
 // ListUserOrganisationParams defines parameters for ListUserOrganisation.
@@ -10483,10 +11025,19 @@ type RevokeParams struct {
 	Authorization *Authorization `json:"Authorization,omitempty"`
 }
 
+// ListIAMPolicySpaceParams defines parameters for ListIAMPolicySpace.
+type ListIAMPolicySpaceParams struct {
+	// Page Paginated request
+	Page *ListPolicyPage `json:"page,omitempty"`
+}
+
 // SetIAMPolicySpaceJSONBody defines parameters for SetIAMPolicySpace.
 type SetIAMPolicySpaceJSONBody struct {
-	Add    *IAMPolicy `json:"add,omitempty"`
-	Delete *IAMPolicy `json:"delete,omitempty"`
+	// Add Policy elements writable through PATCH operations (roles and permissions only)
+	Add *IAMPolicyWrite `json:"add,omitempty"`
+
+	// Delete Policy elements writable through PATCH operations (roles and permissions only)
+	Delete *IAMPolicyWrite `json:"delete,omitempty"`
 }
 
 // MatchServiceAccountSpaceParams defines parameters for MatchServiceAccountSpace.
@@ -10563,6 +11114,9 @@ type GetACLServiceAccountSpaceParams struct {
 
 // ListUserSpaceParams defines parameters for ListUserSpace.
 type ListUserSpaceParams struct {
+	// Email Filter the users by exact email address (at most one match)
+	Email *ListUserEmail `form:"email,omitempty" json:"email,omitempty"`
+
 	// Page Paginated request
 	Page *ListUser `json:"page,omitempty"`
 }
@@ -10598,6 +11152,15 @@ type GetUserInfoParams struct {
 type InventoryListResourcesBySpaceIdParams struct {
 	// Page Paginated request
 	Page *InventoryPaginatedRequest `json:"page,omitempty"`
+
+	// Type Filter resources by one or more resource types
+	Type *[]InventoryResourceType `form:"type,omitempty" json:"type,omitempty"`
+
+	// Domain Filter resources by domain (cloud service source)
+	Domain *InventoryResourceSource `form:"domain,omitempty" json:"domain,omitempty"`
+
+	// Profile Filter resources by catalog profile (details.size[].profile)
+	Profile *string `form:"profile,omitempty" json:"profile,omitempty"`
 }
 
 // ListKubernetesClustersParams defines parameters for ListKubernetesClusters.
@@ -10948,6 +11511,9 @@ type CreateSpaceJSONRequestBody = CreateSpace
 // UpdateSpaceJSONRequestBody defines body for UpdateSpace for application/json ContentType.
 type UpdateSpaceJSONRequestBody = MutableSpace
 
+// CreateSpaceRegionJSONRequestBody defines body for CreateSpaceRegion for application/json ContentType.
+type CreateSpaceRegionJSONRequestBody = CreateSpaceRegion
+
 // PostgreSQLCreateClusterJSONRequestBody defines body for PostgreSQLCreateCluster for application/json ContentType.
 type PostgreSQLCreateClusterJSONRequestBody = PostgreSQLClusterCreationRequest
 
@@ -11060,6 +11626,32 @@ func (t *CatalogueProduct_Resource) FromCatalogueK8sControlPlaneResource(v Catal
 
 // MergeCatalogueK8sControlPlaneResource performs a merge with any union data inside the CatalogueProduct_Resource, using the provided CatalogueK8sControlPlaneResource
 func (t *CatalogueProduct_Resource) MergeCatalogueK8sControlPlaneResource(v CatalogueK8sControlPlaneResource) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCatalogueK8sNodeResource returns the union data inside the CatalogueProduct_Resource as a CatalogueK8sNodeResource
+func (t CatalogueProduct_Resource) AsCatalogueK8sNodeResource() (CatalogueK8sNodeResource, error) {
+	var body CatalogueK8sNodeResource
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCatalogueK8sNodeResource overwrites any union data inside the CatalogueProduct_Resource as the provided CatalogueK8sNodeResource
+func (t *CatalogueProduct_Resource) FromCatalogueK8sNodeResource(v CatalogueK8sNodeResource) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCatalogueK8sNodeResource performs a merge with any union data inside the CatalogueProduct_Resource, using the provided CatalogueK8sNodeResource
+func (t *CatalogueProduct_Resource) MergeCatalogueK8sNodeResource(v CatalogueK8sNodeResource) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -12819,6 +13411,9 @@ type ClientInterface interface {
 
 	PatchRequesterOrganisation(ctx context.Context, organisationId OrganisationId, body PatchRequesterOrganisationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListIAMPolicyOrganisation request
+	ListIAMPolicyOrganisation(ctx context.Context, organisationId OrganisationId, subjectType SubjectTypeParam, params *ListIAMPolicyOrganisationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetIAMPolicyOrganisation request
 	GetIAMPolicyOrganisation(ctx context.Context, organisationId OrganisationId, subjectType SubjectTypeParam, subjectId SubjectId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -12918,6 +13513,12 @@ type ClientInterface interface {
 
 	SetIAMPolicyOrgSpaceUsers(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, subjectId SubjectId, body SetIAMPolicyOrgSpaceUsersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListIAMPolicyOrganisationSpace request
+	ListIAMPolicyOrganisationSpace(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, subjectType SubjectTypeParam, params *ListIAMPolicyOrganisationSpaceParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetIAMPolicyOrganisationSpace request
+	GetIAMPolicyOrganisationSpace(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, subjectType SubjectTypeParam, subjectId SubjectId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// AssignSubjectToOrgSpace request
 	AssignSubjectToOrgSpace(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, subjectType SubjectTypeParam, subjectId SubjectId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -12963,6 +13564,9 @@ type ClientInterface interface {
 	RevokeWithBody(ctx context.Context, params *RevokeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	RevokeWithFormdataBody(ctx context.Context, params *RevokeParams, body RevokeFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListIAMPolicySpace request
+	ListIAMPolicySpace(ctx context.Context, spaceId SpaceId, subjectType SubjectTypeParam, params *ListIAMPolicySpaceParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetIAMPolicySpace request
 	GetIAMPolicySpace(ctx context.Context, spaceId SpaceId, subjectType SubjectTypeParam, subjectId SubjectId, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -13096,6 +13700,9 @@ type ClientInterface interface {
 	// InventoryListResourcesBySpaceId request
 	InventoryListResourcesBySpaceId(ctx context.Context, spaceId SpaceId, params *InventoryListResourcesBySpaceIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// InventoryReadResource request
+	InventoryReadResource(ctx context.Context, spaceId SpaceId, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListKubernetesNodeProfiles request
 	ListKubernetesNodeProfiles(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -13133,6 +13740,9 @@ type ClientInterface interface {
 	// ListKubernetesVersions request
 	ListKubernetesVersions(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListOrganisationRegions request
+	ListOrganisationRegions(ctx context.Context, organisationId OrganisationId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListSpaces request
 	ListSpaces(ctx context.Context, organisationId OrganisationId, params *ListSpacesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -13141,6 +13751,9 @@ type ClientInterface interface {
 
 	CreateSpace(ctx context.Context, organisationId OrganisationId, body CreateSpaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// DeleteSpace request
+	DeleteSpace(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetSpaceById request
 	GetSpaceById(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -13148,6 +13761,14 @@ type ClientInterface interface {
 	UpdateSpaceWithBody(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	UpdateSpace(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, body UpdateSpaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListSpaceRegions request
+	ListSpaceRegions(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateSpaceRegionWithBody request with any body
+	CreateSpaceRegionWithBody(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateSpaceRegion(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, body CreateSpaceRegionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostgreSQLListSpaceBackups request
 	PostgreSQLListSpaceBackups(ctx context.Context, spaceId SpaceId, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -13230,8 +13851,8 @@ type ClientInterface interface {
 	// GetSecretInstance request
 	GetSecretInstance(ctx context.Context, spaceId SpaceId, instanceId InstanceId, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetSecretInstancePassword request
-	GetSecretInstancePassword(ctx context.Context, spaceId SpaceId, instanceId InstanceId, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// GetSecretInstanceToken request
+	GetSecretInstanceToken(ctx context.Context, spaceId SpaceId, instanceId InstanceId, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 func (c *Client) CatalogueListPublicProducts(ctx context.Context, params *CatalogueListPublicProductsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -16534,6 +17155,18 @@ func (c *Client) PatchRequesterOrganisation(ctx context.Context, organisationId 
 	return c.Client.Do(req)
 }
 
+func (c *Client) ListIAMPolicyOrganisation(ctx context.Context, organisationId OrganisationId, subjectType SubjectTypeParam, params *ListIAMPolicyOrganisationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListIAMPolicyOrganisationRequest(c.Server, organisationId, subjectType, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) GetIAMPolicyOrganisation(ctx context.Context, organisationId OrganisationId, subjectType SubjectTypeParam, subjectId SubjectId, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetIAMPolicyOrganisationRequest(c.Server, organisationId, subjectType, subjectId)
 	if err != nil {
@@ -16966,6 +17599,30 @@ func (c *Client) SetIAMPolicyOrgSpaceUsers(ctx context.Context, organisationId O
 	return c.Client.Do(req)
 }
 
+func (c *Client) ListIAMPolicyOrganisationSpace(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, subjectType SubjectTypeParam, params *ListIAMPolicyOrganisationSpaceParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListIAMPolicyOrganisationSpaceRequest(c.Server, organisationId, spaceId, subjectType, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetIAMPolicyOrganisationSpace(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, subjectType SubjectTypeParam, subjectId SubjectId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetIAMPolicyOrganisationSpaceRequest(c.Server, organisationId, spaceId, subjectType, subjectId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) AssignSubjectToOrgSpace(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, subjectType SubjectTypeParam, subjectId SubjectId, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAssignSubjectToOrgSpaceRequest(c.Server, organisationId, spaceId, subjectType, subjectId)
 	if err != nil {
@@ -17160,6 +17817,18 @@ func (c *Client) RevokeWithBody(ctx context.Context, params *RevokeParams, conte
 
 func (c *Client) RevokeWithFormdataBody(ctx context.Context, params *RevokeParams, body RevokeFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRevokeRequestWithFormdataBody(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListIAMPolicySpace(ctx context.Context, spaceId SpaceId, subjectType SubjectTypeParam, params *ListIAMPolicySpaceParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListIAMPolicySpaceRequest(c.Server, spaceId, subjectType, params)
 	if err != nil {
 		return nil, err
 	}
@@ -17746,6 +18415,18 @@ func (c *Client) InventoryListResourcesBySpaceId(ctx context.Context, spaceId Sp
 	return c.Client.Do(req)
 }
 
+func (c *Client) InventoryReadResource(ctx context.Context, spaceId SpaceId, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewInventoryReadResourceRequest(c.Server, spaceId, resourceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) ListKubernetesNodeProfiles(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListKubernetesNodeProfilesRequest(c.Server)
 	if err != nil {
@@ -17902,6 +18583,18 @@ func (c *Client) ListKubernetesVersions(ctx context.Context, reqEditors ...Reque
 	return c.Client.Do(req)
 }
 
+func (c *Client) ListOrganisationRegions(ctx context.Context, organisationId OrganisationId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListOrganisationRegionsRequest(c.Server, organisationId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) ListSpaces(ctx context.Context, organisationId OrganisationId, params *ListSpacesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListSpacesRequest(c.Server, organisationId, params)
 	if err != nil {
@@ -17938,6 +18631,18 @@ func (c *Client) CreateSpace(ctx context.Context, organisationId OrganisationId,
 	return c.Client.Do(req)
 }
 
+func (c *Client) DeleteSpace(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteSpaceRequest(c.Server, organisationId, spaceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) GetSpaceById(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetSpaceByIdRequest(c.Server, organisationId, spaceId)
 	if err != nil {
@@ -17964,6 +18669,42 @@ func (c *Client) UpdateSpaceWithBody(ctx context.Context, organisationId Organis
 
 func (c *Client) UpdateSpace(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, body UpdateSpaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateSpaceRequest(c.Server, organisationId, spaceId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListSpaceRegions(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListSpaceRegionsRequest(c.Server, organisationId, spaceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateSpaceRegionWithBody(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateSpaceRegionRequestWithBody(c.Server, organisationId, spaceId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateSpaceRegion(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, body CreateSpaceRegionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateSpaceRegionRequest(c.Server, organisationId, spaceId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -18322,8 +19063,8 @@ func (c *Client) GetSecretInstance(ctx context.Context, spaceId SpaceId, instanc
 	return c.Client.Do(req)
 }
 
-func (c *Client) GetSecretInstancePassword(ctx context.Context, spaceId SpaceId, instanceId InstanceId, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetSecretInstancePasswordRequest(c.Server, spaceId, instanceId)
+func (c *Client) GetSecretInstanceToken(ctx context.Context, spaceId SpaceId, instanceId InstanceId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetSecretInstanceTokenRequest(c.Server, spaceId, instanceId)
 	if err != nil {
 		return nil, err
 	}
@@ -18372,22 +19113,6 @@ func NewCatalogueListPublicProductsRequest(server string, params *CatalogueListP
 
 		}
 
-		if params.Kind != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "kind", runtime.ParamLocationQuery, *params.Kind); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
 		if params.ResourceType != nil {
 
 			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "resourceType", runtime.ParamLocationQuery, *params.ResourceType); err != nil {
@@ -18407,6 +19132,22 @@ func NewCatalogueListPublicProductsRequest(server string, params *CatalogueListP
 		if params.RegionCode != nil {
 
 			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "regionCode", runtime.ParamLocationQuery, *params.RegionCode); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.SovereigntyPerimeter != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "sovereigntyPerimeter", runtime.ParamLocationQuery, *params.SovereigntyPerimeter); err != nil {
 				return nil, err
 			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
 				return nil, err
@@ -18472,22 +19213,6 @@ func NewCatalogueExportCSVRequest(server string, params *CatalogueExportCSVParam
 		if params.Domain != nil {
 
 			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "domain", runtime.ParamLocationQuery, *params.Domain); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.Kind != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "kind", runtime.ParamLocationQuery, *params.Kind); err != nil {
 				return nil, err
 			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
 				return nil, err
@@ -18588,22 +19313,6 @@ func NewCatalogueGetProductByTupleRequest(server string, params *CatalogueGetPro
 					queryValues.Add(k, v2)
 				}
 			}
-		}
-
-		if params.Kind != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "kind", runtime.ParamLocationQuery, *params.Kind); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
 		}
 
 		if queryFrag, err := runtime.StyleParamWithLocation("form", true, "resourceType", runtime.ParamLocationQuery, params.ResourceType); err != nil {
@@ -18716,22 +19425,6 @@ func NewCatalogueListPublicProfilesRequest(server string, params *CatalogueListP
 		if params.Domain != nil {
 
 			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "domain", runtime.ParamLocationQuery, *params.Domain); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.Kind != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "kind", runtime.ParamLocationQuery, *params.Kind); err != nil {
 				return nil, err
 			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
 				return nil, err
@@ -31645,6 +32338,69 @@ func NewPatchRequesterOrganisationRequestWithBody(server string, organisationId 
 	return req, nil
 }
 
+// NewListIAMPolicyOrganisationRequest generates requests for ListIAMPolicyOrganisation
+func NewListIAMPolicyOrganisationRequest(server string, organisationId OrganisationId, subjectType SubjectTypeParam, params *ListIAMPolicyOrganisationParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "organisationId", runtime.ParamLocationPath, organisationId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "subjectType", runtime.ParamLocationPath, subjectType)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/iam/organisations/%s/iampolicy/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("deepObject", true, "page", runtime.ParamLocationQuery, *params.Page); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetIAMPolicyOrganisationRequest generates requests for GetIAMPolicyOrganisation
 func NewGetIAMPolicyOrganisationRequest(server string, organisationId OrganisationId, subjectType SubjectTypeParam, subjectId SubjectId) (*http.Request, error) {
 	var err error
@@ -33191,6 +33947,131 @@ func NewSetIAMPolicyOrgSpaceUsersRequestWithBody(server string, organisationId O
 	return req, nil
 }
 
+// NewListIAMPolicyOrganisationSpaceRequest generates requests for ListIAMPolicyOrganisationSpace
+func NewListIAMPolicyOrganisationSpaceRequest(server string, organisationId OrganisationId, spaceId SpaceId, subjectType SubjectTypeParam, params *ListIAMPolicyOrganisationSpaceParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "organisationId", runtime.ParamLocationPath, organisationId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "spaceId", runtime.ParamLocationPath, spaceId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithLocation("simple", false, "subjectType", runtime.ParamLocationPath, subjectType)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/iam/organisations/%s/spaces/%s/iampolicy/%s", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("deepObject", true, "page", runtime.ParamLocationQuery, *params.Page); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetIAMPolicyOrganisationSpaceRequest generates requests for GetIAMPolicyOrganisationSpace
+func NewGetIAMPolicyOrganisationSpaceRequest(server string, organisationId OrganisationId, spaceId SpaceId, subjectType SubjectTypeParam, subjectId SubjectId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "organisationId", runtime.ParamLocationPath, organisationId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "spaceId", runtime.ParamLocationPath, spaceId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithLocation("simple", false, "subjectType", runtime.ParamLocationPath, subjectType)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam3 string
+
+	pathParam3, err = runtime.StyleParamWithLocation("simple", false, "subjectId", runtime.ParamLocationPath, subjectId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/iam/organisations/%s/spaces/%s/iampolicy/%s/%s", pathParam0, pathParam1, pathParam2, pathParam3)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewAssignSubjectToOrgSpaceRequest generates requests for AssignSubjectToOrgSpace
 func NewAssignSubjectToOrgSpaceRequest(server string, organisationId OrganisationId, spaceId SpaceId, subjectType SubjectTypeParam, subjectId SubjectId) (*http.Request, error) {
 	var err error
@@ -33850,6 +34731,69 @@ func NewRevokeRequestWithBody(server string, params *RevokeParams, contentType s
 			req.Header.Set("Authorization", headerParam0)
 		}
 
+	}
+
+	return req, nil
+}
+
+// NewListIAMPolicySpaceRequest generates requests for ListIAMPolicySpace
+func NewListIAMPolicySpaceRequest(server string, spaceId SpaceId, subjectType SubjectTypeParam, params *ListIAMPolicySpaceParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "spaceId", runtime.ParamLocationPath, spaceId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "subjectType", runtime.ParamLocationPath, subjectType)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/iam/spaces/%s/iampolicy/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("deepObject", true, "page", runtime.ParamLocationQuery, *params.Page); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
 	}
 
 	return req, nil
@@ -35102,6 +36046,22 @@ func NewListUserSpaceRequest(server string, spaceId SpaceId, params *ListUserSpa
 	if params != nil {
 		queryValues := queryURL.Query()
 
+		if params.Email != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "email", runtime.ParamLocationQuery, *params.Email); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
 		if params.Page != nil {
 
 			if queryFrag, err := runtime.StyleParamWithLocation("deepObject", true, "page", runtime.ParamLocationQuery, *params.Page); err != nil {
@@ -35850,7 +36810,96 @@ func NewInventoryListResourcesBySpaceIdRequest(server string, spaceId SpaceId, p
 
 		}
 
+		if params.Type != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "type", runtime.ParamLocationQuery, *params.Type); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Domain != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "domain", runtime.ParamLocationQuery, *params.Domain); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Profile != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "profile", runtime.ParamLocationQuery, *params.Profile); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
 		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewInventoryReadResourceRequest generates requests for InventoryReadResource
+func NewInventoryReadResourceRequest(server string, spaceId SpaceId, resourceId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "spaceId", runtime.ParamLocationPath, spaceId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "resourceId", runtime.ParamLocationPath, resourceId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/inventory/spaces/%s/resources/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
 	}
 
 	req, err := http.NewRequest("GET", queryURL.String(), nil)
@@ -36332,6 +37381,40 @@ func NewListKubernetesVersionsRequest(server string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewListOrganisationRegionsRequest generates requests for ListOrganisationRegions
+func NewListOrganisationRegionsRequest(server string, organisationId OrganisationId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "organisationId", runtime.ParamLocationPath, organisationId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organisations/%s/regions", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListSpacesRequest generates requests for ListSpaces
 func NewListSpacesRequest(server string, organisationId OrganisationId, params *ListSpacesParams) (*http.Request, error) {
 	var err error
@@ -36435,6 +37518,47 @@ func NewCreateSpaceRequestWithBody(server string, organisationId OrganisationId,
 	return req, nil
 }
 
+// NewDeleteSpaceRequest generates requests for DeleteSpace
+func NewDeleteSpaceRequest(server string, organisationId OrganisationId, spaceId SpaceId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "organisationId", runtime.ParamLocationPath, organisationId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "spaceId", runtime.ParamLocationPath, spaceId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organisations/%s/spaces/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetSpaceByIdRequest generates requests for GetSpaceById
 func NewGetSpaceByIdRequest(server string, organisationId OrganisationId, spaceId SpaceId) (*http.Request, error) {
 	var err error
@@ -36521,6 +37645,101 @@ func NewUpdateSpaceRequestWithBody(server string, organisationId OrganisationId,
 	}
 
 	req, err := http.NewRequest("PATCH", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListSpaceRegionsRequest generates requests for ListSpaceRegions
+func NewListSpaceRegionsRequest(server string, organisationId OrganisationId, spaceId SpaceId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "organisationId", runtime.ParamLocationPath, organisationId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "spaceId", runtime.ParamLocationPath, spaceId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organisations/%s/spaces/%s/regions", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateSpaceRegionRequest calls the generic CreateSpaceRegion builder with application/json body
+func NewCreateSpaceRegionRequest(server string, organisationId OrganisationId, spaceId SpaceId, body CreateSpaceRegionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateSpaceRegionRequestWithBody(server, organisationId, spaceId, "application/json", bodyReader)
+}
+
+// NewCreateSpaceRegionRequestWithBody generates requests for CreateSpaceRegion with any type of body
+func NewCreateSpaceRegionRequestWithBody(server string, organisationId OrganisationId, spaceId SpaceId, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "organisationId", runtime.ParamLocationPath, organisationId)
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithLocation("simple", false, "spaceId", runtime.ParamLocationPath, spaceId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/organisations/%s/spaces/%s/regions", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -37488,8 +38707,8 @@ func NewGetSecretInstanceRequest(server string, spaceId SpaceId, instanceId Inst
 	return req, nil
 }
 
-// NewGetSecretInstancePasswordRequest generates requests for GetSecretInstancePassword
-func NewGetSecretInstancePasswordRequest(server string, spaceId SpaceId, instanceId InstanceId) (*http.Request, error) {
+// NewGetSecretInstanceTokenRequest generates requests for GetSecretInstanceToken
+func NewGetSecretInstanceTokenRequest(server string, spaceId SpaceId, instanceId InstanceId) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -37511,7 +38730,7 @@ func NewGetSecretInstancePasswordRequest(server string, spaceId SpaceId, instanc
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/secrets/spaces/%s/instances/%s/password", pathParam0, pathParam1)
+	operationPath := fmt.Sprintf("/secrets/spaces/%s/instances/%s/token", pathParam0, pathParam1)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -38315,6 +39534,9 @@ type ClientWithResponsesInterface interface {
 
 	PatchRequesterOrganisationWithResponse(ctx context.Context, organisationId OrganisationId, body PatchRequesterOrganisationJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchRequesterOrganisationResponse, error)
 
+	// ListIAMPolicyOrganisationWithResponse request
+	ListIAMPolicyOrganisationWithResponse(ctx context.Context, organisationId OrganisationId, subjectType SubjectTypeParam, params *ListIAMPolicyOrganisationParams, reqEditors ...RequestEditorFn) (*ListIAMPolicyOrganisationResponse, error)
+
 	// GetIAMPolicyOrganisationWithResponse request
 	GetIAMPolicyOrganisationWithResponse(ctx context.Context, organisationId OrganisationId, subjectType SubjectTypeParam, subjectId SubjectId, reqEditors ...RequestEditorFn) (*GetIAMPolicyOrganisationResponse, error)
 
@@ -38414,6 +39636,12 @@ type ClientWithResponsesInterface interface {
 
 	SetIAMPolicyOrgSpaceUsersWithResponse(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, subjectId SubjectId, body SetIAMPolicyOrgSpaceUsersJSONRequestBody, reqEditors ...RequestEditorFn) (*SetIAMPolicyOrgSpaceUsersResponse, error)
 
+	// ListIAMPolicyOrganisationSpaceWithResponse request
+	ListIAMPolicyOrganisationSpaceWithResponse(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, subjectType SubjectTypeParam, params *ListIAMPolicyOrganisationSpaceParams, reqEditors ...RequestEditorFn) (*ListIAMPolicyOrganisationSpaceResponse, error)
+
+	// GetIAMPolicyOrganisationSpaceWithResponse request
+	GetIAMPolicyOrganisationSpaceWithResponse(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, subjectType SubjectTypeParam, subjectId SubjectId, reqEditors ...RequestEditorFn) (*GetIAMPolicyOrganisationSpaceResponse, error)
+
 	// AssignSubjectToOrgSpaceWithResponse request
 	AssignSubjectToOrgSpaceWithResponse(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, subjectType SubjectTypeParam, subjectId SubjectId, reqEditors ...RequestEditorFn) (*AssignSubjectToOrgSpaceResponse, error)
 
@@ -38459,6 +39687,9 @@ type ClientWithResponsesInterface interface {
 	RevokeWithBodyWithResponse(ctx context.Context, params *RevokeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RevokeResponse, error)
 
 	RevokeWithFormdataBodyWithResponse(ctx context.Context, params *RevokeParams, body RevokeFormdataRequestBody, reqEditors ...RequestEditorFn) (*RevokeResponse, error)
+
+	// ListIAMPolicySpaceWithResponse request
+	ListIAMPolicySpaceWithResponse(ctx context.Context, spaceId SpaceId, subjectType SubjectTypeParam, params *ListIAMPolicySpaceParams, reqEditors ...RequestEditorFn) (*ListIAMPolicySpaceResponse, error)
 
 	// GetIAMPolicySpaceWithResponse request
 	GetIAMPolicySpaceWithResponse(ctx context.Context, spaceId SpaceId, subjectType SubjectTypeParam, subjectId SubjectId, reqEditors ...RequestEditorFn) (*GetIAMPolicySpaceResponse, error)
@@ -38592,6 +39823,9 @@ type ClientWithResponsesInterface interface {
 	// InventoryListResourcesBySpaceIdWithResponse request
 	InventoryListResourcesBySpaceIdWithResponse(ctx context.Context, spaceId SpaceId, params *InventoryListResourcesBySpaceIdParams, reqEditors ...RequestEditorFn) (*InventoryListResourcesBySpaceIdResponse, error)
 
+	// InventoryReadResourceWithResponse request
+	InventoryReadResourceWithResponse(ctx context.Context, spaceId SpaceId, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*InventoryReadResourceResponse, error)
+
 	// ListKubernetesNodeProfilesWithResponse request
 	ListKubernetesNodeProfilesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListKubernetesNodeProfilesResponse, error)
 
@@ -38629,6 +39863,9 @@ type ClientWithResponsesInterface interface {
 	// ListKubernetesVersionsWithResponse request
 	ListKubernetesVersionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListKubernetesVersionsResponse, error)
 
+	// ListOrganisationRegionsWithResponse request
+	ListOrganisationRegionsWithResponse(ctx context.Context, organisationId OrganisationId, reqEditors ...RequestEditorFn) (*ListOrganisationRegionsResponse, error)
+
 	// ListSpacesWithResponse request
 	ListSpacesWithResponse(ctx context.Context, organisationId OrganisationId, params *ListSpacesParams, reqEditors ...RequestEditorFn) (*ListSpacesResponse, error)
 
@@ -38637,6 +39874,9 @@ type ClientWithResponsesInterface interface {
 
 	CreateSpaceWithResponse(ctx context.Context, organisationId OrganisationId, body CreateSpaceJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSpaceResponse, error)
 
+	// DeleteSpaceWithResponse request
+	DeleteSpaceWithResponse(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, reqEditors ...RequestEditorFn) (*DeleteSpaceResponse, error)
+
 	// GetSpaceByIdWithResponse request
 	GetSpaceByIdWithResponse(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, reqEditors ...RequestEditorFn) (*GetSpaceByIdResponse, error)
 
@@ -38644,6 +39884,14 @@ type ClientWithResponsesInterface interface {
 	UpdateSpaceWithBodyWithResponse(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateSpaceResponse, error)
 
 	UpdateSpaceWithResponse(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, body UpdateSpaceJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateSpaceResponse, error)
+
+	// ListSpaceRegionsWithResponse request
+	ListSpaceRegionsWithResponse(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, reqEditors ...RequestEditorFn) (*ListSpaceRegionsResponse, error)
+
+	// CreateSpaceRegionWithBodyWithResponse request with any body
+	CreateSpaceRegionWithBodyWithResponse(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSpaceRegionResponse, error)
+
+	CreateSpaceRegionWithResponse(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, body CreateSpaceRegionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSpaceRegionResponse, error)
 
 	// PostgreSQLListSpaceBackupsWithResponse request
 	PostgreSQLListSpaceBackupsWithResponse(ctx context.Context, spaceId SpaceId, reqEditors ...RequestEditorFn) (*PostgreSQLListSpaceBackupsResponse, error)
@@ -38726,8 +39974,8 @@ type ClientWithResponsesInterface interface {
 	// GetSecretInstanceWithResponse request
 	GetSecretInstanceWithResponse(ctx context.Context, spaceId SpaceId, instanceId InstanceId, reqEditors ...RequestEditorFn) (*GetSecretInstanceResponse, error)
 
-	// GetSecretInstancePasswordWithResponse request
-	GetSecretInstancePasswordWithResponse(ctx context.Context, spaceId SpaceId, instanceId InstanceId, reqEditors ...RequestEditorFn) (*GetSecretInstancePasswordResponse, error)
+	// GetSecretInstanceTokenWithResponse request
+	GetSecretInstanceTokenWithResponse(ctx context.Context, spaceId SpaceId, instanceId InstanceId, reqEditors ...RequestEditorFn) (*GetSecretInstanceTokenResponse, error)
 }
 
 type CatalogueListPublicProductsResponse struct {
@@ -43964,6 +45212,33 @@ func (r PatchRequesterOrganisationResponse) StatusCode() int {
 	return 0
 }
 
+type ListIAMPolicyOrganisationResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	JSON200                   *ListIAMPolicy200Response
+	ApplicationproblemJSON400 *BadRequestError
+	ApplicationproblemJSON401 *Error
+	ApplicationproblemJSON403 *Error
+	ApplicationproblemJSON404 *Error
+	ApplicationproblemJSON500 *Error
+}
+
+// Status returns HTTPResponse.Status
+func (r ListIAMPolicyOrganisationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListIAMPolicyOrganisationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type GetIAMPolicyOrganisationResponse struct {
 	Body                      []byte
 	HTTPResponse              *http.Response
@@ -44075,6 +45350,7 @@ type ListPermissionsOrganisationResponse struct {
 	Body                      []byte
 	HTTPResponse              *http.Response
 	JSON200                   *ListPermissions200Response
+	ApplicationproblemJSON400 *Error400
 	ApplicationproblemJSON401 *Error
 	ApplicationproblemJSON403 *Error
 	ApplicationproblemJSON500 *Error
@@ -44127,6 +45403,7 @@ type ListRolesOrganisationResponse struct {
 	Body                      []byte
 	HTTPResponse              *http.Response
 	JSON200                   *ListRoles200Response
+	ApplicationproblemJSON400 *Error400
 	ApplicationproblemJSON401 *Error
 	ApplicationproblemJSON403 *Error
 	ApplicationproblemJSON404 *Error
@@ -44156,6 +45433,7 @@ type CreateRoleOrganisationResponse struct {
 	ApplicationproblemJSON400 *BadRequestError
 	ApplicationproblemJSON401 *Error
 	ApplicationproblemJSON403 *Error
+	ApplicationproblemJSON409 *Error
 	ApplicationproblemJSON500 *Error
 }
 
@@ -44230,6 +45508,7 @@ type GetRolePermissionsOrganisationResponse struct {
 	Body                      []byte
 	HTTPResponse              *http.Response
 	JSON200                   *GetRolePermissions200Response
+	ApplicationproblemJSON400 *Error400
 	ApplicationproblemJSON401 *Error
 	ApplicationproblemJSON403 *Error
 	ApplicationproblemJSON404 *Error
@@ -44676,6 +45955,60 @@ func (r SetIAMPolicyOrgSpaceUsersResponse) StatusCode() int {
 	return 0
 }
 
+type ListIAMPolicyOrganisationSpaceResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	JSON200                   *ListIAMPolicy200Response
+	ApplicationproblemJSON400 *BadRequestError
+	ApplicationproblemJSON401 *Error
+	ApplicationproblemJSON403 *Error
+	ApplicationproblemJSON404 *Error
+	ApplicationproblemJSON500 *Error
+}
+
+// Status returns HTTPResponse.Status
+func (r ListIAMPolicyOrganisationSpaceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListIAMPolicyOrganisationSpaceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetIAMPolicyOrganisationSpaceResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	JSON200                   *GetIAMPolicy200Response
+	ApplicationproblemJSON400 *BadRequestError
+	ApplicationproblemJSON401 *Error
+	ApplicationproblemJSON403 *Error
+	ApplicationproblemJSON404 *Error
+	ApplicationproblemJSON500 *Error
+}
+
+// Status returns HTTPResponse.Status
+func (r GetIAMPolicyOrganisationSpaceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetIAMPolicyOrganisationSpaceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type AssignSubjectToOrgSpaceResponse struct {
 	Body                      []byte
 	HTTPResponse              *http.Response
@@ -44991,6 +46324,33 @@ func (r RevokeResponse) StatusCode() int {
 	return 0
 }
 
+type ListIAMPolicySpaceResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	JSON200                   *ListIAMPolicy200Response
+	ApplicationproblemJSON400 *BadRequestError
+	ApplicationproblemJSON401 *Error
+	ApplicationproblemJSON403 *Error
+	ApplicationproblemJSON404 *Error
+	ApplicationproblemJSON500 *Error
+}
+
+// Status returns HTTPResponse.Status
+func (r ListIAMPolicySpaceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListIAMPolicySpaceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type GetIAMPolicySpaceResponse struct {
 	Body                      []byte
 	HTTPResponse              *http.Response
@@ -45102,6 +46462,7 @@ type ListPermissionsSpaceResponse struct {
 	Body                      []byte
 	HTTPResponse              *http.Response
 	JSON200                   *ListPermissions200Response
+	ApplicationproblemJSON400 *Error400
 	ApplicationproblemJSON401 *Error
 	ApplicationproblemJSON403 *Error
 	ApplicationproblemJSON500 *Error
@@ -45181,6 +46542,7 @@ type ListRolesSpaceResponse struct {
 	Body                      []byte
 	HTTPResponse              *http.Response
 	JSON200                   *ListRoles200Response
+	ApplicationproblemJSON400 *Error400
 	ApplicationproblemJSON401 *Error
 	ApplicationproblemJSON403 *Error
 	ApplicationproblemJSON404 *Error
@@ -45210,6 +46572,7 @@ type CreateRoleSpaceResponse struct {
 	ApplicationproblemJSON400 *BadRequestError
 	ApplicationproblemJSON401 *Error
 	ApplicationproblemJSON403 *Error
+	ApplicationproblemJSON409 *Error
 	ApplicationproblemJSON500 *Error
 }
 
@@ -45284,6 +46647,7 @@ type GetRolePermissionsSpaceResponse struct {
 	Body                      []byte
 	HTTPResponse              *http.Response
 	JSON200                   *GetRolePermissions200Response
+	ApplicationproblemJSON400 *Error400
 	ApplicationproblemJSON401 *Error
 	ApplicationproblemJSON403 *Error
 	ApplicationproblemJSON404 *Error
@@ -45933,6 +47297,31 @@ func (r InventoryListResourcesBySpaceIdResponse) StatusCode() int {
 	return 0
 }
 
+type InventoryReadResourceResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	JSON200                   *InventoryReadResource200Response
+	ApplicationproblemJSON400 *InventoryReadResource400Response
+	ApplicationproblemJSON404 *InventoryReadResource404Response
+	ApplicationproblemJSON500 *InventoryReadResource500Response
+}
+
+// Status returns HTTPResponse.Status
+func (r InventoryReadResourceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r InventoryReadResourceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type ListKubernetesNodeProfilesResponse struct {
 	Body                      []byte
 	HTTPResponse              *http.Response
@@ -46221,6 +47610,32 @@ func (r ListKubernetesVersionsResponse) StatusCode() int {
 	return 0
 }
 
+type ListOrganisationRegionsResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	JSON200                   *ListOrganisationRegions200Response
+	ApplicationproblemJSON400 *Error400
+	ApplicationproblemJSON401 *Error401
+	ApplicationproblemJSON403 *Error403
+	ApplicationproblemJSON500 *Error500
+}
+
+// Status returns HTTPResponse.Status
+func (r ListOrganisationRegionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListOrganisationRegionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type ListSpacesResponse struct {
 	Body                      []byte
 	HTTPResponse              *http.Response
@@ -46268,6 +47683,33 @@ func (r CreateSpaceResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r CreateSpaceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type DeleteSpaceResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	ApplicationproblemJSON400 *Error400
+	ApplicationproblemJSON401 *Error401
+	ApplicationproblemJSON403 *Error403
+	ApplicationproblemJSON404 *Error404
+	ApplicationproblemJSON409 *DeleteSpace409Response
+	ApplicationproblemJSON500 *Error500
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteSpaceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteSpaceResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -46322,6 +47764,62 @@ func (r UpdateSpaceResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r UpdateSpaceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type ListSpaceRegionsResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	JSON200                   *ListSpaceRegions200Response
+	ApplicationproblemJSON400 *Error400
+	ApplicationproblemJSON401 *Error401
+	ApplicationproblemJSON403 *Error403
+	ApplicationproblemJSON404 *Error404
+	ApplicationproblemJSON500 *Error500
+}
+
+// Status returns HTTPResponse.Status
+func (r ListSpaceRegionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListSpaceRegionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CreateSpaceRegionResponse struct {
+	Body                      []byte
+	HTTPResponse              *http.Response
+	JSON200                   *ActivateSpaceRegion200Response
+	JSON202                   *ActivateSpaceRegion202Response
+	ApplicationproblemJSON400 *CreateSpaceRegion400Response
+	ApplicationproblemJSON401 *Error401
+	ApplicationproblemJSON403 *Error403
+	ApplicationproblemJSON404 *Error404
+	ApplicationproblemJSON409 *ActivateSpaceRegion409Response
+	ApplicationproblemJSON500 *Error500
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateSpaceRegionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateSpaceRegionResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -46387,6 +47885,7 @@ type PostgreSQLCreateClusterResponse struct {
 	ApplicationproblemJSON400 *PostgreSQLInvalidRequestProblem400Response
 	ApplicationproblemJSON401 *PostgreSQLUnauthorizedProblem401Response
 	ApplicationproblemJSON403 *Error403
+	ApplicationproblemJSON404 *PostgreSQLRestoreSourceNotFoundProblem404Response
 	ApplicationproblemJSON500 *Error500
 }
 
@@ -46886,6 +48385,7 @@ func (r CreateSecretInstanceResponse) StatusCode() int {
 type DeleteSecretInstanceResponse struct {
 	Body                      []byte
 	HTTPResponse              *http.Response
+	JSON202                   *DeleteSecretInstance202Response
 	ApplicationproblemJSON400 *Error400
 	ApplicationproblemJSON401 *Error401
 	ApplicationproblemJSON403 *Error403
@@ -46937,10 +48437,10 @@ func (r GetSecretInstanceResponse) StatusCode() int {
 	return 0
 }
 
-type GetSecretInstancePasswordResponse struct {
+type GetSecretInstanceTokenResponse struct {
 	Body                      []byte
 	HTTPResponse              *http.Response
-	JSON200                   *GetSecretInstancePassword200Response
+	JSON200                   *GetSecretInstanceToken200Response
 	ApplicationproblemJSON400 *Error400
 	ApplicationproblemJSON401 *Error401
 	ApplicationproblemJSON403 *Error403
@@ -46949,7 +48449,7 @@ type GetSecretInstancePasswordResponse struct {
 }
 
 // Status returns HTTPResponse.Status
-func (r GetSecretInstancePasswordResponse) Status() string {
+func (r GetSecretInstanceTokenResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -46957,7 +48457,7 @@ func (r GetSecretInstancePasswordResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r GetSecretInstancePasswordResponse) StatusCode() int {
+func (r GetSecretInstanceTokenResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -49357,6 +50857,15 @@ func (c *ClientWithResponses) PatchRequesterOrganisationWithResponse(ctx context
 	return ParsePatchRequesterOrganisationResponse(rsp)
 }
 
+// ListIAMPolicyOrganisationWithResponse request returning *ListIAMPolicyOrganisationResponse
+func (c *ClientWithResponses) ListIAMPolicyOrganisationWithResponse(ctx context.Context, organisationId OrganisationId, subjectType SubjectTypeParam, params *ListIAMPolicyOrganisationParams, reqEditors ...RequestEditorFn) (*ListIAMPolicyOrganisationResponse, error) {
+	rsp, err := c.ListIAMPolicyOrganisation(ctx, organisationId, subjectType, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListIAMPolicyOrganisationResponse(rsp)
+}
+
 // GetIAMPolicyOrganisationWithResponse request returning *GetIAMPolicyOrganisationResponse
 func (c *ClientWithResponses) GetIAMPolicyOrganisationWithResponse(ctx context.Context, organisationId OrganisationId, subjectType SubjectTypeParam, subjectId SubjectId, reqEditors ...RequestEditorFn) (*GetIAMPolicyOrganisationResponse, error) {
 	rsp, err := c.GetIAMPolicyOrganisation(ctx, organisationId, subjectType, subjectId, reqEditors...)
@@ -49672,6 +51181,24 @@ func (c *ClientWithResponses) SetIAMPolicyOrgSpaceUsersWithResponse(ctx context.
 	return ParseSetIAMPolicyOrgSpaceUsersResponse(rsp)
 }
 
+// ListIAMPolicyOrganisationSpaceWithResponse request returning *ListIAMPolicyOrganisationSpaceResponse
+func (c *ClientWithResponses) ListIAMPolicyOrganisationSpaceWithResponse(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, subjectType SubjectTypeParam, params *ListIAMPolicyOrganisationSpaceParams, reqEditors ...RequestEditorFn) (*ListIAMPolicyOrganisationSpaceResponse, error) {
+	rsp, err := c.ListIAMPolicyOrganisationSpace(ctx, organisationId, spaceId, subjectType, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListIAMPolicyOrganisationSpaceResponse(rsp)
+}
+
+// GetIAMPolicyOrganisationSpaceWithResponse request returning *GetIAMPolicyOrganisationSpaceResponse
+func (c *ClientWithResponses) GetIAMPolicyOrganisationSpaceWithResponse(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, subjectType SubjectTypeParam, subjectId SubjectId, reqEditors ...RequestEditorFn) (*GetIAMPolicyOrganisationSpaceResponse, error) {
+	rsp, err := c.GetIAMPolicyOrganisationSpace(ctx, organisationId, spaceId, subjectType, subjectId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetIAMPolicyOrganisationSpaceResponse(rsp)
+}
+
 // AssignSubjectToOrgSpaceWithResponse request returning *AssignSubjectToOrgSpaceResponse
 func (c *ClientWithResponses) AssignSubjectToOrgSpaceWithResponse(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, subjectType SubjectTypeParam, subjectId SubjectId, reqEditors ...RequestEditorFn) (*AssignSubjectToOrgSpaceResponse, error) {
 	rsp, err := c.AssignSubjectToOrgSpace(ctx, organisationId, spaceId, subjectType, subjectId, reqEditors...)
@@ -49818,6 +51345,15 @@ func (c *ClientWithResponses) RevokeWithFormdataBodyWithResponse(ctx context.Con
 		return nil, err
 	}
 	return ParseRevokeResponse(rsp)
+}
+
+// ListIAMPolicySpaceWithResponse request returning *ListIAMPolicySpaceResponse
+func (c *ClientWithResponses) ListIAMPolicySpaceWithResponse(ctx context.Context, spaceId SpaceId, subjectType SubjectTypeParam, params *ListIAMPolicySpaceParams, reqEditors ...RequestEditorFn) (*ListIAMPolicySpaceResponse, error) {
+	rsp, err := c.ListIAMPolicySpace(ctx, spaceId, subjectType, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListIAMPolicySpaceResponse(rsp)
 }
 
 // GetIAMPolicySpaceWithResponse request returning *GetIAMPolicySpaceResponse
@@ -50240,6 +51776,15 @@ func (c *ClientWithResponses) InventoryListResourcesBySpaceIdWithResponse(ctx co
 	return ParseInventoryListResourcesBySpaceIdResponse(rsp)
 }
 
+// InventoryReadResourceWithResponse request returning *InventoryReadResourceResponse
+func (c *ClientWithResponses) InventoryReadResourceWithResponse(ctx context.Context, spaceId SpaceId, resourceId openapi_types.UUID, reqEditors ...RequestEditorFn) (*InventoryReadResourceResponse, error) {
+	rsp, err := c.InventoryReadResource(ctx, spaceId, resourceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseInventoryReadResourceResponse(rsp)
+}
+
 // ListKubernetesNodeProfilesWithResponse request returning *ListKubernetesNodeProfilesResponse
 func (c *ClientWithResponses) ListKubernetesNodeProfilesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListKubernetesNodeProfilesResponse, error) {
 	rsp, err := c.ListKubernetesNodeProfiles(ctx, reqEditors...)
@@ -50355,6 +51900,15 @@ func (c *ClientWithResponses) ListKubernetesVersionsWithResponse(ctx context.Con
 	return ParseListKubernetesVersionsResponse(rsp)
 }
 
+// ListOrganisationRegionsWithResponse request returning *ListOrganisationRegionsResponse
+func (c *ClientWithResponses) ListOrganisationRegionsWithResponse(ctx context.Context, organisationId OrganisationId, reqEditors ...RequestEditorFn) (*ListOrganisationRegionsResponse, error) {
+	rsp, err := c.ListOrganisationRegions(ctx, organisationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListOrganisationRegionsResponse(rsp)
+}
+
 // ListSpacesWithResponse request returning *ListSpacesResponse
 func (c *ClientWithResponses) ListSpacesWithResponse(ctx context.Context, organisationId OrganisationId, params *ListSpacesParams, reqEditors ...RequestEditorFn) (*ListSpacesResponse, error) {
 	rsp, err := c.ListSpaces(ctx, organisationId, params, reqEditors...)
@@ -50381,6 +51935,15 @@ func (c *ClientWithResponses) CreateSpaceWithResponse(ctx context.Context, organ
 	return ParseCreateSpaceResponse(rsp)
 }
 
+// DeleteSpaceWithResponse request returning *DeleteSpaceResponse
+func (c *ClientWithResponses) DeleteSpaceWithResponse(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, reqEditors ...RequestEditorFn) (*DeleteSpaceResponse, error) {
+	rsp, err := c.DeleteSpace(ctx, organisationId, spaceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteSpaceResponse(rsp)
+}
+
 // GetSpaceByIdWithResponse request returning *GetSpaceByIdResponse
 func (c *ClientWithResponses) GetSpaceByIdWithResponse(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, reqEditors ...RequestEditorFn) (*GetSpaceByIdResponse, error) {
 	rsp, err := c.GetSpaceById(ctx, organisationId, spaceId, reqEditors...)
@@ -50405,6 +51968,32 @@ func (c *ClientWithResponses) UpdateSpaceWithResponse(ctx context.Context, organ
 		return nil, err
 	}
 	return ParseUpdateSpaceResponse(rsp)
+}
+
+// ListSpaceRegionsWithResponse request returning *ListSpaceRegionsResponse
+func (c *ClientWithResponses) ListSpaceRegionsWithResponse(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, reqEditors ...RequestEditorFn) (*ListSpaceRegionsResponse, error) {
+	rsp, err := c.ListSpaceRegions(ctx, organisationId, spaceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListSpaceRegionsResponse(rsp)
+}
+
+// CreateSpaceRegionWithBodyWithResponse request with arbitrary body returning *CreateSpaceRegionResponse
+func (c *ClientWithResponses) CreateSpaceRegionWithBodyWithResponse(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateSpaceRegionResponse, error) {
+	rsp, err := c.CreateSpaceRegionWithBody(ctx, organisationId, spaceId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSpaceRegionResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateSpaceRegionWithResponse(ctx context.Context, organisationId OrganisationId, spaceId SpaceId, body CreateSpaceRegionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateSpaceRegionResponse, error) {
+	rsp, err := c.CreateSpaceRegion(ctx, organisationId, spaceId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateSpaceRegionResponse(rsp)
 }
 
 // PostgreSQLListSpaceBackupsWithResponse request returning *PostgreSQLListSpaceBackupsResponse
@@ -50662,13 +52251,13 @@ func (c *ClientWithResponses) GetSecretInstanceWithResponse(ctx context.Context,
 	return ParseGetSecretInstanceResponse(rsp)
 }
 
-// GetSecretInstancePasswordWithResponse request returning *GetSecretInstancePasswordResponse
-func (c *ClientWithResponses) GetSecretInstancePasswordWithResponse(ctx context.Context, spaceId SpaceId, instanceId InstanceId, reqEditors ...RequestEditorFn) (*GetSecretInstancePasswordResponse, error) {
-	rsp, err := c.GetSecretInstancePassword(ctx, spaceId, instanceId, reqEditors...)
+// GetSecretInstanceTokenWithResponse request returning *GetSecretInstanceTokenResponse
+func (c *ClientWithResponses) GetSecretInstanceTokenWithResponse(ctx context.Context, spaceId SpaceId, instanceId InstanceId, reqEditors ...RequestEditorFn) (*GetSecretInstanceTokenResponse, error) {
+	rsp, err := c.GetSecretInstanceToken(ctx, spaceId, instanceId, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseGetSecretInstancePasswordResponse(rsp)
+	return ParseGetSecretInstanceTokenResponse(rsp)
 }
 
 // ParseCatalogueListPublicProductsResponse parses an HTTP response from a CatalogueListPublicProductsWithResponse call
@@ -62602,6 +64191,67 @@ func ParsePatchRequesterOrganisationResponse(rsp *http.Response) (*PatchRequeste
 	return response, nil
 }
 
+// ParseListIAMPolicyOrganisationResponse parses an HTTP response from a ListIAMPolicyOrganisationWithResponse call
+func ParseListIAMPolicyOrganisationResponse(rsp *http.Response) (*ListIAMPolicyOrganisationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListIAMPolicyOrganisationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ListIAMPolicy200Response
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequestError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetIAMPolicyOrganisationResponse parses an HTTP response from a GetIAMPolicyOrganisationWithResponse call
 func ParseGetIAMPolicyOrganisationResponse(rsp *http.Response) (*GetIAMPolicyOrganisationResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -62860,6 +64510,13 @@ func ParseListPermissionsOrganisationResponse(rsp *http.Response) (*ListPermissi
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error400
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest Error
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -62968,6 +64625,13 @@ func ParseListRolesOrganisationResponse(rsp *http.Response) (*ListRolesOrganisat
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error400
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest Error
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -63042,6 +64706,13 @@ func ParseCreateRoleOrganisationResponse(rsp *http.Response) (*CreateRoleOrganis
 			return nil, err
 		}
 		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest Error
@@ -63176,6 +64847,13 @@ func ParseGetRolePermissionsOrganisationResponse(rsp *http.Response) (*GetRolePe
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error400
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest Error
@@ -64130,6 +65808,128 @@ func ParseSetIAMPolicyOrgSpaceUsersResponse(rsp *http.Response) (*SetIAMPolicyOr
 	return response, nil
 }
 
+// ParseListIAMPolicyOrganisationSpaceResponse parses an HTTP response from a ListIAMPolicyOrganisationSpaceWithResponse call
+func ParseListIAMPolicyOrganisationSpaceResponse(rsp *http.Response) (*ListIAMPolicyOrganisationSpaceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListIAMPolicyOrganisationSpaceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ListIAMPolicy200Response
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequestError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetIAMPolicyOrganisationSpaceResponse parses an HTTP response from a GetIAMPolicyOrganisationSpaceWithResponse call
+func ParseGetIAMPolicyOrganisationSpaceResponse(rsp *http.Response) (*GetIAMPolicyOrganisationSpaceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetIAMPolicyOrganisationSpaceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GetIAMPolicy200Response
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequestError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseAssignSubjectToOrgSpaceResponse parses an HTTP response from a AssignSubjectToOrgSpaceWithResponse call
 func ParseAssignSubjectToOrgSpaceResponse(rsp *http.Response) (*AssignSubjectToOrgSpaceResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -64799,6 +66599,67 @@ func ParseRevokeResponse(rsp *http.Response) (*RevokeResponse, error) {
 	return response, nil
 }
 
+// ParseListIAMPolicySpaceResponse parses an HTTP response from a ListIAMPolicySpaceWithResponse call
+func ParseListIAMPolicySpaceResponse(rsp *http.Response) (*ListIAMPolicySpaceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListIAMPolicySpaceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ListIAMPolicy200Response
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequestError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetIAMPolicySpaceResponse parses an HTTP response from a GetIAMPolicySpaceWithResponse call
 func ParseGetIAMPolicySpaceResponse(rsp *http.Response) (*GetIAMPolicySpaceResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -65057,6 +66918,13 @@ func ParseListPermissionsSpaceResponse(rsp *http.Response) (*ListPermissionsSpac
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error400
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest Error
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -65226,6 +67094,13 @@ func ParseListRolesSpaceResponse(rsp *http.Response) (*ListRolesSpaceResponse, e
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error400
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest Error
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -65300,6 +67175,13 @@ func ParseCreateRoleSpaceResponse(rsp *http.Response) (*CreateRoleSpaceResponse,
 			return nil, err
 		}
 		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest Error
@@ -65434,6 +67316,13 @@ func ParseGetRolePermissionsSpaceResponse(rsp *http.Response) (*GetRolePermissio
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error400
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest Error
@@ -66785,6 +68674,53 @@ func ParseInventoryListResourcesBySpaceIdResponse(rsp *http.Response) (*Inventor
 	return response, nil
 }
 
+// ParseInventoryReadResourceResponse parses an HTTP response from a InventoryReadResourceWithResponse call
+func ParseInventoryReadResourceResponse(rsp *http.Response) (*InventoryReadResourceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &InventoryReadResourceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest InventoryReadResource200Response
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest InventoryReadResource400Response
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest InventoryReadResource404Response
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InventoryReadResource500Response
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListKubernetesNodeProfilesResponse parses an HTTP response from a ListKubernetesNodeProfilesWithResponse call
 func ParseListKubernetesNodeProfilesResponse(rsp *http.Response) (*ListKubernetesNodeProfilesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -67393,6 +69329,60 @@ func ParseListKubernetesVersionsResponse(rsp *http.Response) (*ListKubernetesVer
 	return response, nil
 }
 
+// ParseListOrganisationRegionsResponse parses an HTTP response from a ListOrganisationRegionsWithResponse call
+func ParseListOrganisationRegionsResponse(rsp *http.Response) (*ListOrganisationRegionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListOrganisationRegionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ListOrganisationRegions200Response
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error400
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error401
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error403
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error500
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListSpacesResponse parses an HTTP response from a ListSpacesWithResponse call
 func ParseListSpacesResponse(rsp *http.Response) (*ListSpacesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -67495,6 +69485,67 @@ func ParseCreateSpaceResponse(rsp *http.Response) (*CreateSpaceResponse, error) 
 			return nil, err
 		}
 		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error500
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteSpaceResponse parses an HTTP response from a DeleteSpaceWithResponse call
+func ParseDeleteSpaceResponse(rsp *http.Response) (*DeleteSpaceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteSpaceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error400
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error401
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error403
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error404
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest DeleteSpace409Response
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest Error500
@@ -67617,6 +69668,142 @@ func ParseUpdateSpaceResponse(rsp *http.Response) (*UpdateSpaceResponse, error) 
 			return nil, err
 		}
 		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error500
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListSpaceRegionsResponse parses an HTTP response from a ListSpaceRegionsWithResponse call
+func ParseListSpaceRegionsResponse(rsp *http.Response) (*ListSpaceRegionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListSpaceRegionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ListSpaceRegions200Response
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error400
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error401
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error403
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error404
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error500
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateSpaceRegionResponse parses an HTTP response from a CreateSpaceRegionWithResponse call
+func ParseCreateSpaceRegionResponse(rsp *http.Response) (*CreateSpaceRegionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateSpaceRegionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ActivateSpaceRegion200Response
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ActivateSpaceRegion202Response
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest CreateSpaceRegion400Response
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error401
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error403
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error404
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ActivateSpaceRegion409Response
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest Error500
@@ -67779,6 +69966,13 @@ func ParsePostgreSQLCreateClusterResponse(rsp *http.Response) (*PostgreSQLCreate
 			return nil, err
 		}
 		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest PostgreSQLRestoreSourceNotFoundProblem404Response
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest Error500
@@ -68841,6 +71035,13 @@ func ParseDeleteSecretInstanceResponse(rsp *http.Response) (*DeleteSecretInstanc
 	}
 
 	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest DeleteSecretInstance202Response
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
 		var dest Error400
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -68949,22 +71150,22 @@ func ParseGetSecretInstanceResponse(rsp *http.Response) (*GetSecretInstanceRespo
 	return response, nil
 }
 
-// ParseGetSecretInstancePasswordResponse parses an HTTP response from a GetSecretInstancePasswordWithResponse call
-func ParseGetSecretInstancePasswordResponse(rsp *http.Response) (*GetSecretInstancePasswordResponse, error) {
+// ParseGetSecretInstanceTokenResponse parses an HTTP response from a GetSecretInstanceTokenWithResponse call
+func ParseGetSecretInstanceTokenResponse(rsp *http.Response) (*GetSecretInstanceTokenResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &GetSecretInstancePasswordResponse{
+	response := &GetSecretInstanceTokenResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest GetSecretInstancePassword200Response
+		var dest GetSecretInstanceToken200Response
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

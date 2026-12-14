@@ -123,6 +123,11 @@ func KubernetesNodepoolResourceSchema(ctx context.Context) schema.Schema {
 					stringplanmodifier.RequiresReplaceIfConfigured(),
 				},
 			},
+			"ready": schema.BoolAttribute{
+				Computed:            true,
+				Description:         "Whether the pool's machines report all their status conditions as True. False when the machines cannot be observed (status import not yet materialized, legacy pool, or the pool's addon not yet reconciled).",
+				MarkdownDescription: "Whether the pool's machines report all their status conditions as True. False when the machines cannot be observed (status import not yet materialized, legacy pool, or the pool's addon not yet reconciled).",
+			},
 			"replicas": schema.Int64Attribute{
 				Optional:            true,
 				Computed:            true,
@@ -220,6 +225,16 @@ func KubernetesNodepoolResourceSchema(ctx context.Context) schema.Schema {
 				},
 				Optional: true,
 			},
+			"vm_id": schema.StringAttribute{
+				Computed:            true,
+				Description:         "Observed virtual machine id of the pool's machines (e.g. i-422964f6). Omitted until the status import materializes, for legacy pools, or until the pool's addon is reconciled.",
+				MarkdownDescription: "Observed virtual machine id of the pool's machines (e.g. i-422964f6). Omitted until the status import materializes, for legacy pools, or until the pool's addon is reconciled.",
+			},
+			"vm_state": schema.StringAttribute{
+				Computed:            true,
+				Description:         "Observed virtual machine state of the pool's machines (e.g. running). Omitted until the status import materializes, for legacy pools, or until the pool's addon is reconciled.",
+				MarkdownDescription: "Observed virtual machine state of the pool's machines (e.g. running). Omitted until the status import materializes, for legacy pools, or until the pool's addon is reconciled.",
+			},
 		},
 	}
 }
@@ -234,11 +249,14 @@ type KubernetesNodepoolModel struct {
 	Name              types.String     `tfsdk:"name"`
 	NodePoolId        types.String     `tfsdk:"node_pool_id"`
 	NodeProfile       types.String     `tfsdk:"node_profile"`
+	Ready             types.Bool       `tfsdk:"ready"`
 	Replicas          types.Int64      `tfsdk:"replicas"`
 	ReplicasAvailable types.Int64      `tfsdk:"replicas_available"`
 	RootDisk          RootDiskValue    `tfsdk:"root_disk"`
 	Status            StatusValue      `tfsdk:"status"`
 	Timeouts          TimeoutsValue    `tfsdk:"timeouts"`
+	VmId              types.String     `tfsdk:"vm_id"`
+	VmState           types.String     `tfsdk:"vm_state"`
 }
 
 var _ basetypes.ObjectTypable = AutoscalingType{}

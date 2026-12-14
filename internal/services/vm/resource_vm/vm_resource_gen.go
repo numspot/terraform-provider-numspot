@@ -625,6 +625,7 @@ func VmResourceSchema(ctx context.Context) schema.Schema {
 						"ns-inf7-32c256r-2h100g",
 						"ns-inf7-64c450r-2h100g",
 						"ns-inf7-32c256r-2l40g",
+						"ns-inf7-16c128r-1h100g",
 						"ns-inf7-16c128r-1l40g",
 					),
 				},

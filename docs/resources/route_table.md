@@ -77,7 +77,7 @@ Optional:
 Read-Only:
 
 - `creation_method` (String) The method used to create the route.
-- `destination_service_id` (String) The ID of the NumSpot service.
+- `destination_service_id` (String) The ID of the Numspot service.
 - `state` (String) The state of a route in the route table (always `active`).
 
 

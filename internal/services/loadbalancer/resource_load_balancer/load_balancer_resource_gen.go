@@ -196,8 +196,8 @@ func LoadBalancerResourceSchema(ctx context.Context) schema.Schema {
 			"public_ip": schema.StringAttribute{
 				Optional:            true,
 				Computed:            true,
-				Description:         "(internet-facing only) The public IP you want to associate with the load balancer. If not specified, a public IP owned by NumSpot is associated.",
-				MarkdownDescription: "(internet-facing only) The public IP you want to associate with the load balancer. If not specified, a public IP owned by NumSpot is associated.",
+				Description:         "(internet-facing only) The public IP you want to associate with the load balancer. If not specified, a public IP owned by Numspot is associated.",
+				MarkdownDescription: "(internet-facing only) The public IP you want to associate with the load balancer. If not specified, a public IP owned by Numspot is associated.",
 			},
 			"secured_cookies": schema.BoolAttribute{
 				Computed:            true,

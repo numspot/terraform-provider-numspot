@@ -868,8 +868,8 @@ func VmDataSourceSchema(ctx context.Context) schema.Schema {
 				ElementType:         types.StringType,
 				Optional:            true,
 				Computed:            true,
-				Description:         "The NumSpot VM types.",
-				MarkdownDescription: "The NumSpot VM types.",
+				Description:         "The Numspot VM types.",
+				MarkdownDescription: "The Numspot VM types.",
 			},
 			"vm_security_group_ids": schema.ListAttribute{
 				ElementType:         types.StringType,

@@ -80,10 +80,13 @@ func mappingItemsValue(ctx context.Context, item *api.KubernetesNodePool) (datas
 			"id":                 types.StringValue(item.Id.String()),
 			"name":               types.StringValue(item.Name),
 			"node_profile":       types.StringValue(string(item.NodeProfile)),
+			"ready":              types.BoolPointerValue(item.Ready),
 			"replicas":           utils.FromIntToTfInt64(item.Replicas),
 			"replicas_available": utils.FromIntToTfInt64(item.ReplicasAvailable),
 			"root_disk":          mappingRootDisk(ctx, &item.RootDisk, &diags),
 			"status":             mappingStatu(ctx, &item.Status, &diags),
+			"vm_id":              types.StringPointerValue(item.VmId),
+			"vm_state":           types.StringPointerValue(item.VmState),
 		},
 	)
 	diags.Append(valueDiags...)
