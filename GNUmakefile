@@ -25,8 +25,10 @@ OAPI_CODEGEN      := github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@v2
 # Local tooling. terrafmt and tfplugindocs are managed as go tool dependencies
 # in go.mod. golangci-lint is installed into bin/ via `go install` so it is
 # built with the local Go toolchain (avoids prebuilt-binary Go version skew).
+# v2.15 is the first release line built with go1.27.x; older binaries cannot
+# parse Go 1.27 stdlib export data (same constraint as the CI lint action).
 BIN_DIR                := $(shell pwd)/bin
-GOLANGCI_LINT_VERSION  := v2.13.2
+GOLANGCI_LINT_VERSION  := v2.15.0
 GOLANGCI_LINT          := $(BIN_DIR)/golangci-lint
 TERRAFMT               := go tool terrafmt
 TFPLUGINDOCS           := go tool tfplugindocs
@@ -193,4 +195,4 @@ new-feature:
 		--package $(RESOURCE_NAME)
 
 docs:
-	$(TFPLUGINDOCS) generate --provider-name numspot
+	$(TFPLUGINDOCS) generate --provider-name terraform-provider-numspot
