@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.11.0](https://github.com/numspot/terraform-provider-numspot/compare/v1.10.0...v1.11.0) (2026-12-14)
+
+
+### Features
+
+* add numspot_registry resource and numspot_registries data source ([03e2e67](https://github.com/numspot/terraform-provider-numspot/commit/03e2e679c369422d491cab9193962aab2fda2a44))
+* add numspot_registry resource and numspot_registries data source ([ce475f5](https://github.com/numspot/terraform-provider-numspot/commit/ce475f51104591ca7929cf03dc1c459971cdc720))
+
+
+### Bug Fixes
+
+* **deps:** bump Go toolchain to 1.27.5 and x/net to v0.64.0 ([f96478d](https://github.com/numspot/terraform-provider-numspot/commit/f96478dde0a9c9688a86e71bcc9a60f45d7adb45))
+* **deps:** bump Go toolchain to 1.27.5 and x/net to v0.64.0 ([0431668](https://github.com/numspot/terraform-provider-numspot/commit/043166883d1c13268137766c1f84937719a66cca))
+
 ## [1.10.0](https://github.com/numspot/terraform-provider-numspot/compare/v1.9.2...v1.10.0) (2026-11-16)
 
 
