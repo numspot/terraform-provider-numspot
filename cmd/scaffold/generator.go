@@ -408,13 +408,10 @@ func (g *Generator) resourcePath() string {
 
 func (g *Generator) datasourcePath() string {
 	snake := singularSnake(g.Descriptor.Singular)
-	// The datasource file uses the plural form. Most singular snakes need an "s"
-	// suffix (snapshot -> snapshots), but a singular already ending in "s"
-	// (dhcp_options) must not be doubled.
-	if !strings.HasSuffix(snake, "s") {
-		snake += "s"
-	}
-	return filepath.Join(g.ProjectDir, "internal", "services", g.Descriptor.PackageName(), "datasource_"+snake+".go")
+	// The datasource file uses the plural form, same rules as
+	// Descriptor.TFDatasourceName (snapshot -> snapshots, registry ->
+	// registries, already-plural dhcp_options untouched).
+	return filepath.Join(g.ProjectDir, "internal", "services", g.Descriptor.PackageName(), "datasource_"+pluralizeName(snake)+".go")
 }
 
 func nestedSerializersNeedBasetypes(nested []NestedSerializer) bool {

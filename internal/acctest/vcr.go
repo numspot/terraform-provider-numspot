@@ -133,6 +133,12 @@ func cassetteSanitizer(i *cassette.Interaction) error {
 		i.Response.Body = `{"ak":"FAKE_ACCESS_KEY","sk":"FAKE_SECRET_KEY"}`
 	}
 
+	// Sanitize the registry admin password endpoint - the Harbor admin
+	// password must never be persisted in a committed cassette.
+	if strings.Contains(i.Request.URL, "/registries/") && strings.HasSuffix(i.Request.URL, "/password") {
+		i.Response.Body = `{"password":"FAKE_REGISTRY_PASSWORD"}`
+	}
+
 	// Sanitize certificate and private key in request body
 	i.Request.Body = sanitizeCertificateAndKey(i.Request.Body)
 	// Sanitize keypair in request and response bodies

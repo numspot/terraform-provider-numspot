@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"go/ast"
 	"go/parser"
@@ -280,7 +281,7 @@ func isListWrapperType(typeName string) bool {
 func (d *Descriptor) LoadCoreSignatures(projectDir string) error {
 	sig, err := ParseCoreSignatures(projectDir, d)
 	if err != nil {
-		if os.IsNotExist(err) {
+		if errors.Is(err, os.ErrNotExist) {
 			// Missing core files are fine; the generator will use defaults.
 			return nil
 		}
