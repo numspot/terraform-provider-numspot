@@ -147,7 +147,7 @@ func (r *{{.ResourceStructName}}) Read(ctx context.Context, request resource.Rea
 	}
 	{{- end}}
 	{{- range .PreserveFromState}}
-	newState.{{.}} = state.{{.}}
+	newState.{{.Name}} = state.{{.Name}}
 	{{- end}}
 	{{- if .HasPostSerializeRead }}{{- range .PostSerialize.Read }}
 	{{.Helper}}({{ .Args | join ", " }})
@@ -187,7 +187,11 @@ func (r *{{.ResourceStructName}}) Update(ctx context.Context, request resource.U
 	}
 	{{- end}}
 	{{- range .PreserveFromState}}
-	newState.{{.}} = utils.PreserveFromState(plan.{{.}})
+	{{- if eq .From "state"}}
+	newState.{{.Name}} = state.{{.Name}}
+	{{- else}}
+	newState.{{.Name}} = utils.PreserveFromState(plan.{{.Name}})
+	{{- end}}
 	{{- end}}
 	{{- if .HasPostSerializeUpdate }}{{- range .PostSerialize.Update }}
 	{{.Helper}}({{ .Args | join ", " }})
@@ -269,7 +273,7 @@ func (r *{{.ResourceStructName}}) Update(ctx context.Context, request resource.U
 	newState := serialize{{.CoreFunctionPrefix}}(nil)
 	{{- end}}
 	{{- range .PreserveFromState}}
-	newState.{{.}} = state.{{.}}
+	newState.{{.Name}} = state.{{.Name}}
 	{{- end }}
 	{{- if .HasPostSerializeUpdate }}{{- range .PostSerialize.Update }}
 	{{.Helper}}({{ .Args | join ", " }})

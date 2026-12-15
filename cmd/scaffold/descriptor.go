@@ -29,6 +29,16 @@ var (
 	// errDescriptorUpdateCallWhenChanged is returned when an update call lacks
 	// fields to watch.
 	errDescriptorUpdateCallWhenChanged = errors.New("descriptor: core.update.calls.when_changed must list at least one field")
+	// errDescriptorPreserveSource is returned when a preserve_from_state entry
+	// declares an unsupported source for the refresh-only Update preserve.
+	errDescriptorPreserveSource = errors.New("descriptor: preserve_from_state.from must be \"plan\" or \"state\"")
+	// errDescriptorPreserveNameRequired is returned when a preserve_from_state
+	// entry has no field name.
+	errDescriptorPreserveNameRequired = errors.New("descriptor: preserve_from_state entry needs a name")
+	// errDescriptorPreserveFromRequiresRefreshOnly is returned when a
+	// preserve_from_state entry sets from outside a refresh-only Update, where
+	// the source knob has no effect (plain Updates always copy from state).
+	errDescriptorPreserveFromRequiresRefreshOnly = errors.New("descriptor: preserve_from_state.from requires core.update.refresh_only: true")
 	// errDescriptorUpdateCallsRequireUpdate is returned when update calls are
 	// defined without has_update.
 	errDescriptorUpdateCallsRequireUpdate = errors.New("descriptor: core.update.calls requires has_update: true")
@@ -283,8 +293,12 @@ type Descriptor struct {
 	// for resources keyed on something other than Id).
 	NoImport bool `yaml:"no_import"`
 
-	IDSource          string   `yaml:"id_source"`
-	PreserveFromState []string `yaml:"preserve_from_state"`
+	IDSource string `yaml:"id_source"`
+	// PreserveFromState lists model fields (Go names) that the generated
+	// resource preserves across Read/Update instead of re-deriving from the API
+	// response. Each entry is either a plain field name or a mapping with an
+	// explicit source for the refresh-only Update (see PreserveField).
+	PreserveFromState []PreserveField `yaml:"preserve_from_state"`
 	// RequiresReplace lists schema attribute names (snake_case, as they appear in
 	// *_spec.json) that must force resource replacement when changed. It is sugar
 	// for a PlanModifiers entry with kind=requires_replace targeting a top-level
@@ -401,9 +415,57 @@ func (d *Descriptor) IsIDSource(tfFieldName string) bool {
 	return strings.EqualFold(tfFieldName, "Id") && d.IDSource != ""
 }
 
+// Preserve source values for the refresh-only Update preserve (PreserveField).
+const (
+	preserveSourcePlan  = "plan"
+	preserveSourceState = "state"
+)
+
+// PreserveField declares a preserved model field and the source the
+// refresh-only Update copies it from. From defaults to "plan": the plan value
+// is wrapped in utils.PreserveFromState, which passes known values through
+// (an editable field such as the kubernetes timeouts block keeps the user's
+// edit) and nulls UNKNOWN ones. From "state" copies the prior state value
+// instead — the right source for pure-computed fields (e.g. a one-time-read
+// token) whose only value is the stored one. Read and the plain-Update
+// preserve always copy from state, regardless of From; the Create preserve
+// always copies from the plan.
+type PreserveField struct {
+	Name string `yaml:"name"`
+	From string `yaml:"from"` // preserveSourcePlan (default) or preserveSourceState
+}
+
+// UnmarshalYAML accepts either a plain scalar (field name, source defaults to
+// "plan") or a mapping with name/from keys.
+func (p *PreserveField) UnmarshalYAML(value *yaml.Node) error {
+	if value.Kind == yaml.ScalarNode {
+		p.Name, p.From = value.Value, preserveSourcePlan
+	} else {
+		var raw struct {
+			Name string `yaml:"name"`
+			From string `yaml:"from"`
+		}
+		if err := value.Decode(&raw); err != nil {
+			return fmt.Errorf("descriptor: preserve_from_state: %w", err)
+		}
+		p.Name, p.From = raw.Name, raw.From
+		switch p.From {
+		case "":
+			p.From = preserveSourcePlan
+		case preserveSourcePlan, preserveSourceState:
+		default:
+			return fmt.Errorf("%w (got %q)", errDescriptorPreserveSource, p.From)
+		}
+	}
+	if p.Name == "" {
+		return errDescriptorPreserveNameRequired
+	}
+	return nil
+}
+
 func (d *Descriptor) IsPreserveFromState(tfFieldName string) bool {
 	for _, f := range d.PreserveFromState {
-		if f == tfFieldName {
+		if f.Name == tfFieldName {
 			return true
 		}
 	}
@@ -711,7 +773,22 @@ func (d *Descriptor) Validate() error {
 	if err := validateReadIfUnchanged(d); err != nil {
 		return err
 	}
+	if err := validatePreserveFromState(d); err != nil {
+		return err
+	}
 	return validateRefreshOnly(d)
+}
+
+// validatePreserveFromState rejects a preserve_from_state.from source outside
+// a refresh-only Update: there the plain Update always copies from state, so
+// the knob would be silently meaningless.
+func validatePreserveFromState(d *Descriptor) error {
+	for _, f := range d.PreserveFromState {
+		if f.From == preserveSourceState && !d.Core.Update.RefreshOnly {
+			return errDescriptorPreserveFromRequiresRefreshOnly
+		}
+	}
+	return nil
 }
 
 func validateRequiredFields(d *Descriptor) error {

@@ -31,6 +31,7 @@ import (
 	"github.com/numspot/terraform-provider-numspot/internal/services/publicip"
 	"github.com/numspot/terraform-provider-numspot/internal/services/registry"
 	"github.com/numspot/terraform-provider-numspot/internal/services/routetable"
+	"github.com/numspot/terraform-provider-numspot/internal/services/secret"
 	"github.com/numspot/terraform-provider-numspot/internal/services/securitygroup"
 	"github.com/numspot/terraform-provider-numspot/internal/services/securitygrouprule"
 	"github.com/numspot/terraform-provider-numspot/internal/services/servercertificate"
@@ -345,6 +346,7 @@ func (p *numspotProvider) DataSources(_ context.Context) []func() datasource.Dat
 		postgrescluster.NewPostgresClustersDataSource,
 		kubernetescluster.NewKubernetesClustersDataSource,
 		registry.NewRegistriesDataSource,
+		secret.NewSecretsDataSource,
 	}
 }
 
@@ -379,5 +381,6 @@ func (p *numspotProvider) Resources(_ context.Context) []func() resource.Resourc
 		kubernetesnodepool.NewKubernetesNodepoolResource,
 		postgrescluster.NewPostgresClusterResource,
 		registry.NewRegistryResource,
+		secret.NewSecretResource,
 	}
 }

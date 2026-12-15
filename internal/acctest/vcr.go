@@ -139,6 +139,12 @@ func cassetteSanitizer(i *cassette.Interaction) error {
 		i.Response.Body = `{"password":"FAKE_REGISTRY_PASSWORD"}`
 	}
 
+	// Sanitize the Secret admin token endpoint - the one-time administrator
+	// token must never be persisted in a committed cassette.
+	if strings.Contains(i.Request.URL, "/secrets/") && strings.HasSuffix(i.Request.URL, "/token") {
+		i.Response.Body = `{"token":"FAKE_SECRET_TOKEN"}`
+	}
+
 	// Sanitize certificate and private key in request body
 	i.Request.Body = sanitizeCertificateAndKey(i.Request.Body)
 	// Sanitize keypair in request and response bodies
