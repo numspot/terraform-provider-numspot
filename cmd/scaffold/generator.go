@@ -321,7 +321,7 @@ func (g *Generator) buildDatasourceData(data *TemplateData, mappings *MappingRes
 	data.HasNestedDatasourceSerializers = len(mappings.NestedDatasourceSerializers) > 0
 }
 
-func buildCreatePreserveFromPlan(createResponseFields []FieldMapping, preserveFromState []string) []string {
+func buildCreatePreserveFromPlan(createResponseFields []FieldMapping, preserveFromState []PreserveField) []string {
 	mappedInCreate := make(map[string]bool, len(createResponseFields))
 	for i := range createResponseFields {
 		m := &createResponseFields[i]
@@ -332,8 +332,8 @@ func buildCreatePreserveFromPlan(createResponseFields []FieldMapping, preserveFr
 
 	var preserve []string
 	for _, f := range preserveFromState {
-		if !mappedInCreate[f] {
-			preserve = append(preserve, f)
+		if !mappedInCreate[f.Name] {
+			preserve = append(preserve, f.Name)
 		}
 	}
 	return preserve

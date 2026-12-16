@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+	"gopkg.in/yaml.v3"
 )
 
 // TestDescriptorValidate covers the core.update validation gaps: dead
@@ -179,4 +180,85 @@ func TestDescriptorValidateUnknownSafeOverlapErrorMessage(t *testing.T) {
 
 	assert.ErrorIs(t, err, errDescriptorUpdateCallFieldOverlap)
 	assert.ErrorContains(t, err, "UserData")
+}
+
+// TestPreserveFieldUnmarshalYAML locks the preserve_from_state entry contract:
+// a plain scalar (source defaults to plan) and the {name, from} mapping form,
+// plus the validation errors for an unsupported source and a missing name.
+func TestPreserveFieldUnmarshalYAML(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name    string
+		yaml    string
+		want    PreserveField
+		wantErr error
+	}{
+		{
+			name: "scalar defaults to plan",
+			yaml: "- AdminToken",
+			want: PreserveField{Name: "AdminToken", From: preserveSourcePlan},
+		},
+		{
+			name: "mapping with from state",
+			yaml: "- {name: AdminToken, from: state}",
+			want: PreserveField{Name: "AdminToken", From: preserveSourceState},
+		},
+		{
+			name: "mapping without from defaults to plan",
+			yaml: "- {name: AdminToken}",
+			want: PreserveField{Name: "AdminToken", From: preserveSourcePlan},
+		},
+		{
+			name:    "unsupported source",
+			yaml:    "- {name: X, from: nowhere}",
+			wantErr: errDescriptorPreserveSource,
+		},
+		{
+			name:    "empty scalar has no name",
+			yaml:    `- ""`,
+			wantErr: errDescriptorPreserveNameRequired,
+		},
+		{
+			name:    "mapping without name",
+			yaml:    "- {from: state}",
+			wantErr: errDescriptorPreserveNameRequired,
+		},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+
+			var entries []PreserveField
+			err := yaml.Unmarshal([]byte(tc.yaml), &entries)
+
+			if tc.wantErr != nil {
+				assert.ErrorIs(t, err, tc.wantErr)
+				return
+			}
+			assert.NoError(t, err)
+			assert.Equal(t, []PreserveField{tc.want}, entries)
+		})
+	}
+}
+
+// TestValidatePreserveFromState rejects a from source outside a refresh-only
+// Update, where the knob would be silently meaningless.
+func TestPreserveFromStateValidate(t *testing.T) {
+	t.Parallel()
+
+	d := &Descriptor{
+		Name:              "vm",
+		GoName:            "VM",
+		Singular:          "Vm",
+		Plural:            "VMs",
+		Scope:             "space",
+		HasResource:       true,
+		PreserveFromState: []PreserveField{{Name: "AdminToken", From: preserveSourceState}},
+	}
+
+	assert.ErrorIs(t, d.Validate(), errDescriptorPreserveFromRequiresRefreshOnly)
+
+	d.Core.Update.RefreshOnly = true
+	assert.NoError(t, d.Validate())
 }

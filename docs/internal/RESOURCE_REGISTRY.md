@@ -27,6 +27,7 @@ Ce référentiel centralise, par catégorie de la console Numspot, les informati
 | `numspot_kubernetes_nodepool` | space | numspot-paas | Non | Non | — | Appel direct + ParseHTTPError | Non | _à compléter_ | Aucun retry ni state polling actuellement. |
 | `numspot_postgres_cluster` | space | numspot-paas | Oui | Non | PENDING, CREATING, DELETING → RUNNING, FAILED | RetryReadUntilStatusStateValid | Non | _à compléter_ |  |
 | `numspot_registry` | space | numspot-paas | Oui | Non | PENDING, CREATING, DELETING, UPGRADING, REPAIRING → RUNNING, FAILED | RetryReadUntilStatusStateValid | Non | _à compléter_ | Harbor Container Registry. Read exposes a sensitive computed admin_password (dedicated /password endpoint, re-read on every refresh). Data source: numspot_registries (list). |
+| `numspot_secret` | space | numspot-paas | Oui | Non | PENDING, CREATING, DELETING → RUNNING, FAILED | RetryReadUntilStatusStateValid | Non | _à compléter_ | Secret instance. Read exposes a sensitive computed admin_token returned ONCE by the API at creation and preserved in state (dedicated /token endpoint, never re-fetched on refresh; unavailable after import or state loss). No update endpoint: every attribute is ForceNew. Data source: numspot_secrets (list). |
 
 ## Compute
 
