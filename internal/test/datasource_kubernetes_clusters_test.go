@@ -28,7 +28,7 @@ resource "numspot_kubernetes_cluster" "test" {
   cidr       = "10.10.0.0/16"
   name       = "terraform-kubernetes-cluster-test"
   profile    = "xsmall"
-  version    = "1.34"
+  version    = "1.35"
   visibility = "EXTERNAL"
 }
 
@@ -44,7 +44,7 @@ output "selected_cluster" {
 					resource.TestCheckResourceAttr("data.numspot_kubernetes_clusters.test", "items.0.cidr", "10.10.0.0/16"),
 					resource.TestCheckResourceAttr("data.numspot_kubernetes_clusters.test", "items.0.name", "terraform-kubernetes-cluster-test"),
 					resource.TestCheckResourceAttr("data.numspot_kubernetes_clusters.test", "items.0.profile", "xsmall"),
-					resource.TestCheckResourceAttr("data.numspot_kubernetes_clusters.test", "items.0.version", "1.34"),
+					resource.TestCheckResourceAttr("data.numspot_kubernetes_clusters.test", "items.0.version", "1.35"),
 					resource.TestCheckResourceAttr("data.numspot_kubernetes_clusters.test", "items.0.visibility", "EXTERNAL"),
 				),
 			},

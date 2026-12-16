@@ -146,7 +146,6 @@ func KubernetesClusterResourceSchema(ctx context.Context) schema.Schema {
 				},
 				Validators: []validator.String{
 					stringvalidator.OneOf(
-						"1.34",
 						"1.35",
 						"1.36",
 					),
