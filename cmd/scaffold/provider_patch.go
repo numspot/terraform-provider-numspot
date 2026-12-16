@@ -34,7 +34,7 @@ func (p *ProviderPatcher) Patch() error {
 
 func (p *ProviderPatcher) printDryRun() {
 	fmt.Printf("=== Provider patch (dry run) ===\n")
-	fmt.Printf("  Add import: \"github.com/numspot/terraform-provider-numspot/internal/services/%s\"\n", p.Descriptor.PackageName())
+	fmt.Printf("  Add import: \"github.com/numspot/terraform-provider-numspot/v2/internal/services/%s\"\n", p.Descriptor.PackageName())
 	if p.Descriptor.HasDatasource {
 		fmt.Printf("  Add datasource: %s.%s,\n", p.Descriptor.PackageName(), p.Descriptor.DatasourceConstructor())
 	}
@@ -51,7 +51,7 @@ func (p *ProviderPatcher) patchProvider() error {
 		return fmt.Errorf("parsing provider.go: %w", err)
 	}
 
-	importPath := "github.com/numspot/terraform-provider-numspot/internal/services/" + p.Descriptor.PackageName()
+	importPath := "github.com/numspot/terraform-provider-numspot/v2/internal/services/" + p.Descriptor.PackageName()
 	importAdded := addImport(node, importPath)
 	datasourceAdded, resourceAdded := p.patchRegistrations(node)
 

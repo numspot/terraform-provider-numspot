@@ -8,8 +8,8 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/numspot/terraform-provider-numspot/internal/client"
-	"github.com/numspot/terraform-provider-numspot/internal/utils"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/client"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/utils"
 )
 
 var (

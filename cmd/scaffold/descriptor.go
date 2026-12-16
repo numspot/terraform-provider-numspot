@@ -54,11 +54,14 @@ var (
 	errDescriptorUpdateCallFieldOverlap = errors.New(
 		"descriptor: core.update.calls field must not appear in both when_changed and unless_changed of the same call",
 	)
+	// errDescriptorHasTagsRemoved is returned when a descriptor sets has_tags:
+	// the shared tags service was removed in provider v2, so tag handling must
+	// be declared directly on the resource instead.
+	errDescriptorHasTagsRemoved = errors.New("descriptor: has_tags is not supported anymore: declare tag attributes directly on the resource")
 	// errDescriptorReadIfUnchangedWithoutUpdate is returned when
-	// read_if_unchanged is set but no update call and no tag reconciliation can
-	// populate the API response, leaving the generated Update to serialize a
-	// nil response.
-	errDescriptorReadIfUnchangedWithoutUpdate = errors.New("descriptor: core.update.read_if_unchanged requires core.update.calls or has_tags")
+	// read_if_unchanged is set but no update call can populate the API
+	// response, leaving the generated Update to serialize a nil response.
+	errDescriptorReadIfUnchangedWithoutUpdate = errors.New("descriptor: core.update.read_if_unchanged requires core.update.calls")
 	// errDescriptorRefreshOnlyConflict is returned when refresh_only conflicts
 	// with update configuration.
 	errDescriptorRefreshOnlyConflict = errors.New("descriptor: core.update.refresh_only is mutually exclusive with has_update / core.update.calls")
@@ -126,9 +129,8 @@ type CoreDeleteConfig struct {
 
 // CoreUpdateCall is a single non-tag attribute update call emitted in the
 // generated Update method. Each call is gated on its WhenChanged fields and
-// passes Args as literal Go expressions after (ctx, r.Provider). Tag
-// reconciliation (has_tags) is emitted separately; these calls model the
-// resource's attribute mutations (e.g. UpdateSubnetAttributes).
+// passes Args as literal Go expressions after (ctx, r.Provider). These calls
+// model the resource's attribute mutations (e.g. UpdateSubnetAttributes).
 type CoreUpdateCall struct {
 	// FunctionName is the core function to call (e.g. UpdateSubnetAttributes).
 	FunctionName string `yaml:"function_name"`
@@ -266,14 +268,16 @@ type DefaultSpec struct {
 
 //nolint:gocritic // keep Descriptor near the type aliases it uses in doc comments
 type Descriptor struct {
-	Name                string               `yaml:"name"`
-	Package             string               `yaml:"package"`
-	GoName              string               `yaml:"go_name"`
-	Singular            string               `yaml:"singular"`
-	Plural              string               `yaml:"plural"`
-	SDKSingular         string               `yaml:"sdk_singular"`
-	SDKPlural           string               `yaml:"sdk_plural"`
-	Scope               string               `yaml:"scope"`
+	Name        string `yaml:"name"`
+	Package     string `yaml:"package"`
+	GoName      string `yaml:"go_name"`
+	Singular    string `yaml:"singular"`
+	Plural      string `yaml:"plural"`
+	SDKSingular string `yaml:"sdk_singular"`
+	SDKPlural   string `yaml:"sdk_plural"`
+	Scope       string `yaml:"scope"`
+	// HasTags is rejected by Validate: the shared tags service was removed in
+	// provider v2. Kept only so legacy descriptors fail with a clear error.
 	HasTags             bool                 `yaml:"has_tags"`
 	IsAsync             bool                 `yaml:"is_async"`
 	HasUpdate           bool                 `yaml:"has_update"`
@@ -770,6 +774,9 @@ func (d *Descriptor) Validate() error {
 	if err := validateUpdateCalls(d); err != nil {
 		return err
 	}
+	if err := validateHasTags(d); err != nil {
+		return err
+	}
 	if err := validateReadIfUnchanged(d); err != nil {
 		return err
 	}
@@ -874,12 +881,20 @@ func validateRefreshOnly(d *Descriptor) error {
 	return nil
 }
 
+// validateHasTags rejects has_tags: the shared tags service was removed in
+// provider v2, so the generated code could not compile against it.
+func validateHasTags(d *Descriptor) error {
+	if d.HasTags {
+		return errDescriptorHasTagsRemoved
+	}
+	return nil
+}
+
 // validateReadIfUnchanged rejects an orphan read_if_unchanged: with no update
-// call and no tag reconciliation, nothing can populate the API response
-// variable, so the generated Update re-reads the resource and then still
-// serializes a nil response.
+// call, nothing can populate the API response variable, so the generated
+// Update re-reads the resource and then still serializes a nil response.
 func validateReadIfUnchanged(d *Descriptor) error {
-	if d.Core.Update.ReadIfUnchanged && len(d.Core.Update.Calls) == 0 && !d.HasTags {
+	if d.Core.Update.ReadIfUnchanged && len(d.Core.Update.Calls) == 0 {
 		return errDescriptorReadIfUnchangedWithoutUpdate
 	}
 	return nil

@@ -6,9 +6,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
-	"github.com/numspot/terraform-provider-numspot/internal/client"
-	"github.com/numspot/terraform-provider-numspot/internal/core"
-	"github.com/numspot/terraform-provider-numspot/internal/services/registry/resource_registry"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/client"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/core"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/services/registry/resource_registry"
 )
 
 // readAdminPassword fetches the Harbor administrator password via

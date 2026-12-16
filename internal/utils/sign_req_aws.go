@@ -9,7 +9,7 @@ import (
 	v4 "github.com/aws/aws-sdk-go-v2/aws/signer/v4"
 	"github.com/aws/aws-sdk-go-v2/credentials"
 
-	"github.com/numspot/terraform-provider-numspot/internal/sdk/objectstorage"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/sdk/objectstorage"
 )
 
 // emptyStringSHA256 is the SHA-256 hex digest of an empty request body, used

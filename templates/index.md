@@ -11,12 +11,11 @@ Use the navigation to the left to read about the available resources.
 
 ## Example
 
-Here is an example that will spin-up 2 VMs running behind an internet facing load balancer.
+Here is an example that will create an object storage bucket and a Kubernetes cluster.
 
 This scenario provisions the following resources :
 
-VPC, Subnet, Internet Gateway, Route table, Security Group, Security Group Rules, VM, LBU (internet facing)
-
+Bucket, Kubernetes Cluster
 
 You can test this config by creating a `test.tf` and run terraform commands from this directory:
 
@@ -43,212 +42,41 @@ provider "numspot" {
   space_id      = "my-space-id"
 }
 
-resource "numspot_vpc" "vpc" {
-  ip_range = "10.0.0.0/16"
-
-  tags = [{
-    key   = "name"
-    value = "terraform-demo"
-  }]
+resource "numspot_bucket" "bucket" {
+  name = "bucket-name"
 }
 
-resource "numspot_subnet" "subnet" {
-  vpc_id   = numspot_vpc.vpc.id
-  ip_range = "10.0.0.0/16"
-
-  tags = [{
-    key   = "name"
-    value = "terraform-demo"
-  }]
-}
-
-resource "numspot_vm" "vm-1" {
-  image_id           = "ami-0ac6a040"
-  type               = "ns-cus6-2c4r"
-  subnet_id          = numspot_subnet.subnet.id
-  security_group_ids = [numspot_security_group.sg.id]
-  tags = [{
-    key   = "name"
-    value = "terraform-demo"
-  }]
-  
-  depends_on = [numspot_subnet.subnet, numspot_security_group.sg]
-}
-
-resource "numspot_vm" "vm-2" {
-  image_id           = "ami-0ac6a040"
-  type               = "ns-cus6-2c4r"
-  subnet_id          = numspot_subnet.subnet.id
-  security_group_ids = [numspot_security_group.sg.id]
-  tags = [{
-    key   = "name"
-    value = "terraform-demo"
-  }]
-  
-  depends_on = [numspot_subnet.subnet, numspot_security_group.sg]
-}
-
-resource "numspot_internet_gateway" "igw" {
-  vpc_id = numspot_vpc.vpc.id
-
-  tags = [{
-    key   = "name"
-    value = "terraform-demo"
-  }]
-
-  depends_on = [numspot_vpc.vpc]
-}
-
-resource "numspot_route_table" "rt" {
-  vpc_id    = numspot_vpc.vpc.id
-  subnet_id = numspot_subnet.subnet.id
-
-  routes = [{
-    destination_ip_range = "0.0.0.0/0"
-    gateway_id           = numspot_internet_gateway.igw.id
-  }]
-
-  tags = [{
-    key   = "name"
-    value = "terraform-demo"
-  }]
-
-  depends_on = [numspot_internet_gateway.igw]
-}
-
-resource "numspot_security_group" "sg" {
-  vpc_id      = numspot_vpc.vpc.id
-  name        = "security group terraform demo"
-  description = "security group terraform demo description"
-
-  tags = [{
-    key   = "name"
-    value = "terraform-demo"
-  }]
-
-  depends_on = [numspot_subnet.subnet]
-}
-
-resource "numspot_security_group_rule" "sg-inbound" {
-  security_group_id = numspot_security_group.sg.id
-  flow              = "Inbound"
-  from_port_range   = 3000
-  to_port_range     = 3000
-  ip_protocol       = "tcp"
-  ip_range          = "0.0.0.0/0"
-
-  depends_on = [numspot_security_group.sg]
-}
-
-resource "numspot_security_group_rule" "sg-outbound" {
-  security_group_id = numspot_security_group.sg.id
-  flow              = "Outbound"
-  from_port_range   = -1
-  to_port_range     = -1
-  ip_protocol       = "-1"
-  ip_range          = "0.0.0.0/0"
-
-  depends_on = [numspot_security_group.sg]
-}
-
-resource "numspot_load_balancer" "lbu" {
-  name = "elb-terraform-demo"
-  listeners = [{
-    load_balancer_port     = 3000
-    backend_port           = 3000
-    load_balancer_protocol = "TCP"
-  }]
-
-  subnets         = [numspot_subnet.subnet.id]
-  security_groups = [numspot_security_group.sg.id]
-  backend_vm_ids  = [numspot_vm.vm-1.id, numspot_vm.vm-2.id]
-
-  type = "internet-facing"
-
-  health_check = {
-    healthy_threshold   = 10
-    check_interval      = 30
-    path                = "/"
-    port                = 3000
-    protocol            = "HTTP"
-    timeout             = 5
-    unhealthy_threshold = 5
-  }
-
-  tags = [{
-    key   = "name"
-    value = "terraform-demo"
-  }]
-
-  depends_on = [numspot_vm.vm-1, numspot_vm.vm-2]
+resource "numspot_kubernetes_cluster" "kubernetes-cluster" {
+  cidr       = "10.20.0.0/16"
+  name       = "test-tf-kube"
+  profile    = "small"
+  version    = "1.34"
+  visibility = "EXTERNAL"
 }
 ```
 
-## Migrating from v1.8.x: security group inline rules
+## Migrating from v1.x
 
-Starting with v1.9.0, the `inbound_rules` and `outbound_rules` arguments of `numspot_security_group` have been removed.
-Rules are now managed with the dedicated `numspot_security_group_rule` resource (one resource per rule), following the same pattern as the AWS provider.
+Version 2.0.0 removes all compute and connectivity resources. Only the storage
+and managed-services surface remains: `numspot_bucket`, `numspot_kubernetes_cluster`,
+`numspot_kubernetes_nodepool`, `numspot_postgres_cluster` and `numspot_registry`.
 
-~> **Breaking change**: configurations using `inbound_rules` / `outbound_rules` on `numspot_security_group` fail with
-`Error: Unsupported argument` in v1.9.0. If you cannot migrate right away, pin the provider to `~> 1.8.1`.
+The following resources and data sources are removed:
 
-### Before (v1.8.x)
+- **Compute**: `numspot_vm`, `numspot_volume`, `numspot_snapshot`, `numspot_image`, `numspot_flexible_gpu`,
+  `numspot_nic`, `numspot_keypair`, `numspot_public_ip`, `numspot_server_certificate`,
+  `numspot_load_balancer`, `numspot_security_group`, `numspot_security_group_rule`,
+  `numspot_subnet`, `numspot_tags`, `numspot_vpc`, `numspot_openshift_cluster`
+- **Connectivity**: `numspot_vpn_connection`, `numspot_client_gateway`, `numspot_virtual_gateway`,
+  `numspot_internet_gateway`, `numspot_nat_gateway`, `numspot_route_table`,
+  `numspot_dhcp_options`, `numspot_compute_bridge`, `numspot_hybrid_bridge`
 
-```hcl
-resource "numspot_security_group" "sg" {
-  vpc_id      = numspot_vpc.vpc.id
-  name        = "sg"
-  description = "sg description"
-
-  inbound_rules = [{
-    from_port_range = 3000
-    to_port_range   = 3000
-    ip_protocol     = "tcp"
-  }]
-
-  outbound_rules = [{
-    from_port_range = -1
-    to_port_range   = -1
-    ip_protocol     = "Any"
-  }]
-}
-```
-
-### After (v1.9.0)
-
-```hcl
-resource "numspot_security_group" "sg" {
-  vpc_id      = numspot_vpc.vpc.id
-  name        = "security group terraform demo"
-  description = "security group terraform demo description"
-}
-
-resource "numspot_security_group_rule" "sg-inbound" {
-  security_group_id = numspot_security_group.sg.id
-  flow              = "Inbound"
-  from_port_range   = 3000
-  to_port_range     = 3000
-  ip_protocol       = "tcp"
-  ip_range          = "0.0.0.0/0"
-}
-
-resource "numspot_security_group_rule" "sg-outbound" {
-  security_group_id = numspot_security_group.sg.id
-  flow              = "Outbound"
-  from_port_range   = -1
-  to_port_range     = -1
-  ip_protocol       = "-1"
-  ip_range          = "0.0.0.0/0"
-}
-```
-
-Notes:
-
-- `flow` is required and takes `Inbound` or `Outbound`.
-- `ip_protocol` accepts `tcp`, `udp`, `icmp` or `-1` (all protocols); for `-1` use `-1` for both port ranges.
-- `numspot_security_group_rule` does not support `terraform import` yet.
+Configurations using them fail with `Error: Invalid resource type` in v2.
+If you cannot migrate right away, pin the provider to the v1.x line, which
+continues to receive fixes.
 
 <!-- schema generated by tfplugindocs -->
+
 ## Schema
 
 ### Optional
@@ -268,7 +96,6 @@ The following methods are supported, in this priority order:
 
 1. [Environment variables](#environment-variables)
 2. [Static credentials](#static-credentials)
-
 
 ### Environment variables
 
@@ -314,6 +141,7 @@ Since **Terraform** v0.14.0 [input variables](https://developer.hashicorp.com/te
 This feature could be used to init terraform provider without hardcoding credentials in Terraform config file.
 
 Example:
+
 ```hcl
 variable "numspot_host" {
   type    = string
@@ -352,13 +180,12 @@ provider "numspot" {
 In addition to [generic provider arguments](https://www.terraform.io/docs/configuration/providers.html) (e.g. `alias` and `version`), the following arguments are supported in the Numspot provider block:
 
 | Provider Argument | [Environment Variables](#environment-variables) | Description                                                                             |
-|-------------------|-------------------------------------------------|-----------------------------------------------------------------------------------------|
+| ----------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------- |
 | `numspot_host`    | `NUMSPOT_HOST`                                  | [Numspot API host](https://api.eu-west-2.numspot.com/)                                  |
 | `numspot_host_os` | `NUMSPOT_HOST_OS`                               | [Numspot API host OS](https://objectstorage.eu-west-2.numspot.com/)                     |
 | `client_id`       | `NUMSPOT_CLIENT_ID`                             | [Service account ID](https://console.eu-west-2.numspot.com/fr/iam/service-accounts)     |
 | `client_secret`   | `NUMSPOT_CLIENT_SECRET`                         | [Service account secret](https://console.eu-west-2.numspot.com/fr/iam/service-accounts) |
 | `space_id`        | `NUMSPOT_SPACE_ID`                              | [Space ID](https://console.eu-west-2.numspot.com/fr/iam/spaces)                         |
-
 
 ## Debugging
 

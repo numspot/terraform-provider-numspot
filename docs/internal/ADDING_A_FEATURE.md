@@ -110,7 +110,7 @@ plural: OrganisationRoles # TF plural + SDK plural lookup (ReadOrganisationRoles
 sdk_singular: "" # Optional: only for genuine name differences (e.g. DhcpOptionsSet) or
 sdk_plural: "" # to disambiguate an ambiguous normalized match; NOT for casing
 scope: organisation # space | organisation
-has_tags: false # resource supports tags
+has_tags: false # REJECTED in v2 (shared tags service removed) — must stay false
 is_async: false # resource has async states (pending → available)
 has_update: false # resource has Update beyond tags
 create_direct: true # Create returns JSON201 directly (no RetryRead after)
@@ -131,7 +131,7 @@ override is present.
 | Flag                          | Default               | `true`                                                                                                                                                                                                                | `false` / empty                                       |
 | ----------------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
 | `sdk_singular` / `sdk_plural` | `singular` / `plural` | SDK type name override (used for `api.<X>`). SDK lookups are case/separator-insensitive, so this is only needed for genuine name differences (e.g. `DhcpOptionsSet`) or to disambiguate an ambiguous normalized match | Derive from `singular` / `plural`                     |
-| `has_tags`                    | `false`               | Tags in serialize/mappingItemsValue, `<GoName>Tags()` helper, `Update<Resource>Tags()` in core                                                                                                                        | No tags                                               |
+| `has_tags`                    | `false`               | **Rejected in v2** (shared tags service removed) — validation fails if `true`                                                                                                                                         | No tags                                               |
 | `is_async`                    | `false`               | `pendingStates`/`targetStates`, `RetryRead<Resource>()`, Create polls until ready                                                                                                                                     | Sync: POST → JSON201 or POST → GET                    |
 | `has_update`                  | `false`               | `Update()` with tags diff + TODO for custom logic                                                                                                                                                                     | Empty `Update()`                                      |
 | `create_direct`               | `true`                | Create returns `JSON201` directly                                                                                                                                                                                     | Create calls `RetryRead` after POST                   |
@@ -146,10 +146,11 @@ override is present.
 | Profile               | `has_tags` | `is_async` | `has_update` | `create_direct` | Example                          |
 | --------------------- | ---------- | ---------- | ------------ | --------------- | -------------------------------- |
 | IAM sync              | false      | false      | false        | true            | Role, Permission, ServiceAccount |
-| Compute sync, no tags | false      | false      | false        | true            | Keypair                          |
-| Compute sync, tags    | true       | false      | true         | true            | (rare)                           |
-| Compute async, tags   | true       | true       | true         | false           | VPC, Subnet, Volume              |
+| Managed-service sync  | false      | false      | false        | true            | Bucket                           |
+| Managed-service async | false      | true       | true         | false           | Kubernetes Cluster               |
 | Data-source only      | false      | false      | false        | true            | Organisations                    |
+
+> `has_tags` must stay `false`: the shared tags service was removed in v2.
 
 For data-source only: set `has_resource: false`, `has_datasource: true`.
 
@@ -250,8 +251,7 @@ core:
     # Non-tag attribute updates. Each call is emitted in the generated Update,
     # gated on its when_changed fields, and passes args as literal Go expressions
     # after (ctx, r.Provider). `plan` and `state` are in scope; helpers can live
-    # in a hand-written helpers.go in the same package. Tag reconciliation
-    # (has_tags) is emitted automatically and separately.
+    # in a hand-written helpers.go in the same package.
     calls:
       - function_name: UpdateSubnetAttributes
         when_changed: [MapPublicIpOnLaunch] # fires when any listed field differs plan vs state
@@ -523,12 +523,10 @@ optionality:
     value: computed_optional # computed | computed_optional | optional | required
 ```
 
-`tags` is the universal case (set_nested, `computed_optional`, with `required`
-key/value). It is applied **automatically** for every `has_tags: true` resource —
-do **not** declare it under `sets:`/`optionality:`. Conversion runs before plan
-modifiers/validators so they see the final set type. A resource that _has_ tags
-must set `has_tags: true` even if its CRUD is hand-written, so the IR normalizes
-them consistently (e.g. `image`).
+Tags used to be normalized automatically for `has_tags: true` resources, but the
+shared tags service was removed in provider v2: `has_tags` is now **rejected**
+at descriptor validation. Declare tag attributes like any other set attribute
+(under `sets:`/`optionality:`) if a resource needs them.
 
 #### Synthetic attributes (provider-only, absent from the OAS)
 
@@ -580,9 +578,9 @@ resource schema from the datasource `items` element** (the per-instance read vie
 when the resource is missing and `no_request_body` is set — a recursive
 `datasource.Attribute -> resource.Attribute` conversion. Every synthesized
 attribute starts `computed` (the read schema is read-only); the usual
-`optionality:`/`plan_modifiers:`/`validators:`/`defaults:` blocks and `has_tags`
-normalization then mark the user-settable ones (e.g. `vpc_id`, `vm_id`, `nic_id`)
-and add their behavior. Nothing extra to declare beyond `no_request_body: true`
+`optionality:`/`plan_modifiers:`/`validators:`/`defaults:` blocks then mark the
+user-settable ones (e.g. `vpc_id`, `vm_id`, `nic_id`) and add their behavior.
+Nothing extra to declare beyond `no_request_body: true`
 plus those overrides; the first regen rewrites the committed `*_spec.json` (the
 attribute order follows `items`). Datasource-only item validators are dropped (the
 resource's are declared via `validators:`).
@@ -731,7 +729,8 @@ func deserializeCreateOrganisationRoleRequest(tf resource_organisation_role.Orga
 }
 ```
 
-For resources with tags, `serialize` also takes `ctx` + `diags`, and includes tags mapping.
+For resources with tags, `serialize` also takes `ctx` + `diags` (legacy v1
+pattern; no kept v2 resource uses tags).
 
 #### `datasource_<name>s.go` — 1-2 functions to fill
 
@@ -748,7 +747,7 @@ func mappingItemsValue(ctx context.Context, item api.OrganisationRole) (datasour
 }
 ```
 
-For datasources with tags, also fill `mappingTags()`.
+Tag mapping (`mappingTags()`) was a v1 pattern; no kept v2 datasource uses tags.
 
 #### `core/<name>.go` — usually no TODOs
 
@@ -1006,15 +1005,15 @@ data_sources:
         - organisationId
 ```
 
-### Example 2: VPC (async, tags, update)
+### Example 2: Kubernetes cluster (async, update)
 
 ```yaml
-name: vpc
-go_name: VPC
-singular: Vpc
-plural: Vpcs
+name: kubernetescluster
+go_name: KubernetesCluster
+singular: KubernetesCluster
+plural: KubernetesClusters
 scope: space
-has_tags: true
+has_tags: false
 is_async: true
 has_update: true
 create_direct: false

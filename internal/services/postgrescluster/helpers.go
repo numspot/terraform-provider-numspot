@@ -7,9 +7,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
-	"github.com/numspot/terraform-provider-numspot/internal/sdk/api"
-	"github.com/numspot/terraform-provider-numspot/internal/services/postgrescluster/datasource_postgres_cluster"
-	"github.com/numspot/terraform-provider-numspot/internal/services/postgrescluster/resource_postgres_cluster"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/sdk/api"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/services/postgrescluster/datasource_postgres_cluster"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/services/postgrescluster/resource_postgres_cluster"
 )
 
 const extensionsAttrName = "name"

@@ -9,11 +9,11 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 
-	"github.com/numspot/terraform-provider-numspot/internal/core"
-	"github.com/numspot/terraform-provider-numspot/internal/sdk/api"
-	"github.com/numspot/terraform-provider-numspot/internal/services"
-	"github.com/numspot/terraform-provider-numspot/internal/services/kubernetescluster/resource_kubernetes_cluster"
-	"github.com/numspot/terraform-provider-numspot/internal/utils"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/core"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/sdk/api"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/services"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/services/kubernetescluster/resource_kubernetes_cluster"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/utils"
 )
 
 var (

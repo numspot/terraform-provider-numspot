@@ -57,7 +57,7 @@ by `cmd/scaffold` / `cmd/inject-schema-overrides`.
 | Field                  | Type                      |   Default    | `true` emits                                                                                      |
 | ---------------------- | ------------------------- | :----------: | ------------------------------------------------------------------------------------------------- |
 | `scope`                | `space` \| `organisation` | — (required) | `provider.SpaceID` vs `provider.OrganisationID`.                                                  |
-| `has_tags`             | bool                      |   `false`    | Tags in serialize/items, `<GoName>Tags()`, `Update<Resource>Tags()`, and IR `tags` normalization. |
+| `has_tags`             | bool                      |   `false`    | **Rejected in v2** — the shared tags service was removed; validation fails with a clear error.    |
 | `is_async`             | bool                      |   `false`    | `pendingStates`/`targetStates`, `RetryRead<Resource>()`, Create polls until ready.                |
 | `has_update`           | bool                      |   `false`    | `Update()` with tags diff + any `core.update.calls`.                                              |
 | `create_direct`        | bool                      |    `true`    | Create returns `JSON201` directly; `false` → Create calls `RetryRead` after POST.                 |

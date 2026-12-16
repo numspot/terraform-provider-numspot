@@ -8,9 +8,9 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/numspot/terraform-provider-numspot/internal/client"
-	"github.com/numspot/terraform-provider-numspot/internal/sdk/api"
-	"github.com/numspot/terraform-provider-numspot/internal/utils"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/client"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/sdk/api"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/utils"
 )
 
 // kubernetesNodePoolCreateRetryTimeout is the default timeout for waiting until

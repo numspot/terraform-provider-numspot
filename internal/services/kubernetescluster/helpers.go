@@ -3,7 +3,7 @@ package kubernetescluster
 import (
 	"time"
 
-	"github.com/numspot/terraform-provider-numspot/internal/services/kubernetescluster/resource_kubernetes_cluster"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/services/kubernetescluster/resource_kubernetes_cluster"
 )
 
 // createTimeout extracts the optional create timeout from the synthetic

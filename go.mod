@@ -1,4 +1,4 @@
-module github.com/numspot/terraform-provider-numspot
+module github.com/numspot/terraform-provider-numspot/v2
 
 go 1.27
 

@@ -9,7 +9,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-go/tfprotov6"
 	"github.com/stretchr/testify/require"
 
-	"github.com/numspot/terraform-provider-numspot/internal/provider"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/provider"
 )
 
 // ProtoV6ProviderFactoriesType handles proto v6 provider factories type.

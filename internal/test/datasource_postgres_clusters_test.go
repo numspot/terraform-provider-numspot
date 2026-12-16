@@ -11,7 +11,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 	"github.com/stretchr/testify/require"
 
-	"github.com/numspot/terraform-provider-numspot/internal/acctest"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/acctest"
 )
 
 func TestAccPostgresClustersDatasource(t *testing.T) {

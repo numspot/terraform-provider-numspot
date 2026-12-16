@@ -11,7 +11,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/numspot/terraform-provider-numspot/internal/cli/ui"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/cli/ui"
 )
 
 // errAuditUnresolvedMappings is returned when the scaffold audit finds

@@ -12,36 +12,13 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
-	"github.com/numspot/terraform-provider-numspot/internal/client"
-	"github.com/numspot/terraform-provider-numspot/internal/services/bucket"
-	"github.com/numspot/terraform-provider-numspot/internal/services/clientgateway"
-	"github.com/numspot/terraform-provider-numspot/internal/services/computebridge"
-	"github.com/numspot/terraform-provider-numspot/internal/services/dhcpoptions"
-	"github.com/numspot/terraform-provider-numspot/internal/services/flexiblegpu"
-	"github.com/numspot/terraform-provider-numspot/internal/services/hybridbridge"
-	"github.com/numspot/terraform-provider-numspot/internal/services/image"
-	"github.com/numspot/terraform-provider-numspot/internal/services/internetgateway"
-	"github.com/numspot/terraform-provider-numspot/internal/services/keypair"
-	"github.com/numspot/terraform-provider-numspot/internal/services/kubernetescluster"
-	"github.com/numspot/terraform-provider-numspot/internal/services/kubernetesnodepool"
-	"github.com/numspot/terraform-provider-numspot/internal/services/loadbalancer"
-	"github.com/numspot/terraform-provider-numspot/internal/services/natgateway"
-	"github.com/numspot/terraform-provider-numspot/internal/services/nic"
-	"github.com/numspot/terraform-provider-numspot/internal/services/postgrescluster"
-	"github.com/numspot/terraform-provider-numspot/internal/services/publicip"
-	"github.com/numspot/terraform-provider-numspot/internal/services/registry"
-	"github.com/numspot/terraform-provider-numspot/internal/services/routetable"
-	"github.com/numspot/terraform-provider-numspot/internal/services/secret"
-	"github.com/numspot/terraform-provider-numspot/internal/services/securitygroup"
-	"github.com/numspot/terraform-provider-numspot/internal/services/securitygrouprule"
-	"github.com/numspot/terraform-provider-numspot/internal/services/servercertificate"
-	"github.com/numspot/terraform-provider-numspot/internal/services/snapshot"
-	"github.com/numspot/terraform-provider-numspot/internal/services/subnet"
-	"github.com/numspot/terraform-provider-numspot/internal/services/virtualgateway"
-	"github.com/numspot/terraform-provider-numspot/internal/services/vm"
-	"github.com/numspot/terraform-provider-numspot/internal/services/volume"
-	"github.com/numspot/terraform-provider-numspot/internal/services/vpc"
-	"github.com/numspot/terraform-provider-numspot/internal/services/vpnconnection"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/client"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/services/bucket"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/services/kubernetescluster"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/services/kubernetesnodepool"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/services/postgrescluster"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/services/registry"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/services/secret"
 )
 
 // NumspotProviderModel handles numspot provider model.
@@ -320,29 +297,8 @@ func (p *numspotProvider) Metadata(_ context.Context, _ provider.MetadataRequest
 // DataSources returns the available data sources.
 func (p *numspotProvider) DataSources(_ context.Context) []func() datasource.DataSource {
 	return []func() datasource.DataSource{
-		loadbalancer.NewLoadBalancersDataSource,
-		dhcpoptions.NewDHCPOptionsDataSource,
-		volume.NewVolumesDataSource,
-		vpc.NewVPCsDataSource,
-		subnet.NewSubnetsDataSource,
-		publicip.NewPublicIpsDataSource,
-		nic.NewNicsDataSource,
-		natgateway.NewNatGatewaysDataSource,
-		internetgateway.NewInternetGatewaysDataSource,
-		snapshot.NewSnapshotsDataSource,
-		keypair.NewKeypairsDataSource,
-		securitygroup.NewSecurityGroupsDataSource,
-		routetable.NewRouteTablesDataSource,
-		vm.NewVMsDataSource,
-		flexiblegpu.NewFlexibleGpusDataSource,
 		bucket.NewBucketsDataSource,
-		clientgateway.NewClientGatewaysDataSource,
-		virtualgateway.NewVirtualGatewaysDataSource,
-		vpnconnection.NewVpnConnectionsDataSource,
-		computebridge.NewComputeBridgesDataSource,
-		hybridbridge.NewHybridBridgesDataSource,
 		kubernetesnodepool.NewKubernetesNodepoolsDataSource,
-		servercertificate.NewServerCertificatesDataSource,
 		postgrescluster.NewPostgresClustersDataSource,
 		kubernetescluster.NewKubernetesClustersDataSource,
 		registry.NewRegistriesDataSource,
@@ -353,30 +309,7 @@ func (p *numspotProvider) DataSources(_ context.Context) []func() datasource.Dat
 // Resources returns the available resources.
 func (p *numspotProvider) Resources(_ context.Context) []func() resource.Resource {
 	return []func() resource.Resource{
-		flexiblegpu.NewFlexibleGpuResource,
-		image.NewImageResource,
-		internetgateway.NewInternetGatewayResource,
-		loadbalancer.NewLoadBalancerResource,
-		natgateway.NewNatGatewayResource,
-		vpc.NewVPCResource,
-		nic.NewNicResource,
-		publicip.NewPublicIpResource,
-		routetable.NewRouteTableResource,
-		securitygroup.NewSecurityGroupResource,
-		securitygrouprule.NewSecurityGroupRuleResource,
-		snapshot.NewSnapshotResource,
-		subnet.NewSubnetResource,
-		volume.NewVolumeResource,
-		vm.NewVMResource,
-		keypair.NewKeypairResource,
-		dhcpoptions.NewDhcpOptionsResource,
-		servercertificate.NewServerCertificateResource,
 		bucket.NewBucketResource,
-		clientgateway.NewClientGatewayResource,
-		virtualgateway.NewVirtualGatewayResource,
-		vpnconnection.NewVpnConnectionResource,
-		computebridge.NewComputeBridgeResource,
-		hybridbridge.NewHybridBridgeResource,
 		kubernetescluster.NewKubernetesClusterResource,
 		kubernetesnodepool.NewKubernetesNodepoolResource,
 		postgrescluster.NewPostgresClusterResource,

@@ -13,7 +13,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
 
-	"github.com/numspot/terraform-provider-numspot/internal/sdk/api"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/sdk/api"
 )
 
 type (

@@ -8,7 +8,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/stretchr/testify/require"
 
-	"github.com/numspot/terraform-provider-numspot/internal/acctest"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/acctest"
 )
 
 // TestAccSecretResource validates the numspot_secret resource lifecycle and

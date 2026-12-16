@@ -8,7 +8,7 @@ Terraform provider to provision and manage [Numspot Cloud](https://numspot.com/)
 [![Security](https://github.com/numspot/terraform-provider-numspot/actions/workflows/security.yml/badge.svg)](https://github.com/numspot/terraform-provider-numspot/actions/workflows/security.yml)
 [![Release](https://img.shields.io/github/v/release/numspot/terraform-provider-numspot?sort=semver&label=release)](https://github.com/numspot/terraform-provider-numspot/releases)
 [![Terraform Registry](https://img.shields.io/badge/Terraform%20Registry-numspot%2Fnumspot-844FBA?logo=terraform&logoColor=white)](https://registry.terraform.io/providers/numspot/numspot/latest/docs)
-[![Go Reference](https://pkg.go.dev/badge/github.com/numspot/terraform-provider-numspot.svg)](https://pkg.go.dev/github.com/numspot/terraform-provider-numspot)
+[![Go Reference](https://pkg.go.dev/badge/github.com/numspot/terraform-provider-numspot/v2.svg)](https://pkg.go.dev/github.com/numspot/terraform-provider-numspot/v2)
 [![License: MPL-2.0](https://img.shields.io/badge/License-MPL--2.0-blue.svg)](LICENSE)
 
 </div>
@@ -16,8 +16,8 @@ Terraform provider to provision and manage [Numspot Cloud](https://numspot.com/)
 ## About
 
 The Numspot provider allows Terraform to manage [Numspot Cloud](https://numspot.com/) resources:
-compute, networking, storage, security and more — declared as code, versioned with your
-infrastructure, and applied through the standard Terraform workflow.
+storage, managed services (Kubernetes, PostgreSQL, Container Registry) and more — declared as
+code, versioned with your infrastructure, and applied through the standard Terraform workflow.
 
 Full provider documentation, including every resource and data source reference, lives in the
 [Terraform Registry](https://registry.terraform.io/providers/numspot/numspot/latest/docs).
@@ -39,13 +39,8 @@ terraform {
 
 provider "numspot" {}
 
-resource "numspot_vpc" "vpc" {
-  ip_range = "10.0.0.0/16"
-
-  tags = [{
-    key   = "name"
-    value = "terraform-demo"
-  }]
+resource "numspot_bucket" "bucket" {
+  name = "bucket-name"
 }
 ```
 

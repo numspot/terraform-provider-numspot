@@ -7,9 +7,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
-	"github.com/numspot/terraform-provider-numspot/internal/client"
-	"github.com/numspot/terraform-provider-numspot/internal/core"
-	"github.com/numspot/terraform-provider-numspot/internal/services/secret/resource_secret"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/client"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/core"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/services/secret/resource_secret"
 )
 
 // readAdminToken fetches the Secret administrator token via
