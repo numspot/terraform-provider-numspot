@@ -28,7 +28,7 @@ resource "numspot_kubernetes_cluster" "terraform_kubernetes_cluster_acctest" {
   cidr       = "10.10.0.0/16"
   name       = "terraform-kubernetes-cluster-test"
   profile    = "xsmall"
-  version    = "1.34"
+  version    = "1.35"
   visibility = "EXTERNAL"
 }
 

@@ -673,7 +673,6 @@ const (
 
 // Defines values for KubernetesClusterCreateVersion.
 const (
-	N134 KubernetesClusterCreateVersion = "1.34"
 	N135 KubernetesClusterCreateVersion = "1.35"
 	N136 KubernetesClusterCreateVersion = "1.36"
 )
