@@ -8,11 +8,11 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
-	"github.com/numspot/terraform-provider-numspot/internal/core"
-	"github.com/numspot/terraform-provider-numspot/internal/sdk/api"
-	"github.com/numspot/terraform-provider-numspot/internal/services"
-	"github.com/numspot/terraform-provider-numspot/internal/services/kubernetescluster/datasource_kubernetes_cluster"
-	"github.com/numspot/terraform-provider-numspot/internal/utils"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/core"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/sdk/api"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/services"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/services/kubernetescluster/datasource_kubernetes_cluster"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/utils"
 )
 
 var _ datasource.DataSource = &kubernetesclustersDataSource{}

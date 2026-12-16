@@ -12,9 +12,9 @@ import (
 	"github.com/deepmap/oapi-codegen/pkg/securityprovider"
 	"github.com/google/uuid"
 
-	"github.com/numspot/terraform-provider-numspot/internal/sdk/api"
-	"github.com/numspot/terraform-provider-numspot/internal/sdk/objectstorage"
-	"github.com/numspot/terraform-provider-numspot/internal/utils"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/sdk/api"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/sdk/objectstorage"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/utils"
 )
 
 var (

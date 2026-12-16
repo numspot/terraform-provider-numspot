@@ -3,7 +3,7 @@ package main
 import (
 	"context"
 
-	"github.com/numspot/terraform-provider-numspot/cmd/app"
+	"github.com/numspot/terraform-provider-numspot/v2/cmd/app"
 )
 
 const (

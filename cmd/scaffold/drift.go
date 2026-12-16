@@ -13,7 +13,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/numspot/terraform-provider-numspot/internal/cli/ui"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/cli/ui"
 )
 
 var (

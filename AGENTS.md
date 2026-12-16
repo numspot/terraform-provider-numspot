@@ -31,7 +31,7 @@ Descriptor fields: [docs/internal/DESCRIPTOR.md](docs/internal/DESCRIPTOR.md).
 
 ## Key commands
 
-Most generation targets take `RESOURCE_NAME=<folder>` (e.g. `vpc`, `dhcpoptions`).
+Most generation targets take `RESOURCE_NAME=<folder>` (e.g. `bucket`, `kubernetescluster`).
 Full list: [docs/internal/COMMANDS.md](docs/internal/COMMANDS.md).
 
 | Command                                   | What it does                                                                    |
@@ -140,14 +140,10 @@ generated files clean while still letting the descriptor drive generation.
   type (e.g. `*api.Vm`), and `diags *diag.Diagnostics`; they return TF types
   (`types.String`, `types.Set`, ...) or `api.*` request bodies. Be nil-safe on
   pointers and return typed nulls (`types.StringNull()`) rather than panicking.
-- **Examples.**
-  - [internal/services/vm/helpers.go](internal/services/vm/helpers.go) — derived
-    sets, scalar->list mirroring, create/update body builders.
-  - [internal/services/loadbalancer/helpers.go](internal/services/loadbalancer/helpers.go)
-    — divergent create vs read types, default health check, single-listener
-    extraction.
-  - [internal/services/securitygrouprule/helpers.go](internal/services/securitygrouprule/helpers.go)
-    — tiny derived-id and first-element getters that defer to `core`.
+- **Examples.** The v1-era helper showcases (`vm`, `loadbalancer`,
+  `securitygrouprule`) were removed with the compute/connectivity services in
+  v2; refer to the kept services (`bucket`, `kubernetescluster`,
+  `postgrescluster`, `registry`) for current mapping patterns.
 - **Rules.**
   - Every `mapping_overrides` entry must carry a `reason` — `make audit` fails
     otherwise.

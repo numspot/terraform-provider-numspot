@@ -14,7 +14,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/retry"
 
-	"github.com/numspot/terraform-provider-numspot/internal/sdk/api"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/sdk/api"
 )
 
 // TfRequestResp handles TF request response.

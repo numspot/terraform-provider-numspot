@@ -3,7 +3,7 @@ package kubernetesnodepool
 import (
 	"time"
 
-	"github.com/numspot/terraform-provider-numspot/internal/services/kubernetesnodepool/resource_kubernetes_nodepool"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/services/kubernetesnodepool/resource_kubernetes_nodepool"
 )
 
 // createTimeout extracts the optional create timeout from the synthetic

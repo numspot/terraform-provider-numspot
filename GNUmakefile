@@ -103,8 +103,8 @@ bump-oas-os:
 # Generate the Terraform schema JSON from the OAS spec, then generate
 # the framework resource/datasource Go scaffolding.
 #
-# Usage: make generate-spec RESOURCE_NAME=vpc
-#        make generate-framework RESOURCE_NAME=vpc
+# Usage: make generate-spec RESOURCE_NAME=bucket
+#        make generate-framework RESOURCE_NAME=bucket
 
 SPEC_YAML  := internal/services/$(RESOURCE_NAME)/$(RESOURCE_NAME)_spec.yaml
 SPEC_JSON  := internal/services/$(RESOURCE_NAME)/$(RESOURCE_NAME)_spec.json

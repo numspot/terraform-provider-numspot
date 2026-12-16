@@ -9,7 +9,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/provider"
 	"github.com/hashicorp/terraform-plugin-framework/providerserver"
 
-	numspot "github.com/numspot/terraform-provider-numspot/internal/provider"
+	numspot "github.com/numspot/terraform-provider-numspot/v2/internal/provider"
 )
 
 type terraformServe func(ctx context.Context, providerFunc func() provider.Provider, opts providerserver.ServeOpts) error

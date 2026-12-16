@@ -6,7 +6,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 
-	"github.com/numspot/terraform-provider-numspot/internal/client"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/client"
 )
 
 // ConfigureProviderDatasource handles configure provider datasource.

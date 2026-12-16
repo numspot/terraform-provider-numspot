@@ -41,7 +41,6 @@ func TestDescriptorValidate(t *testing.T) {
 			name: "update calls with sibling unless_changed are valid",
 			descriptor: func() *Descriptor {
 				d := baseDescriptor()
-				d.HasTags = true
 				d.Core.Update.Calls = []CoreUpdateCall{
 					{
 						FunctionName:  "UpdateVMSecurityGroups",
@@ -97,14 +96,9 @@ func TestDescriptorValidate(t *testing.T) {
 			wantErr: errDescriptorReadIfUnchangedWithoutUpdate,
 		},
 		{
-			name: "read_if_unchanged with has_tags only is valid",
-			descriptor: func() *Descriptor {
-				d := baseDescriptor()
-				d.HasUpdate = false
-				d.HasTags = true
-				d.Core.Update.ReadIfUnchanged = true
-				return d
-			}(),
+			name:       "has_tags is rejected",
+			descriptor: func() *Descriptor { d := baseDescriptor(); d.HasTags = true; return d }(),
+			wantErr:    errDescriptorHasTagsRemoved,
 		},
 		{
 			name: "read_if_unchanged with calls only is valid",
@@ -121,10 +115,9 @@ func TestDescriptorValidate(t *testing.T) {
 			}(),
 		},
 		{
-			name: "read_if_unchanged with calls and has_tags is valid",
+			name: "read_if_unchanged with calls is valid",
 			descriptor: func() *Descriptor {
 				d := baseDescriptor()
-				d.HasTags = true
 				d.Core.Update.ReadIfUnchanged = true
 				d.Core.Update.Calls = []CoreUpdateCall{
 					{

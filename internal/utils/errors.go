@@ -5,7 +5,7 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/numspot/terraform-provider-numspot/internal/sdk/api"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/sdk/api"
 )
 
 // errAPIError is the static sentinel for API error responses.

@@ -129,7 +129,7 @@ func TestCheckRetryConditionCreate(t *testing.T) {
 }
 
 // TestCheckRetryConditionForbiddenIsNotSuccess is the focused regression test
-// for the provider crash on numspot_vpc create: a 403 used to stop the retry
+// for the provider crash on a resource create: a 403 used to stop the retry
 // loop as a success, then the caller panicked dereferencing a nil JSON201.
 func TestCheckRetryConditionForbiddenIsNotSuccess(t *testing.T) {
 	t.Parallel()

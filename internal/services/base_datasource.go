@@ -5,7 +5,7 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 
-	"github.com/numspot/terraform-provider-numspot/internal/client"
+	"github.com/numspot/terraform-provider-numspot/v2/internal/client"
 )
 
 // BaseDataSource is the Terraform data source implementation.
