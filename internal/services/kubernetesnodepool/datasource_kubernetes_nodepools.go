@@ -85,6 +85,7 @@ func mappingItemsValue(ctx context.Context, item *api.KubernetesNodePool) (datas
 			"replicas_available": utils.FromIntToTfInt64(item.ReplicasAvailable),
 			"root_disk":          mappingRootDisk(ctx, &item.RootDisk, &diags),
 			"status":             mappingStatu(ctx, &item.Status, &diags),
+			"taints":             mappingTaints(ctx, item, &diags),
 			"vm_id":              types.StringPointerValue(item.VmId),
 			"vm_state":           types.StringPointerValue(item.VmState),
 		},
@@ -124,4 +125,31 @@ func mappingStatu(ctx context.Context, item *api.KubernetesStatus, diags *diag.D
 	obj, d2 := value.ToObjectValue(ctx)
 	diags.Append(d2...)
 	return obj
+}
+
+func mappingTaint(ctx context.Context, item *api.KubernetesTaint) (datasource_kubernetes_nodepool.TaintsValue, diag.Diagnostics) {
+	var diags diag.Diagnostics
+	value, d := datasource_kubernetes_nodepool.NewTaintsValue(datasource_kubernetes_nodepool.TaintsValue{}.AttributeTypes(ctx), map[string]attr.Value{
+		"effect": types.StringValue(string(item.Effect)),
+		"key":    types.StringValue(item.Key),
+		"value":  types.StringPointerValue(item.Value),
+	})
+	diags.Append(d...)
+	return value, diags
+}
+
+func mappingTaints(ctx context.Context, item *api.KubernetesNodePool, diags *diag.Diagnostics) types.List {
+	if item.Taints == nil {
+		return types.ListNull(datasource_kubernetes_nodepool.TaintsValue{}.Type(ctx))
+	}
+	items, serializeDiags := utils.SerializeDatasourceItems(ctx, item.Taints, mappingTaint)
+	if serializeDiags.HasError() {
+		diags.Append(serializeDiags...)
+		return types.ListNull(datasource_kubernetes_nodepool.TaintsValue{}.Type(ctx))
+	}
+	listValueItems := utils.CreateListValueItems(ctx, items, &serializeDiags)
+	if serializeDiags.HasError() {
+		diags.Append(serializeDiags...)
+	}
+	return listValueItems
 }

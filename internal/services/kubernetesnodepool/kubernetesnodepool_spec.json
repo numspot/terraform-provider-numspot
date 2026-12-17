@@ -130,6 +130,38 @@
 										}
 									},
 									{
+										"name": "taints",
+										"list_nested": {
+											"computed_optional_required": "computed",
+											"nested_object": {
+												"attributes": [
+													{
+														"name": "effect",
+														"string": {
+															"computed_optional_required": "computed",
+															"description": "Effect of the taint."
+														}
+													},
+													{
+														"name": "key",
+														"string": {
+															"computed_optional_required": "computed",
+															"description": "Taint key. Optional DNS subdomain prefix (max 253 chars) followed by a qualified name (max 63 chars), separated by a `/`. Prefixes under k8s.io and kubernetes.io are reserved for Kubernetes and rejected by the API."
+														}
+													},
+													{
+														"name": "value",
+														"string": {
+															"computed_optional_required": "computed",
+															"description": "Taint value."
+														}
+													}
+												]
+											},
+											"description": "Taints applied to every node of the pool. Always present, an empty array when the pool has no taints."
+										}
+									},
+									{
 										"name": "vm_id",
 										"string": {
 											"computed_optional_required": "computed",
@@ -411,6 +443,137 @@
 												}
 											}
 										]
+									}
+								}
+							]
+						}
+					},
+					{
+						"name": "taints",
+						"set_nested": {
+							"computed_optional_required": "optional",
+							"nested_object": {
+								"attributes": [
+									{
+										"name": "effect",
+										"string": {
+											"computed_optional_required": "required",
+											"description": "Effect of the taint.",
+											"validators": [
+												{
+													"custom": {
+														"imports": [
+															{
+																"path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+															}
+														],
+														"schema_definition": "stringvalidator.OneOf(\n\"NoSchedule\",\n\"PreferNoSchedule\",\n)"
+													}
+												}
+											]
+										}
+									},
+									{
+										"name": "key",
+										"string": {
+											"computed_optional_required": "required",
+											"description": "Taint key. Optional DNS subdomain prefix (max 253 chars) followed by a qualified name (max 63 chars), separated by a `/`. Prefixes under k8s.io and kubernetes.io are reserved for Kubernetes and rejected by the API.",
+											"validators": [
+												{
+													"custom": {
+														"imports": [
+															{
+																"path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+															}
+														],
+														"schema_definition": "stringvalidator.LengthBetween(1, 317)"
+													}
+												},
+												{
+													"custom": {
+														"imports": [
+															{
+																"path": "regexp"
+															},
+															{
+																"path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+															}
+														],
+														"schema_definition": "stringvalidator.RegexMatches(regexp.MustCompile(\"^([a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?(\\\\.[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?)*\\\\/)?([A-Za-z0-9][-A-Za-z0-9_.]{0,61})?[A-Za-z0-9]$\"), \"\")"
+													}
+												}
+											]
+										}
+									},
+									{
+										"name": "value",
+										"string": {
+											"computed_optional_required": "optional",
+											"description": "Taint value.",
+											"validators": [
+												{
+													"custom": {
+														"imports": [
+															{
+																"path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+															}
+														],
+														"schema_definition": "stringvalidator.LengthAtMost(63)"
+													}
+												},
+												{
+													"custom": {
+														"imports": [
+															{
+																"path": "regexp"
+															},
+															{
+																"path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+															}
+														],
+														"schema_definition": "stringvalidator.RegexMatches(regexp.MustCompile(\"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$\"), \"\")"
+													}
+												}
+											]
+										}
+									}
+								]
+							},
+							"description": "Taints applied to every node of the node pool",
+							"plan_modifiers": [
+								{
+									"custom": {
+										"imports": [
+											{
+												"path": "github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+											},
+											{
+												"path": "github.com/hashicorp/terraform-plugin-framework/resource/schema/setplanmodifier"
+											}
+										],
+										"schema_definition": "setplanmodifier.RequiresReplace()"
+									}
+								}
+							],
+							"validators": [
+								{
+									"custom": {
+										"imports": [
+											{
+												"path": "github.com/hashicorp/terraform-plugin-framework-validators/setvalidator"
+											}
+										],
+										"schema_definition": "setvalidator.SizeAtMost(4)"
+									}
+								},
+								{
+									"custom": {
+										"imports": [
+											{
+												"path": "github.com/hashicorp/terraform-plugin-framework-validators/setvalidator"
+											}
+										],
+										"schema_definition": "setvalidator.SizeAtLeast(1)"
 									}
 								}
 							]

@@ -709,6 +709,12 @@ const (
 	KubernetesStatusStateRUNNING  KubernetesStatusState = "RUNNING"
 )
 
+// Defines values for KubernetesTaintEffect.
+const (
+	NoSchedule       KubernetesTaintEffect = "NoSchedule"
+	PreferNoSchedule KubernetesTaintEffect = "PreferNoSchedule"
+)
+
 // Defines values for KubernetesVisibility.
 const (
 	KubernetesVisibilityEXTERNAL KubernetesVisibility = "EXTERNAL"
@@ -3893,6 +3899,9 @@ type KubernetesNodePool struct {
 	RootDisk          KubernetesNodePoolDisk `json:"rootDisk"`
 	Status            KubernetesStatus       `json:"status"`
 
+	// Taints Taints applied to every node of the pool. Always present, an empty array when the pool has no taints.
+	Taints []KubernetesTaint `json:"taints"`
+
 	// VmId Observed virtual machine id of the pool's machines (e.g. i-422964f6). Omitted until the status import materializes, for legacy pools, or until the pool's addon is reconciled.
 	VmId *string `json:"vmId,omitempty"`
 
@@ -3921,6 +3930,9 @@ type KubernetesNodePoolCreate struct {
 	// Replicas Desired number of this node replicas.
 	Replicas *int                   `json:"replicas,omitempty"`
 	RootDisk KubernetesNodePoolDisk `json:"rootDisk"`
+
+	// Taints Taints applied to every node of the node pool
+	Taints *[]KubernetesTaint `json:"taints,omitempty"`
 }
 
 // KubernetesNodePoolDisk defines model for KubernetesNodePoolDisk.
@@ -3963,6 +3975,21 @@ type KubernetesStatusReason string
 
 // KubernetesStatusState defines model for KubernetesStatus.State.
 type KubernetesStatusState string
+
+// KubernetesTaint Taint applied to every node of the node pool.
+type KubernetesTaint struct {
+	// Effect Effect of the taint.
+	Effect KubernetesTaintEffect `json:"effect"`
+
+	// Key Taint key. Optional DNS subdomain prefix (max 253 chars) followed by a qualified name (max 63 chars), separated by a `/`. Prefixes under k8s.io and kubernetes.io are reserved for Kubernetes and rejected by the API with a dedicated error (see validateTaints).
+	Key string `json:"key"`
+
+	// Value Taint value.
+	Value *string `json:"value,omitempty"`
+}
+
+// KubernetesTaintEffect Effect of the taint.
+type KubernetesTaintEffect string
 
 // KubernetesVersions defines model for KubernetesVersions.
 type KubernetesVersions struct {

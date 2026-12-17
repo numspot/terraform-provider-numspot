@@ -61,6 +61,7 @@ This list is documentation only — the source of truth is the domain registry
 - `name` (String) A string that inherits rules from StrictSlug: lowercase letters, digits, hyphens, and underscores, and must start and end with a letter or digit.
 - `node_pool_id` (String) Identifier of the Cluster
 - `replicas` (Number) Desired number of this node replicas.
+- `taints` (Attributes Set) Taints applied to every node of the node pool (see [below for nested schema](#nestedatt--taints))
 - `timeouts` (Attributes) (see [below for nested schema](#nestedatt--timeouts))
 
 ### Read-Only
@@ -91,6 +92,19 @@ Required:
 
 - `max` (Number)
 - `min` (Number)
+
+
+<a id="nestedatt--taints"></a>
+### Nested Schema for `taints`
+
+Required:
+
+- `effect` (String) Effect of the taint.
+- `key` (String) Taint key. Optional DNS subdomain prefix (max 253 chars) followed by a qualified name (max 63 chars), separated by a `/`. Prefixes under k8s.io and kubernetes.io are reserved for Kubernetes and rejected by the API.
+
+Optional:
+
+- `value` (String) Taint value.
 
 
 <a id="nestedatt--timeouts"></a>
