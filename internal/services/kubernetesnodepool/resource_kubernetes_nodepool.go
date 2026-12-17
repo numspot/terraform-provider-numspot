@@ -6,6 +6,7 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
+	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
@@ -50,10 +51,8 @@ func (r *kubernetesNodepoolResource) ImportState(ctx context.Context, request re
 		response.Diagnostics.AddError("invalid import ID format", "expected format: cluster_id/id")
 		return
 	}
-	response.Diagnostics.Append(response.State.Set(ctx, &resource_kubernetes_nodepool.KubernetesNodepoolModel{
-		ClusterId: types.StringValue(parts[0]),
-		Id:        types.StringValue(parts[1]),
-	})...)
+	response.Diagnostics.Append(response.State.SetAttribute(ctx, path.Root("cluster_id"), parts[0])...)
+	response.Diagnostics.Append(response.State.SetAttribute(ctx, path.Root("id"), parts[1])...)
 }
 
 // Create creates the resource.

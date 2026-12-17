@@ -21,6 +21,9 @@ import (
 	"github.com/numspot/terraform-provider-numspot/v2/internal/services/tags"
 	{{- end}}
 
+	{{- if .ParentKeyImport}}
+	"github.com/hashicorp/terraform-plugin-framework/path"
+	{{- end}}
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
@@ -65,10 +68,8 @@ func (r *{{.ResourceStructName}}) ImportState(ctx context.Context, request resou
 		response.Diagnostics.AddError("invalid import ID format", "expected format: {{.ParentKeyTFName}}/id")
 		return
 	}
-	response.Diagnostics.Append(response.State.Set(ctx, &{{.ResourceModelPackage}}.{{.Singular}}Model{
-		{{.ParentKeyField}}: types.StringValue(parts[0]),
-		Id:                  types.StringValue(parts[1]),
-	})...)
+	response.Diagnostics.Append(response.State.SetAttribute(ctx, path.Root("{{.ParentKeyTFName}}"), parts[0])...)
+	response.Diagnostics.Append(response.State.SetAttribute(ctx, path.Root("id"), parts[1])...)
 }
 {{- else if .NoImport}}
 
