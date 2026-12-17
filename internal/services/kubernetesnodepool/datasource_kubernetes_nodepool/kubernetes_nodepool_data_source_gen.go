@@ -117,6 +117,35 @@ func KubernetesNodepoolDataSourceSchema(ctx context.Context) schema.Schema {
 							},
 							Computed: true,
 						},
+						"taints": schema.ListNestedAttribute{
+							NestedObject: schema.NestedAttributeObject{
+								Attributes: map[string]schema.Attribute{
+									"effect": schema.StringAttribute{
+										Computed:            true,
+										Description:         "Effect of the taint.",
+										MarkdownDescription: "Effect of the taint.",
+									},
+									"key": schema.StringAttribute{
+										Computed:            true,
+										Description:         "Taint key. Optional DNS subdomain prefix (max 253 chars) followed by a qualified name (max 63 chars), separated by a `/`. Prefixes under k8s.io and kubernetes.io are reserved for Kubernetes and rejected by the API with a dedicated error (see validateTaints).",
+										MarkdownDescription: "Taint key. Optional DNS subdomain prefix (max 253 chars) followed by a qualified name (max 63 chars), separated by a `/`. Prefixes under k8s.io and kubernetes.io are reserved for Kubernetes and rejected by the API with a dedicated error (see validateTaints).",
+									},
+									"value": schema.StringAttribute{
+										Computed:            true,
+										Description:         "Taint value.",
+										MarkdownDescription: "Taint value.",
+									},
+								},
+								CustomType: TaintsType{
+									ObjectType: types.ObjectType{
+										AttrTypes: TaintsValue{}.AttributeTypes(ctx),
+									},
+								},
+							},
+							Computed:            true,
+							Description:         "Taints applied to every node of the pool. Always present, an empty array when the pool has no taints.",
+							MarkdownDescription: "Taints applied to every node of the pool. Always present, an empty array when the pool has no taints.",
+						},
 						"vm_id": schema.StringAttribute{
 							Computed:            true,
 							Description:         "Observed virtual machine id of the pool's machines (e.g. i-422964f6). Omitted until the status import materializes, for legacy pools, or until the pool's addon is reconciled.",
@@ -368,6 +397,24 @@ func (t ItemsType) ValueFromObject(ctx context.Context, in basetypes.ObjectValue
 			fmt.Sprintf(`status expected to be basetypes.ObjectValue, was: %T`, statusAttribute))
 	}
 
+	taintsAttribute, ok := attributes["taints"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`taints is missing from object`)
+
+		return nil, diags
+	}
+
+	taintsVal, ok := taintsAttribute.(basetypes.ListValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`taints expected to be basetypes.ListValue, was: %T`, taintsAttribute))
+	}
+
 	vmIdAttribute, ok := attributes["vm_id"]
 
 	if !ok {
@@ -420,6 +467,7 @@ func (t ItemsType) ValueFromObject(ctx context.Context, in basetypes.ObjectValue
 		ReplicasAvailable: replicasAvailableVal,
 		RootDisk:          rootDiskVal,
 		Status:            statusVal,
+		Taints:            taintsVal,
 		VmId:              vmIdVal,
 		VmState:           vmStateVal,
 		state:             attr.ValueStateKnown,
@@ -687,6 +735,24 @@ func NewItemsValue(attributeTypes map[string]attr.Type, attributes map[string]at
 			fmt.Sprintf(`status expected to be basetypes.ObjectValue, was: %T`, statusAttribute))
 	}
 
+	taintsAttribute, ok := attributes["taints"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`taints is missing from object`)
+
+		return NewItemsValueUnknown(), diags
+	}
+
+	taintsVal, ok := taintsAttribute.(basetypes.ListValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`taints expected to be basetypes.ListValue, was: %T`, taintsAttribute))
+	}
+
 	vmIdAttribute, ok := attributes["vm_id"]
 
 	if !ok {
@@ -739,6 +805,7 @@ func NewItemsValue(attributeTypes map[string]attr.Type, attributes map[string]at
 		ReplicasAvailable: replicasAvailableVal,
 		RootDisk:          rootDiskVal,
 		Status:            statusVal,
+		Taints:            taintsVal,
 		VmId:              vmIdVal,
 		VmState:           vmStateVal,
 		state:             attr.ValueStateKnown,
@@ -824,13 +891,14 @@ type ItemsValue struct {
 	ReplicasAvailable basetypes.Int64Value  `tfsdk:"replicas_available"`
 	RootDisk          basetypes.ObjectValue `tfsdk:"root_disk"`
 	Status            basetypes.ObjectValue `tfsdk:"status"`
+	Taints            basetypes.ListValue   `tfsdk:"taints"`
 	VmId              basetypes.StringValue `tfsdk:"vm_id"`
 	VmState           basetypes.StringValue `tfsdk:"vm_state"`
 	state             attr.ValueState
 }
 
 func (v ItemsValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error) {
-	attrTypes := make(map[string]tftypes.Type, 13)
+	attrTypes := make(map[string]tftypes.Type, 14)
 
 	var val tftypes.Value
 	var err error
@@ -850,6 +918,9 @@ func (v ItemsValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error)
 	attrTypes["status"] = basetypes.ObjectType{
 		AttrTypes: StatusValue{}.AttributeTypes(ctx),
 	}.TerraformType(ctx)
+	attrTypes["taints"] = basetypes.ListType{
+		ElemType: TaintsValue{}.Type(ctx),
+	}.TerraformType(ctx)
 	attrTypes["vm_id"] = basetypes.StringType{}.TerraformType(ctx)
 	attrTypes["vm_state"] = basetypes.StringType{}.TerraformType(ctx)
 
@@ -857,7 +928,7 @@ func (v ItemsValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error)
 
 	switch v.state {
 	case attr.ValueStateKnown:
-		vals := make(map[string]tftypes.Value, 13)
+		vals := make(map[string]tftypes.Value, 14)
 
 		val, err = v.AutoscalingMax.ToTerraformValue(ctx)
 
@@ -947,6 +1018,14 @@ func (v ItemsValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error)
 
 		vals["status"] = val
 
+		val, err = v.Taints.ToTerraformValue(ctx)
+
+		if err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		vals["taints"] = val
+
 		val, err = v.VmId.ToTerraformValue(ctx)
 
 		if err != nil {
@@ -1034,6 +1113,35 @@ func (v ItemsValue) ToObjectValue(ctx context.Context) (basetypes.ObjectValue, d
 		)
 	}
 
+	taints := types.ListValueMust(
+		TaintsType{
+			basetypes.ObjectType{
+				AttrTypes: TaintsValue{}.AttributeTypes(ctx),
+			},
+		},
+		v.Taints.Elements(),
+	)
+
+	if v.Taints.IsNull() {
+		taints = types.ListNull(
+			TaintsType{
+				basetypes.ObjectType{
+					AttrTypes: TaintsValue{}.AttributeTypes(ctx),
+				},
+			},
+		)
+	}
+
+	if v.Taints.IsUnknown() {
+		taints = types.ListUnknown(
+			TaintsType{
+				basetypes.ObjectType{
+					AttrTypes: TaintsValue{}.AttributeTypes(ctx),
+				},
+			},
+		)
+	}
+
 	attributeTypes := map[string]attr.Type{
 		"autoscaling_max":    basetypes.Int64Type{},
 		"autoscaling_min":    basetypes.Int64Type{},
@@ -1049,6 +1157,9 @@ func (v ItemsValue) ToObjectValue(ctx context.Context) (basetypes.ObjectValue, d
 		},
 		"status": basetypes.ObjectType{
 			AttrTypes: StatusValue{}.AttributeTypes(ctx),
+		},
+		"taints": basetypes.ListType{
+			ElemType: TaintsValue{}.Type(ctx),
 		},
 		"vm_id":    basetypes.StringType{},
 		"vm_state": basetypes.StringType{},
@@ -1076,6 +1187,7 @@ func (v ItemsValue) ToObjectValue(ctx context.Context) (basetypes.ObjectValue, d
 			"replicas_available": v.ReplicasAvailable,
 			"root_disk":          rootDisk,
 			"status":             status,
+			"taints":             taints,
 			"vm_id":              v.VmId,
 			"vm_state":           v.VmState,
 		})
@@ -1142,6 +1254,10 @@ func (v ItemsValue) Equal(o attr.Value) bool {
 		return false
 	}
 
+	if !v.Taints.Equal(other.Taints) {
+		return false
+	}
+
 	if !v.VmId.Equal(other.VmId) {
 		return false
 	}
@@ -1177,6 +1293,9 @@ func (v ItemsValue) AttributeTypes(ctx context.Context) map[string]attr.Type {
 		},
 		"status": basetypes.ObjectType{
 			AttrTypes: StatusValue{}.AttributeTypes(ctx),
+		},
+		"taints": basetypes.ListType{
+			ElemType: TaintsValue{}.Type(ctx),
 		},
 		"vm_id":    basetypes.StringType{},
 		"vm_state": basetypes.StringType{},
@@ -2048,5 +2167,439 @@ func (v StatusValue) AttributeTypes(ctx context.Context) map[string]attr.Type {
 		"message": basetypes.StringType{},
 		"reason":  basetypes.StringType{},
 		"state":   basetypes.StringType{},
+	}
+}
+
+var _ basetypes.ObjectTypable = TaintsType{}
+
+type TaintsType struct {
+	basetypes.ObjectType
+}
+
+func (t TaintsType) Equal(o attr.Type) bool {
+	other, ok := o.(TaintsType)
+
+	if !ok {
+		return false
+	}
+
+	return t.ObjectType.Equal(other.ObjectType)
+}
+
+func (t TaintsType) String() string {
+	return "TaintsType"
+}
+
+func (t TaintsType) ValueFromObject(ctx context.Context, in basetypes.ObjectValue) (basetypes.ObjectValuable, diag.Diagnostics) {
+	var diags diag.Diagnostics
+
+	attributes := in.Attributes()
+
+	effectAttribute, ok := attributes["effect"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`effect is missing from object`)
+
+		return nil, diags
+	}
+
+	effectVal, ok := effectAttribute.(basetypes.StringValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`effect expected to be basetypes.StringValue, was: %T`, effectAttribute))
+	}
+
+	keyAttribute, ok := attributes["key"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`key is missing from object`)
+
+		return nil, diags
+	}
+
+	keyVal, ok := keyAttribute.(basetypes.StringValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`key expected to be basetypes.StringValue, was: %T`, keyAttribute))
+	}
+
+	valueAttribute, ok := attributes["value"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`value is missing from object`)
+
+		return nil, diags
+	}
+
+	valueVal, ok := valueAttribute.(basetypes.StringValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`value expected to be basetypes.StringValue, was: %T`, valueAttribute))
+	}
+
+	if diags.HasError() {
+		return nil, diags
+	}
+
+	return TaintsValue{
+		Effect: effectVal,
+		Key:    keyVal,
+		Value:  valueVal,
+		state:  attr.ValueStateKnown,
+	}, diags
+}
+
+func NewTaintsValueNull() TaintsValue {
+	return TaintsValue{
+		state: attr.ValueStateNull,
+	}
+}
+
+func NewTaintsValueUnknown() TaintsValue {
+	return TaintsValue{
+		state: attr.ValueStateUnknown,
+	}
+}
+
+func NewTaintsValue(attributeTypes map[string]attr.Type, attributes map[string]attr.Value) (TaintsValue, diag.Diagnostics) {
+	var diags diag.Diagnostics
+
+	// Reference: https://github.com/hashicorp/terraform-plugin-framework/issues/521
+	ctx := context.Background()
+
+	for name, attributeType := range attributeTypes {
+		attribute, ok := attributes[name]
+
+		if !ok {
+			diags.AddError(
+				"Missing TaintsValue Attribute Value",
+				"While creating a TaintsValue value, a missing attribute value was detected. "+
+					"A TaintsValue must contain values for all attributes, even if null or unknown. "+
+					"This is always an issue with the provider and should be reported to the provider developers.\n\n"+
+					fmt.Sprintf("TaintsValue Attribute Name (%s) Expected Type: %s", name, attributeType.String()),
+			)
+
+			continue
+		}
+
+		if !attributeType.Equal(attribute.Type(ctx)) {
+			diags.AddError(
+				"Invalid TaintsValue Attribute Type",
+				"While creating a TaintsValue value, an invalid attribute value was detected. "+
+					"A TaintsValue must use a matching attribute type for the value. "+
+					"This is always an issue with the provider and should be reported to the provider developers.\n\n"+
+					fmt.Sprintf("TaintsValue Attribute Name (%s) Expected Type: %s\n", name, attributeType.String())+
+					fmt.Sprintf("TaintsValue Attribute Name (%s) Given Type: %s", name, attribute.Type(ctx)),
+			)
+		}
+	}
+
+	for name := range attributes {
+		_, ok := attributeTypes[name]
+
+		if !ok {
+			diags.AddError(
+				"Extra TaintsValue Attribute Value",
+				"While creating a TaintsValue value, an extra attribute value was detected. "+
+					"A TaintsValue must not contain values beyond the expected attribute types. "+
+					"This is always an issue with the provider and should be reported to the provider developers.\n\n"+
+					fmt.Sprintf("Extra TaintsValue Attribute Name: %s", name),
+			)
+		}
+	}
+
+	if diags.HasError() {
+		return NewTaintsValueUnknown(), diags
+	}
+
+	effectAttribute, ok := attributes["effect"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`effect is missing from object`)
+
+		return NewTaintsValueUnknown(), diags
+	}
+
+	effectVal, ok := effectAttribute.(basetypes.StringValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`effect expected to be basetypes.StringValue, was: %T`, effectAttribute))
+	}
+
+	keyAttribute, ok := attributes["key"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`key is missing from object`)
+
+		return NewTaintsValueUnknown(), diags
+	}
+
+	keyVal, ok := keyAttribute.(basetypes.StringValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`key expected to be basetypes.StringValue, was: %T`, keyAttribute))
+	}
+
+	valueAttribute, ok := attributes["value"]
+
+	if !ok {
+		diags.AddError(
+			"Attribute Missing",
+			`value is missing from object`)
+
+		return NewTaintsValueUnknown(), diags
+	}
+
+	valueVal, ok := valueAttribute.(basetypes.StringValue)
+
+	if !ok {
+		diags.AddError(
+			"Attribute Wrong Type",
+			fmt.Sprintf(`value expected to be basetypes.StringValue, was: %T`, valueAttribute))
+	}
+
+	if diags.HasError() {
+		return NewTaintsValueUnknown(), diags
+	}
+
+	return TaintsValue{
+		Effect: effectVal,
+		Key:    keyVal,
+		Value:  valueVal,
+		state:  attr.ValueStateKnown,
+	}, diags
+}
+
+func NewTaintsValueMust(attributeTypes map[string]attr.Type, attributes map[string]attr.Value) TaintsValue {
+	object, diags := NewTaintsValue(attributeTypes, attributes)
+
+	if diags.HasError() {
+		// This could potentially be added to the diag package.
+		diagsStrings := make([]string, 0, len(diags))
+
+		for _, diagnostic := range diags {
+			diagsStrings = append(diagsStrings, fmt.Sprintf(
+				"%s | %s | %s",
+				diagnostic.Severity(),
+				diagnostic.Summary(),
+				diagnostic.Detail()))
+		}
+
+		panic("NewTaintsValueMust received error(s): " + strings.Join(diagsStrings, "\n"))
+	}
+
+	return object
+}
+
+func (t TaintsType) ValueFromTerraform(ctx context.Context, in tftypes.Value) (attr.Value, error) {
+	if in.Type() == nil {
+		return NewTaintsValueNull(), nil
+	}
+
+	if !in.Type().Equal(t.TerraformType(ctx)) {
+		return nil, fmt.Errorf("expected %s, got %s", t.TerraformType(ctx), in.Type())
+	}
+
+	if !in.IsKnown() {
+		return NewTaintsValueUnknown(), nil
+	}
+
+	if in.IsNull() {
+		return NewTaintsValueNull(), nil
+	}
+
+	attributes := map[string]attr.Value{}
+
+	val := map[string]tftypes.Value{}
+
+	err := in.As(&val)
+
+	if err != nil {
+		return nil, err
+	}
+
+	for k, v := range val {
+		a, err := t.AttrTypes[k].ValueFromTerraform(ctx, v)
+
+		if err != nil {
+			return nil, err
+		}
+
+		attributes[k] = a
+	}
+
+	return NewTaintsValueMust(TaintsValue{}.AttributeTypes(ctx), attributes), nil
+}
+
+func (t TaintsType) ValueType(ctx context.Context) attr.Value {
+	return TaintsValue{}
+}
+
+var _ basetypes.ObjectValuable = TaintsValue{}
+
+type TaintsValue struct {
+	Effect basetypes.StringValue `tfsdk:"effect"`
+	Key    basetypes.StringValue `tfsdk:"key"`
+	Value  basetypes.StringValue `tfsdk:"value"`
+	state  attr.ValueState
+}
+
+func (v TaintsValue) ToTerraformValue(ctx context.Context) (tftypes.Value, error) {
+	attrTypes := make(map[string]tftypes.Type, 3)
+
+	var val tftypes.Value
+	var err error
+
+	attrTypes["effect"] = basetypes.StringType{}.TerraformType(ctx)
+	attrTypes["key"] = basetypes.StringType{}.TerraformType(ctx)
+	attrTypes["value"] = basetypes.StringType{}.TerraformType(ctx)
+
+	objectType := tftypes.Object{AttributeTypes: attrTypes}
+
+	switch v.state {
+	case attr.ValueStateKnown:
+		vals := make(map[string]tftypes.Value, 3)
+
+		val, err = v.Effect.ToTerraformValue(ctx)
+
+		if err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		vals["effect"] = val
+
+		val, err = v.Key.ToTerraformValue(ctx)
+
+		if err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		vals["key"] = val
+
+		val, err = v.Value.ToTerraformValue(ctx)
+
+		if err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		vals["value"] = val
+
+		if err := tftypes.ValidateValue(objectType, vals); err != nil {
+			return tftypes.NewValue(objectType, tftypes.UnknownValue), err
+		}
+
+		return tftypes.NewValue(objectType, vals), nil
+	case attr.ValueStateNull:
+		return tftypes.NewValue(objectType, nil), nil
+	case attr.ValueStateUnknown:
+		return tftypes.NewValue(objectType, tftypes.UnknownValue), nil
+	default:
+		panic(fmt.Sprintf("unhandled Object state in ToTerraformValue: %s", v.state))
+	}
+}
+
+func (v TaintsValue) IsNull() bool {
+	return v.state == attr.ValueStateNull
+}
+
+func (v TaintsValue) IsUnknown() bool {
+	return v.state == attr.ValueStateUnknown
+}
+
+func (v TaintsValue) String() string {
+	return "TaintsValue"
+}
+
+func (v TaintsValue) ToObjectValue(ctx context.Context) (basetypes.ObjectValue, diag.Diagnostics) {
+	var diags diag.Diagnostics
+
+	attributeTypes := map[string]attr.Type{
+		"effect": basetypes.StringType{},
+		"key":    basetypes.StringType{},
+		"value":  basetypes.StringType{},
+	}
+
+	if v.IsNull() {
+		return types.ObjectNull(attributeTypes), diags
+	}
+
+	if v.IsUnknown() {
+		return types.ObjectUnknown(attributeTypes), diags
+	}
+
+	objVal, diags := types.ObjectValue(
+		attributeTypes,
+		map[string]attr.Value{
+			"effect": v.Effect,
+			"key":    v.Key,
+			"value":  v.Value,
+		})
+
+	return objVal, diags
+}
+
+func (v TaintsValue) Equal(o attr.Value) bool {
+	other, ok := o.(TaintsValue)
+
+	if !ok {
+		return false
+	}
+
+	if v.state != other.state {
+		return false
+	}
+
+	if v.state != attr.ValueStateKnown {
+		return true
+	}
+
+	if !v.Effect.Equal(other.Effect) {
+		return false
+	}
+
+	if !v.Key.Equal(other.Key) {
+		return false
+	}
+
+	if !v.Value.Equal(other.Value) {
+		return false
+	}
+
+	return true
+}
+
+func (v TaintsValue) Type(ctx context.Context) attr.Type {
+	return TaintsType{
+		basetypes.ObjectType{
+			AttrTypes: v.AttributeTypes(ctx),
+		},
+	}
+}
+
+func (v TaintsValue) AttributeTypes(ctx context.Context) map[string]attr.Type {
+	return map[string]attr.Type{
+		"effect": basetypes.StringType{},
+		"key":    basetypes.StringType{},
+		"value":  basetypes.StringType{},
 	}
 }

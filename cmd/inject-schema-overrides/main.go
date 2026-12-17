@@ -1204,9 +1204,26 @@ func listToSetValidators(in schema.ListValidators) schema.SetValidators {
 	}
 	out := make(schema.SetValidators, len(in))
 	for i, v := range in {
-		out[i] = schema.SetValidator(v)
+		out[i] = schema.SetValidator(listToSetCustomValidator(v))
 	}
 	return out
+}
+
+func listToSetCustomValidator(v schema.ListValidator) schema.ListValidator {
+	if v.Custom == nil {
+		return v
+	}
+	imports := make([]code.Import, len(v.Custom.Imports))
+	for i, imp := range v.Custom.Imports {
+		if strings.HasSuffix(imp.Path, "/terraform-plugin-framework-validators/listvalidator") {
+			imp.Path = strings.TrimSuffix(imp.Path, "/listvalidator") + "/setvalidator"
+		}
+		imports[i] = imp
+	}
+	return schema.ListValidator{Custom: &schema.CustomValidator{
+		Imports:          imports,
+		SchemaDefinition: strings.ReplaceAll(v.Custom.SchemaDefinition, "listvalidator.", "setvalidator."),
+	}}
 }
 
 // ── optionality (computed_optional_required) ────────────────────────

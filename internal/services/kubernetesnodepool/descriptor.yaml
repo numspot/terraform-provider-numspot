@@ -57,6 +57,9 @@ preserve_from_state:
   - ClusterId
   - Autoscaling
   - Replicas
+# taint array doesn't care about the order: set to avoid a replace
+sets:
+  - taints
 exclude_from_request:
   - ClusterId
   - NodePoolId
@@ -100,6 +103,9 @@ mapping_overrides:
     - tf_field: VmState
       expression: types.StringPointerValue(http.VmState)
       reason: new read-only machine-observation field (nullable string)
+    - tf_field: Taints
+      expression: serializeTaints(ctx, http.Taints, diags)
+      reason: the read always returns taints, as [] when none; map [] to null so an omitted block stays null
     - tf_field: Reason
       expression: types.StringPointerValue((*string)(http.Reason))
       reason: KubernetesStatusReason named enum pointer unsupported by the type mapper (nested status)
@@ -113,6 +119,9 @@ mapping_overrides:
     - tf_field: Reason
       expression: (*api.KubernetesStatusReason)(e.Reason.ValueStringPointer())
       reason: KubernetesStatusReason named enum pointer in nested status
+    - path: taints.effect
+      expression: api.KubernetesTaintEffect(e.Effect.ValueString())
+      reason: KubernetesTaintEffect named enum in nested taints
   datasource:
     # Preserved on the resource (the read no longer echoes the desired count)
     # but still mapped live on the datasource: the DS shows the current
@@ -135,6 +144,9 @@ mapping_overrides:
     - tf_field: VmState
       expression: types.StringPointerValue(item.VmState)
       reason: new read-only machine-observation field (nullable string)
+    - path: taints.effect
+      expression: types.StringValue(string(item.Effect))
+      reason: KubernetesTaintEffect named enum unsupported by the type mapper (nested taints, datasource)
 
 # Re-injected into *_spec.json by cmd/inject-schema-overrides after generate-spec.
 # OAS-bump workaround: `name` refs the new StrictSlugMax63 allOf (see
@@ -177,6 +189,11 @@ validators:
     imports:
       - regexp
       - github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator
+  # Omit the block if you have no taint. serializeTaints stores API [] into null
+  - path: taints
+    schema_definition: "setvalidator.SizeAtLeast(1)"
+    imports:
+      - github.com/hashicorp/terraform-plugin-framework-validators/setvalidator
 plan_modifiers:
   - path: autoscaling.max
     kind: requires_replace_if_configured
@@ -198,3 +215,12 @@ plan_modifiers:
     kind: requires_replace_if_configured
   - path: cluster_id
     kind: requires_replace_if_configured
+  # Node pools don't have an update path (yet). If you want to change the
+  # taints, you must recreate the node pool.
+  - path: taints
+    kind: requires_replace
+optionality:
+  - path: taints
+    value: optional
+  - path: taints.value
+    value: optional

@@ -68,7 +68,7 @@ func (r *kubernetesNodepoolResource) Create(ctx context.Context, request resourc
 	numspotKubernetesNodepool, err := core.CreateKubernetesNodePool(
 		ctx,
 		r.Provider,
-		deserializeCreateKubernetesNodePoolRequest(&plan),
+		deserializeCreateKubernetesNodePoolRequest(ctx, &plan, &response.Diagnostics),
 		plan.ClusterId.ValueString(),
 		createTimeout(&plan),
 	)
@@ -192,13 +192,16 @@ func serializeKubernetesNodePool(
 		ReplicasAvailable: utils.FromIntToTfInt64(http.ReplicasAvailable),
 		RootDisk:          serializeRootDisk(ctx, &http.RootDisk, diags),
 		Status:            serializeStatu(ctx, &http.Status, diags),
+		Taints:            serializeTaints(ctx, http.Taints, diags),
 		VmId:              types.StringPointerValue(http.VmId),
 		VmState:           types.StringPointerValue(http.VmState),
 	}
 }
 
 func deserializeCreateKubernetesNodePoolRequest(
+	ctx context.Context,
 	tf *resource_kubernetes_nodepool.KubernetesNodepoolModel,
+	diags *diag.Diagnostics,
 ) *api.CreateKubernetesNodePoolJSONRequestBody {
 	return &api.CreateKubernetesNodePoolJSONRequestBody{
 		Autoscaling:      deserializeAutoscaling(tf.Autoscaling),
@@ -207,6 +210,7 @@ func deserializeCreateKubernetesNodePoolRequest(
 		NodeProfile:      api.NodeProfiles(tf.NodeProfile.ValueString()),
 		Replicas:         utils.FromTfInt64ToIntPtr(tf.Replicas),
 		RootDisk:         deserializeRootDisk(tf.RootDisk),
+		Taints:           utils.PointerOf(deserializeTaints(ctx, tf.Taints)),
 	}
 }
 
@@ -252,4 +256,20 @@ func deserializeAutoscaling(e resource_kubernetes_nodepool.AutoscalingValue) *ap
 		Max: utils.FromTfInt64ToInt(e.Max),
 		Min: utils.FromTfInt64ToInt(e.Min),
 	}
+}
+
+func deserializeTaints(ctx context.Context, tfTaints types.Set) []api.KubernetesTaint {
+	tfItems := make([]resource_kubernetes_nodepool.TaintsValue, 0, len(tfTaints.Elements()))
+	tfTaints.ElementsAs(ctx, &tfItems, false)
+
+	items := make([]api.KubernetesTaint, 0, len(tfItems))
+	for i := range tfItems {
+		e := &tfItems[i]
+		items = append(items, api.KubernetesTaint{
+			Effect: api.KubernetesTaintEffect(e.Effect.ValueString()),
+			Key:    e.Key.ValueString(),
+			Value:  e.Value.ValueStringPointer(),
+		})
+	}
+	return items
 }
