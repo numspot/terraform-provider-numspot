@@ -225,8 +225,8 @@ func KubernetesNodepoolResourceSchema(ctx context.Context) schema.Schema {
 						},
 						"key": schema.StringAttribute{
 							Required:            true,
-							Description:         "Taint key. Optional DNS subdomain prefix (max 253 chars) followed by a qualified name (max 63 chars), separated by a `/`. Prefixes under k8s.io and kubernetes.io are reserved for Kubernetes and rejected by the API with a dedicated error (see validateTaints).",
-							MarkdownDescription: "Taint key. Optional DNS subdomain prefix (max 253 chars) followed by a qualified name (max 63 chars), separated by a `/`. Prefixes under k8s.io and kubernetes.io are reserved for Kubernetes and rejected by the API with a dedicated error (see validateTaints).",
+							Description:         "Taint key. Optional DNS subdomain prefix (max 253 chars) followed by a qualified name (max 63 chars), separated by a `/`. Prefixes under k8s.io and kubernetes.io are reserved for Kubernetes and rejected by the API.",
+							MarkdownDescription: "Taint key. Optional DNS subdomain prefix (max 253 chars) followed by a qualified name (max 63 chars), separated by a `/`. Prefixes under k8s.io and kubernetes.io are reserved for Kubernetes and rejected by the API.",
 							Validators: []validator.String{
 								stringvalidator.LengthBetween(1, 317),
 								stringvalidator.RegexMatches(regexp.MustCompile("^([a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?)*\\/)?([A-Za-z0-9][-A-Za-z0-9_.]{0,61})?[A-Za-z0-9]$"), ""),

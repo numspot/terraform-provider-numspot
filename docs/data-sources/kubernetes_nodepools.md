@@ -77,6 +77,7 @@ This list is documentation only — the source of truth is the domain registry
 - `replicas_available` (Number) Current number of replicas in Available status, sourced from the MachineDeployment status. Reports 0 when the resource status is not yet available.
 - `root_disk` (Attributes) (see [below for nested schema](#nestedatt--items--root_disk))
 - `status` (Attributes) (see [below for nested schema](#nestedatt--items--status))
+- `taints` (Attributes List) Taints applied to every node of the pool. Always present, an empty array when the pool has no taints. (see [below for nested schema](#nestedatt--items--taints))
 - `vm_id` (String) Observed virtual machine id of the pool's machines (e.g. i-422964f6). Omitted until the status import materializes, for legacy pools, or until the pool's addon is reconciled.
 - `vm_state` (String) Observed virtual machine state of the pool's machines (e.g. running). Omitted until the status import materializes, for legacy pools, or until the pool's addon is reconciled.
 
@@ -98,3 +99,13 @@ Read-Only:
 - `message` (String)
 - `reason` (String) Cloud-neutral classification of a failure. Present only when there is a diagnosable reason; the raw provider message is never surfaced.
 - `state` (String)
+
+
+<a id="nestedatt--items--taints"></a>
+### Nested Schema for `items.taints`
+
+Read-Only:
+
+- `effect` (String) Effect of the taint.
+- `key` (String) Taint key. Optional DNS subdomain prefix (max 253 chars) followed by a qualified name (max 63 chars), separated by a `/`. Prefixes under k8s.io and kubernetes.io are reserved for Kubernetes and rejected by the API.
+- `value` (String) Taint value.

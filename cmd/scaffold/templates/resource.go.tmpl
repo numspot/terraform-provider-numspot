@@ -432,9 +432,9 @@ func {{.SerializeFuncName}}(ctx context.Context, item *api.{{.SDKStructName}}, d
 {{- end}}
 
 {{- if index $.DeserializeNestedSerializersMap .DeserializeFuncName}}
-func {{.DeserializeFuncName}}(ctx context.Context, tf{{.TFFieldName}} types.{{if eq .CollectionKind "set"}}Set{{else}}List{{end}}{{if .DeserializeNeedsDiags}}, diags *diag.Diagnostics{{end}}) []api.{{.SDKStructName}} {
+func {{.DeserializeFuncName}}(ctx context.Context, tf{{.TFFieldName}} types.{{if eq .CollectionKind "set"}}Set{{else}}List{{end}}, diags *diag.Diagnostics) []api.{{.SDKStructName}} {
 	tfItems := make([]{{.PackageAlias}}.{{.TFValueTypeName}}, 0, len(tf{{.TFFieldName}}.Elements()))
-	tf{{.TFFieldName}}.ElementsAs(ctx, &tfItems, false)
+	diags.Append(tf{{.TFFieldName}}.ElementsAs(ctx, &tfItems, false)...)
 
 	items := make([]api.{{.SDKStructName}}, 0, len(tfItems))
 	for i := range tfItems {

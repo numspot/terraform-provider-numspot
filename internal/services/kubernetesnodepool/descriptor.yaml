@@ -189,11 +189,18 @@ validators:
     imports:
       - regexp
       - github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator
-  # Omit the block if you have no taint. serializeTaints stores API [] into null
+  # Omit the taints block in your config if you have no taint. serializeTaints
+  # stores API [] into null
   - path: taints
     schema_definition: "setvalidator.SizeAtLeast(1)"
     imports:
       - github.com/hashicorp/terraform-plugin-framework-validators/setvalidator
+# The OAS description names validateTaints, an internal API function.
+descriptions:
+  - path: taints.key
+    value: "Taint key. Optional DNS subdomain prefix (max 253 chars) followed by a qualified name (max 63 chars), separated by a `/`. Prefixes under k8s.io and kubernetes.io are reserved for Kubernetes and rejected by the API."
+  - path: items.taints.key
+    value: "Taint key. Optional DNS subdomain prefix (max 253 chars) followed by a qualified name (max 63 chars), separated by a `/`. Prefixes under k8s.io and kubernetes.io are reserved for Kubernetes and rejected by the API."
 plan_modifiers:
   - path: autoscaling.max
     kind: requires_replace_if_configured

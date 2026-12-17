@@ -43,6 +43,9 @@ resource "numspot_kubernetes_nodepool" "terraform_kubernetes_np_acctest" {
     iops = 1000
     type = "enterprise"
   }
+  taints = [
+    { key = "nvidia.com/gpu", value = "ai", effect = "NoSchedule" }
+  ]
 }
 
 data "numspot_kubernetes_nodepools" "datasource_kubernetes_nodepools_acctest" {
@@ -99,6 +102,26 @@ data "numspot_kubernetes_nodepools" "datasource_kubernetes_nodepools_acctest" {
 						"data.numspot_kubernetes_nodepools.datasource_kubernetes_nodepools_acctest",
 						"items.0.root_disk.iops",
 						"1000",
+					),
+					resource.TestCheckResourceAttr(
+						"data.numspot_kubernetes_nodepools.datasource_kubernetes_nodepools_acctest",
+						"items.0.taints.#",
+						"1",
+					),
+					resource.TestCheckResourceAttr(
+						"data.numspot_kubernetes_nodepools.datasource_kubernetes_nodepools_acctest",
+						"items.0.taints.0.key",
+						"nvidia.com/gpu",
+					),
+					resource.TestCheckResourceAttr(
+						"data.numspot_kubernetes_nodepools.datasource_kubernetes_nodepools_acctest",
+						"items.0.taints.0.value",
+						"ai",
+					),
+					resource.TestCheckResourceAttr(
+						"data.numspot_kubernetes_nodepools.datasource_kubernetes_nodepools_acctest",
+						"items.0.taints.0.effect",
+						"NoSchedule",
 					),
 					resource.TestCheckResourceAttr(
 						"data.numspot_kubernetes_nodepools.datasource_kubernetes_nodepools_acctest",

@@ -210,7 +210,7 @@ func deserializeCreateKubernetesNodePoolRequest(
 		NodeProfile:      api.NodeProfiles(tf.NodeProfile.ValueString()),
 		Replicas:         utils.FromTfInt64ToIntPtr(tf.Replicas),
 		RootDisk:         deserializeRootDisk(tf.RootDisk),
-		Taints:           utils.PointerOf(deserializeTaints(ctx, tf.Taints)),
+		Taints:           utils.PointerOf(deserializeTaints(ctx, tf.Taints, diags)),
 	}
 }
 
@@ -258,9 +258,9 @@ func deserializeAutoscaling(e resource_kubernetes_nodepool.AutoscalingValue) *ap
 	}
 }
 
-func deserializeTaints(ctx context.Context, tfTaints types.Set) []api.KubernetesTaint {
+func deserializeTaints(ctx context.Context, tfTaints types.Set, diags *diag.Diagnostics) []api.KubernetesTaint {
 	tfItems := make([]resource_kubernetes_nodepool.TaintsValue, 0, len(tfTaints.Elements()))
-	tfTaints.ElementsAs(ctx, &tfItems, false)
+	diags.Append(tfTaints.ElementsAs(ctx, &tfItems, false)...)
 
 	items := make([]api.KubernetesTaint, 0, len(tfItems))
 	for i := range tfItems {

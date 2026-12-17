@@ -106,9 +106,9 @@ type NestedSerializer struct {
 	DatasourceItemFuncName string // per-item mapper for datasources
 	Fields                 []FieldMapping
 	// DeserializeNeedsCtx/Diags guide the generated deserialize helper signature.
-	// For set/list helpers ctx is always required (ElementsAs) and diags is never
-	// used. For object helpers the flags reflect whether the field expressions
-	// reference ctx/diags; the types.Object variant always needs both.
+	// Set/list helpers always need both (ElementsAs). For object helpers the
+	// flags reflect whether the field expressions reference ctx/diags; the
+	// types.Object variant always needs both.
 	DeserializeNeedsCtx   bool
 	DeserializeNeedsDiags bool
 	// NullIfUnknown is true when the object deserialize helper must return nil
@@ -957,10 +957,8 @@ func adaptNestedDatasourceExpressions(fields []FieldMapping, isObject bool) {
 func configureNestedDeserializeNeeds(ns *NestedSerializer, tfType string, fields []FieldMapping) {
 	switch ns.CollectionKind {
 	case collectionKindSet, collectionKindList:
-		// ElementsAs always needs ctx; diags is required only when a nested field
-		// expression (e.g. a nested object helper) references it.
 		ns.DeserializeNeedsCtx = true
-		ns.DeserializeNeedsDiags = nestedDeserializeBodyNeedsDiags(fields)
+		ns.DeserializeNeedsDiags = true
 	case collectionKindObject:
 		// The types.Object variant always calls obj.As(ctx, ..., diags).
 		if tfType == tfTypeObject {
@@ -1680,17 +1678,6 @@ func nestedDeserializeBodyNeedsCtxDiags(fields []FieldMapping) (needsCtx, needsD
 		}
 	}
 	return
-}
-
-// nestedDeserializeBodyNeedsDiags reports whether any field expression in a
-// nested set/list deserialize body references diags.
-func nestedDeserializeBodyNeedsDiags(fields []FieldMapping) bool {
-	for i := range fields {
-		if strings.Contains(fields[i].DeserializeExpr, "diags") {
-			return true
-		}
-	}
-	return false
 }
 
 // buildNestedDeserializeCall builds a helper call with ctx and/or diags omitted
