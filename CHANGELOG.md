@@ -1,5 +1,37 @@
 # Changelog
 
+## [2.0.0](https://github.com/numspot/terraform-provider-numspot/compare/v1.11.0...v2.0.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* all compute (vm, volume, snapshot, image, flexible_gpu, nic, keypair, public_ip, server_certificate, load_balancer, security_group, security_group_rule, subnet, tags, vpc, openshift_cluster) and connectivity (vpn_connection, client_gateway, virtual_gateway, internet_gateway, nat_gateway, route_table, dhcp_options, compute_bridge, hybrid_bridge) resources and data sources are removed. The Go module path gains a /v2 suffix. These resources remain available in the v1.x provider line (branch release/1.x).
+* **sdk:** registry version no longer accepts 2.13 (the API dropped it); the schema now validates OneOf [2.14]. version is a required attribute, so existing configs pinning version = "2.13" fail plan-time validation immediately and must switch to "2.14" (in-place update). Legacy 2.13 registries still refresh fine once the config targets 2.14. Acc tests, examples and cassettes updated to the supported versions (registry 2.14, kubernetes 1.34).
+
+### Features
+
+* add numspot_secret resource and numspot_secrets data source ([d64e5d7](https://github.com/numspot/terraform-provider-numspot/commit/d64e5d7fe0912ea4d203bcec1701d8de5924f588))
+* add numspot_secret resource and numspot_secrets data source ([58e9190](https://github.com/numspot/terraform-provider-numspot/commit/58e91902bdfd164338774dc4302b2846e21919ea))
+* **kubernetes:** add taints to node pools ([181676d](https://github.com/numspot/terraform-provider-numspot/commit/181676d3fdb76e94070e71f4d47618eaaeb16a5a))
+* **kubernetes:** add taints to node pools ([f57bcd2](https://github.com/numspot/terraform-provider-numspot/commit/f57bcd2cf1e7a0ac5af860e668d19da4928ae4c6))
+* **kubernetes:** stop offering kubernetes 1.34 for cluster creation ([ffd3ea3](https://github.com/numspot/terraform-provider-numspot/commit/ffd3ea39b6d98742d883fd5f7d96fbd9f2ac8714))
+* **kubernetes:** stop offering kubernetes 1.34 for cluster creation ([1d8da7d](https://github.com/numspot/terraform-provider-numspot/commit/1d8da7de5a0130d809d5f771a2964f150fddb915))
+* remove compute and connectivity resources and bump module to /v2 ([80f5dc6](https://github.com/numspot/terraform-provider-numspot/commit/80f5dc6ce96e5651a40b361fa805bbf86d91a69c))
+
+
+### Bug Fixes
+
+* **kubernetes:** address node pool taints review ([2457edc](https://github.com/numspot/terraform-provider-numspot/commit/2457edcc74f4bc06606afbfffe57069f2020c365))
+* nodepool taints cassettes ([1ba2a78](https://github.com/numspot/terraform-provider-numspot/commit/1ba2a787c1b53f5c13939058f48c37b9702a10b5))
+* **scaffold:** set import attributes individually for parent-key resources ([2c744c7](https://github.com/numspot/terraform-provider-numspot/commit/2c744c78554102f133d34f4271c2f5dd23128086))
+
+
+### Miscellaneous Chores
+
+* **sdk:** refresh pinned public OAS snapshot to 2026-12-11 ([c24069c](https://github.com/numspot/terraform-provider-numspot/commit/c24069ceb4bef4ac49c41c16e60f29847fac23a5))
+* **sdk:** refresh pinned public OAS snapshot to 2026-12-11 ([83896c3](https://github.com/numspot/terraform-provider-numspot/commit/83896c3837bc3a871e149a3cb751ed04fe318acc))
+* **tooling:** pin tfplugindocs provider name and bump golangci-lint to v2.15.0 ([6d60976](https://github.com/numspot/terraform-provider-numspot/commit/6d609769cef40c83aef90f8ce1d7cb96bd23baff))
+
 ## [1.11.0](https://github.com/numspot/terraform-provider-numspot/compare/v1.10.0...v1.11.0) (2026-12-14)
 
 
