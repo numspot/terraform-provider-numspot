@@ -54,7 +54,8 @@ func newVPCResourceWithSDK(t *testing.T, srvURL, spaceID string) resource.Resour
 	ctx := context.Background()
 	sdk, err := client.NewNumspotSDK(ctx,
 		client.WithHost(srvURL),
-		client.WithHostOs(srvURL),
+		// SDK setup derives the signing region even though VPC tests never call S3.
+		client.WithHostOs("https://objectstorage.acctest.numspot.com"),
 		client.WithSpaceID(spaceID),
 		client.WithClientID(uuid.NewString()),
 		client.WithClientSecret("secret"),
