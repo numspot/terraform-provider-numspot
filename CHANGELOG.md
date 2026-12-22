@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.0.1](https://github.com/numspot/terraform-provider-numspot/compare/v2.0.0...v2.0.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* derive S3 signing region from object storage endpoint ([36fb9e1](https://github.com/numspot/terraform-provider-numspot/commit/36fb9e13cc8f5e29c59fecb77ff970c75297205a))
+* derive S3 signing region from object storage endpoint ([cfb2f05](https://github.com/numspot/terraform-provider-numspot/commit/cfb2f055d0ffe799d3b63a9d02e18f344e735f5d))
+
 ## [2.0.0](https://github.com/numspot/terraform-provider-numspot/compare/v1.11.0...v2.0.0) (2026-12-17)
 
 
