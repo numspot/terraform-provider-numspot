@@ -81,7 +81,7 @@ jobs:
       - name: Scaffold drift + audit + offline acceptance tests
         env:
           NUMSPOT_HOST: https://api.acctest.invalid
-          NUMSPOT_HOST_OS: https://objectstorage.acctest.invalid
+          NUMSPOT_HOST_OS: https://objectstorage.acctest.numspot.com
           NUMSPOT_CLIENT_ID: 00000000-0000-0000-0000-000000000001
           NUMSPOT_CLIENT_SECRET: acctest-client-secret
           NUMSPOT_SPACE_ID: 00000000-0000-0000-0000-000000000000
