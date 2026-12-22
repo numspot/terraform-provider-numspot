@@ -7,6 +7,8 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"net/url"
+	"strings"
 	"time"
 
 	"github.com/deepmap/oapi-codegen/pkg/securityprovider"
@@ -24,6 +26,8 @@ var (
 	// errFailedToConvertTokenForS3Signing is returned when the token conversion
 	// for S3 signing fails.
 	errFailedToConvertTokenForS3Signing = errors.New("failed to convert token for S3 signing")
+
+	errInvalidHostOS = errors.New("invalid numspot_host_os: expected https://objectstorage.<region>.numspot.com")
 )
 
 const (
@@ -34,7 +38,6 @@ const (
 	// Credentials handles credentials.
 	Credentials = "client_credentials"
 	serviceS3   = "s3"
-	regionS3    = "eu-west-2"
 )
 
 // NumspotSDK is the Numspot API client.
@@ -266,7 +269,29 @@ func (s *NumspotSDK) authenticateUser(ctx context.Context) error {
 	return nil
 }
 
+func regionFromHostOS(host string) (string, error) {
+	u, err := url.Parse(host)
+	if err != nil || u.Scheme != "https" || u.User != nil || u.RequestURI() != "/" || u.Fragment != "" {
+		return "", errInvalidHostOS
+	}
+
+	region, ok := strings.CutPrefix(u.Hostname(), "objectstorage.")
+	if !ok {
+		return "", errInvalidHostOS
+	}
+	region, ok = strings.CutSuffix(region, ".numspot.com")
+	if !ok || region == "" || strings.Contains(region, ".") {
+		return "", errInvalidHostOS
+	}
+	return region, nil
+}
+
 func (s *NumspotSDK) setupS3Client(ctx context.Context, response *api.TokenResponse) error {
+	region, err := regionFromHostOS(s.HostOs)
+	if err != nil {
+		return err
+	}
+
 	res, err := s.Client.ConvertTokenWithResponse(ctx, api.ConvertTokenJSONRequestBody{Token: response.JSON200.AccessToken})
 	if err != nil {
 		return utils.WrapError(err, "failed to convert token for S3 signing")
@@ -275,7 +300,7 @@ func (s *NumspotSDK) setupS3Client(ctx context.Context, response *api.TokenRespo
 		return fmt.Errorf("%w: unexpected status code %d", errFailedToConvertTokenForS3Signing, res.StatusCode())
 	}
 
-	s.SignFunc = utils.SignRequest(serviceS3, regionS3, res.JSON200.Ak, res.JSON200.Sk)
+	s.SignFunc = utils.SignRequest(serviceS3, region, res.JSON200.Ak, res.JSON200.Sk)
 
 	return nil
 }
