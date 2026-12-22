@@ -53,6 +53,7 @@
     }
   ],
   "separate-pull-requests": false,
+  "make-latest": false,
   "packages": {
     ".": {
       "release-type": "go",
