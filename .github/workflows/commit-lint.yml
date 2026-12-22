@@ -5,7 +5,7 @@ name: Commit Lint
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, v1]
     types: [opened, edited, reopened, synchronize]
 
 permissions:
