@@ -57,6 +57,7 @@
   "packages": {
     ".": {
       "release-type": "go",
+      "pull-request-title-pattern": "chore${scope}: release${component} version ${version}",
       "include-component-in-tag": false
     }
   }
