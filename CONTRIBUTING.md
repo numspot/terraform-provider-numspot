@@ -103,6 +103,17 @@ Releases are managed by [release-please](https://github.com/googleapis/release-p
 a release PR accumulates Conventional Commits, and merging it cuts the next
 `v*` tag, which triggers the Release workflow.
 
+## Maintenance branches
+
+Target `main` for v2 development. The `v1` branch accepts bug fixes and
+security patches only. For a shared fix, merge it into `main` first, then
+cherry-pick the squash commit onto a branch based on `v1`. Open a separate
+PR targeting `v1`, link the original PR, and run the regression tests on both
+versions. For v1-only issues, branch directly from `v1`.
+
+Each branch has its own release PR and version manifest. Check that a `v1`
+release proposes a `v1.x.y` patch and leaves v2 as the latest GitHub release.
+
 ## Project internals
 
 - [AGENTS.md](AGENTS.md) — contributor- and agent-friendly overview (commands,
