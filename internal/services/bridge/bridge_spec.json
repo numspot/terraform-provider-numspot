@@ -1,0 +1,277 @@
+{
+	"datasources": [
+		{
+			"name": "bridge",
+			"schema": {
+				"attributes": [
+					{
+						"name": "items",
+						"list_nested": {
+							"computed_optional_required": "computed",
+							"nested_object": {
+								"attributes": [
+									{
+										"name": "id",
+										"string": {
+											"computed_optional_required": "computed"
+										}
+									},
+									{
+										"name": "left",
+										"single_nested": {
+											"computed_optional_required": "computed",
+											"attributes": [
+												{
+													"name": "id",
+													"string": {
+														"computed_optional_required": "computed",
+														"description": "Endpoint identifier: a VPC id (e.g. vpc-12345678) when type is \"compute\", or the space id when type is \"managedservice\" (the space itself is the managed-service endpoint — not a managed service instance id)."
+													}
+												},
+												{
+													"name": "type",
+													"string": {
+														"computed_optional_required": "computed"
+													}
+												}
+											]
+										}
+									},
+									{
+										"name": "right",
+										"single_nested": {
+											"computed_optional_required": "computed",
+											"attributes": [
+												{
+													"name": "id",
+													"string": {
+														"computed_optional_required": "computed",
+														"description": "Endpoint identifier: a VPC id (e.g. vpc-12345678) when type is \"compute\", or the space id when type is \"managedservice\" (the space itself is the managed-service endpoint — not a managed service instance id)."
+													}
+												},
+												{
+													"name": "type",
+													"string": {
+														"computed_optional_required": "computed"
+													}
+												}
+											]
+										}
+									},
+									{
+										"name": "routes",
+										"list_nested": {
+											"computed_optional_required": "computed",
+											"nested_object": {
+												"attributes": [
+													{
+														"name": "gateway_id",
+														"string": {
+															"computed_optional_required": "computed",
+															"description": "Identifier of the gateway programming the route in this direction (e.g. a VPC peering connection id)."
+														}
+													},
+													{
+														"name": "ip_range",
+														"string": {
+															"computed_optional_required": "computed",
+															"description": "The destination CIDR routed through the gateway in this direction (RFC 4632)."
+														}
+													}
+												]
+											}
+										}
+									},
+									{
+										"name": "state",
+										"string": {
+											"computed_optional_required": "computed",
+											"description": "The state of the bridge (`pending-acceptance` | `active` | `failed` | `rejected` | `expired` | `deleted`). `pending-acceptance` means the bridge is being provisioned: the platform creates and accepts the private connections automatically."
+										}
+									}
+								]
+							}
+						}
+					}
+				]
+			}
+		}
+	],
+	"provider": {
+		"name": "numspot"
+	},
+	"resources": [
+		{
+			"name": "bridge",
+			"schema": {
+				"attributes": [
+					{
+						"name": "left",
+						"single_nested": {
+							"computed_optional_required": "required",
+							"attributes": [
+								{
+									"name": "id",
+									"string": {
+										"computed_optional_required": "required",
+										"description": "Endpoint identifier: a VPC id (e.g. vpc-12345678) when type is \"compute\", or the space id when type is \"managedservice\" (the space itself is the managed-service endpoint — not a managed service instance id).",
+										"validators": [
+											{
+												"custom": {
+													"imports": [
+														{
+															"path": "regexp"
+														},
+														{
+															"path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+														}
+													],
+													"schema_definition": "stringvalidator.RegexMatches(regexp.MustCompile(\"^(vpc-[a-z0-9]+|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$\"), \"\")"
+												}
+											}
+										]
+									}
+								},
+								{
+									"name": "type",
+									"string": {
+										"computed_optional_required": "required",
+										"validators": [
+											{
+												"custom": {
+													"imports": [
+														{
+															"path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+														}
+													],
+													"schema_definition": "stringvalidator.OneOf(\n\"compute\",\n\"managedservice\",\n)"
+												}
+											}
+										]
+									}
+								}
+							],
+							"plan_modifiers": [
+								{
+									"custom": {
+										"imports": [
+											{
+												"path": "github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+											},
+											{
+												"path": "github.com/hashicorp/terraform-plugin-framework/resource/schema/objectplanmodifier"
+											}
+										],
+										"schema_definition": "objectplanmodifier.RequiresReplace()"
+									}
+								}
+							]
+						}
+					},
+					{
+						"name": "right",
+						"single_nested": {
+							"computed_optional_required": "required",
+							"attributes": [
+								{
+									"name": "id",
+									"string": {
+										"computed_optional_required": "required",
+										"description": "Endpoint identifier: a VPC id (e.g. vpc-12345678) when type is \"compute\", or the space id when type is \"managedservice\" (the space itself is the managed-service endpoint — not a managed service instance id).",
+										"validators": [
+											{
+												"custom": {
+													"imports": [
+														{
+															"path": "regexp"
+														},
+														{
+															"path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+														}
+													],
+													"schema_definition": "stringvalidator.RegexMatches(regexp.MustCompile(\"^(vpc-[a-z0-9]+|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$\"), \"\")"
+												}
+											}
+										]
+									}
+								},
+								{
+									"name": "type",
+									"string": {
+										"computed_optional_required": "required",
+										"validators": [
+											{
+												"custom": {
+													"imports": [
+														{
+															"path": "github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+														}
+													],
+													"schema_definition": "stringvalidator.OneOf(\n\"compute\",\n\"managedservice\",\n)"
+												}
+											}
+										]
+									}
+								}
+							],
+							"plan_modifiers": [
+								{
+									"custom": {
+										"imports": [
+											{
+												"path": "github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+											},
+											{
+												"path": "github.com/hashicorp/terraform-plugin-framework/resource/schema/objectplanmodifier"
+											}
+										],
+										"schema_definition": "objectplanmodifier.RequiresReplace()"
+									}
+								}
+							]
+						}
+					},
+					{
+						"name": "id",
+						"string": {
+							"computed_optional_required": "computed",
+							"description": "Unique identifier of the resource."
+						}
+					},
+					{
+						"name": "routes",
+						"set_nested": {
+							"computed_optional_required": "computed",
+							"nested_object": {
+								"attributes": [
+									{
+										"name": "gateway_id",
+										"string": {
+											"computed_optional_required": "computed",
+											"description": "Identifier of the gateway programming the route in this direction (e.g. a VPC peering connection id)."
+										}
+									},
+									{
+										"name": "ip_range",
+										"string": {
+											"computed_optional_required": "computed",
+											"description": "The destination CIDR routed through the gateway in this direction (RFC 4632)."
+										}
+									}
+								]
+							}
+						}
+					},
+					{
+						"name": "state",
+						"string": {
+							"computed_optional_required": "computed",
+							"description": "The state of the bridge (`pending-acceptance` | `active` | `failed` | `rejected` | `expired` | `deleted`). `pending-acceptance` means the bridge is being provisioned: the platform creates and accepts the private connections automatically."
+						}
+					}
+				]
+			}
+		}
+	],
+	"version": "0.1"
+}

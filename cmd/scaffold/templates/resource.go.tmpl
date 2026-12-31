@@ -55,6 +55,9 @@ func (r *{{.ResourceStructName}}) Metadata(_ context.Context, request resource.M
 // Schema defines the schema for the resource.
 func (r *{{.ResourceStructName}}) Schema(ctx context.Context, _ resource.SchemaRequest, response *resource.SchemaResponse) {
 	response.Schema = {{.ResourceModelPackage}}.{{.Singular}}ResourceSchema(ctx)
+	{{- if .DeprecationMessage}}
+	response.Schema.DeprecationMessage = "{{.DeprecationMessage}}"
+	{{- end}}
 }
 {{- if .ParentKeyImport}}
 

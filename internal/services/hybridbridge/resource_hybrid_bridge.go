@@ -40,6 +40,7 @@ func (r *hybridBridgeResource) Metadata(_ context.Context, request resource.Meta
 // Schema defines the schema for the resource.
 func (r *hybridBridgeResource) Schema(ctx context.Context, _ resource.SchemaRequest, response *resource.SchemaResponse) {
 	response.Schema = resource_hybrid_bridge.HybridBridgeResourceSchema(ctx)
+	response.Schema.DeprecationMessage = "numspot_hybrid_bridge is deprecated and will be removed in a future version: use numspot_bridge instead (unified /bridges API). Existing bridges cannot be imported: recreate them with numspot_bridge."
 }
 
 // Create creates the resource.

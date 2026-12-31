@@ -18,5 +18,6 @@ computed_fields:
   - Route
   - Source
   - SourceId
+deprecation_message: "numspot_hybrid_bridge is deprecated and will be removed in a future version: use numspot_bridge instead (unified /bridges API). Existing bridges cannot be imported: recreate them with numspot_bridge."
 scaffold_check: true
 spec_check: true

@@ -35,6 +35,7 @@ func (d *computebridgesDataSource) Metadata(_ context.Context, req datasource.Me
 // Schema defines the schema for the data source.
 func (d *computebridgesDataSource) Schema(ctx context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = datasource_compute_bridge.ComputeBridgeDataSourceSchema(ctx)
+	resp.Schema.DeprecationMessage = "numspot_compute_bridge is deprecated and will be removed in a future version: use numspot_bridge instead (unified /bridges API). Existing bridges cannot be imported: recreate them with numspot_bridge."
 }
 
 // Read reads the data source items.
