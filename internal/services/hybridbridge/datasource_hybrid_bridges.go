@@ -35,6 +35,7 @@ func (d *hybridbridgesDataSource) Metadata(_ context.Context, req datasource.Met
 // Schema defines the schema for the data source.
 func (d *hybridbridgesDataSource) Schema(ctx context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = datasource_hybrid_bridge.HybridBridgeDataSourceSchema(ctx)
+	resp.Schema.DeprecationMessage = "numspot_hybrid_bridge is deprecated and will be removed in a future version: use numspot_bridge instead (unified /bridges API). Existing bridges cannot be imported: recreate them with numspot_bridge."
 }
 
 // Read reads the data source items.

@@ -38,6 +38,7 @@ func (r *computeBridgeResource) Metadata(_ context.Context, request resource.Met
 // Schema defines the schema for the resource.
 func (r *computeBridgeResource) Schema(ctx context.Context, _ resource.SchemaRequest, response *resource.SchemaResponse) {
 	response.Schema = resource_compute_bridge.ComputeBridgeResourceSchema(ctx)
+	response.Schema.DeprecationMessage = "numspot_compute_bridge is deprecated and will be removed in a future version: use numspot_bridge instead (unified /bridges API). Existing bridges cannot be imported: recreate them with numspot_bridge."
 }
 
 // Create creates the resource.

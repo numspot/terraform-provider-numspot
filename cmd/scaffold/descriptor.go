@@ -276,6 +276,10 @@ type Descriptor struct {
 	Core                CoreConfig           `yaml:"core"`
 	ScaffoldCheck       bool                 `yaml:"scaffold_check"`
 	Reason              string               `yaml:"reason"`
+	// DeprecationMessage, when set, is emitted as Schema.DeprecationMessage on
+	// the generated resource and datasource so Terraform warns users at plan
+	// time (e.g. "Use numspot_bridge instead…"). Empty = no deprecation.
+	DeprecationMessage string `yaml:"deprecation_message"`
 
 	// NoImport suppresses Terraform import for the generated resource. When true
 	// the generated resource overrides ImportState to return an explicit error
